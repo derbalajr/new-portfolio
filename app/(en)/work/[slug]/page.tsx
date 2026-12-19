@@ -6,7 +6,8 @@ import { caseStudySlugs, getCaseStudy } from "@/data/selectors";
 
 type Props = { params: Promise<{ slug: string }> };
 
-export const dynamicParams = false;
+// Unknown slugs fall through to notFound() below. dynamicParams = false
+// would 404 them too, but Next 16 logs an internal NoFallbackError for each.
 
 export function generateStaticParams() {
   return caseStudySlugs().map((slug) => ({ slug }));

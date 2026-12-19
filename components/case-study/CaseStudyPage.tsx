@@ -112,7 +112,7 @@ export function CaseStudyPage({ locale, slug }: { locale: Locale; slug: string }
                 <p key={b}>{t(b)}</p>
               ))}
             </div>
-            <figure className="mt-6 border border-line p-4 md:p-6">
+            <figure className="mt-6 min-w-0 border border-line p-4 md:p-6">
               <Diagram id={cs.howItHolds.diagram} locale={locale} />
               <figcaption className="mt-4 font-mono text-xs leading-relaxed text-mute">
                 {t(cs.howItHolds.diagramCaption)}

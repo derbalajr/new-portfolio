@@ -5,7 +5,7 @@ import * as ar from "@/data/ar";
 import { CaseStudyPage } from "@/components/case-study/CaseStudyPage";
 import { Bidi } from "@/components/case-study/Bidi";
 import { Diagram } from "@/components/diagrams";
-import EnPage, { generateStaticParams, dynamicParams } from "@/app/(en)/work/[slug]/page";
+import EnPage, { generateStaticParams } from "@/app/(en)/work/[slug]/page";
 import ArPage from "@/app/(ar)/ar/work/[slug]/page";
 import { generateMetadata } from "@/app/(en)/work/[slug]/page";
 
@@ -25,7 +25,8 @@ describe("case-study routes", () => {
   });
 
   it("statically generates exactly the four lead slugs", () => {
-    expect(dynamicParams).toBe(false);
+    // Unknown slugs 404 through notFound() (see below and e2e/smoke.spec.ts),
+    // not dynamicParams = false, which makes Next 16 log NoFallbackError.
     expect(generateStaticParams()).toEqual(caseStudySlugs().map((slug) => ({ slug })));
     expect(caseStudySlugs()).toHaveLength(4);
   });

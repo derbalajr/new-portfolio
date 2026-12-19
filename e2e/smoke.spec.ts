@@ -1,0 +1,120 @@
+import { expect, test } from "@playwright/test";
+
+const SLUGS = ["akaza-travel", "the-address-erp", "rahwan", "delecato"];
+
+const ROUTES = [
+  "/",
+  "/ar",
+  ...SLUGS.map((s) => `/work/${s}`),
+  ...SLUGS.map((s) => `/ar/work/${s}`),
+];
+
+for (const path of ROUTES) {
+  test(`${path} renders: 200, one h1, no sideways scroll`, async ({ page }) => {
+    const res = await page.goto(path);
+    expect(res?.status()).toBe(200);
+    await expect(page.locator("h1")).toHaveCount(1);
+    // On the mobile project the layout viewport widens to fit overflowing
+    // content, so compare against the configured width, not innerWidth.
+    const width = page.viewportSize()!.width;
+    const { scroll, inner } = await page.evaluate(() => ({
+      scroll: document.documentElement.scrollWidth,
+      inner: window.innerWidth,
+    }));
+    expect(inner).toBe(width);
+    expect(scroll).toBeLessThanOrEqual(width);
+    const dir = await page.locator("html").getAttribute("dir");
+    expect(dir).toBe(path.startsWith("/ar") ? "rtl" : "ltr");
+  });
+}
+
+const MISSING = [
+  { path: "/work/nope", title: "This page doesn’t exist", dir: "ltr" },
+  { path: "/ar/work/nope", title: "هذه الصفحة غير موجودة", dir: "rtl" },
+];
+
+for (const { path, title, dir } of MISSING) {
+  test(`${path} shows the 404 page`, async ({ page }) => {
+    const res = await page.goto(path);
+    expect(res?.status()).toBe(404);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
+    await expect(page.locator("html")).toHaveAttribute("dir", dir);
+  });
+}
+
+test.describe("reduced motion", () => {
+  test.use({ reducedMotion: "reduce" });
+
+  test("the doubled rule does not animate", async ({ page }) => {
+    await page.goto("/");
+    const rule = page.locator(".animate-draw-rule").first();
+    await expect(rule).toBeAttached();
+    const name = await rule.evaluate((el) => getComputedStyle(el).animationName);
+    expect(name).toBe("none");
+  });
+});
+
+test("the doubled rule animates without the reduced-motion preference", async ({ page }) => {
+  await page.goto("/");
+  const name = await page
+    .locator(".animate-draw-rule")
+    .first()
+    .evaluate((el) => getComputedStyle(el).animationName);
+  expect(name).not.toBe("none");
+});
+
+test("Tab from the top of the page reaches both hero CTAs", async ({ page }) => {
+  await page.goto("/");
+  const wanted = ["#work-with-me-role", "#work-with-me-project"];
+  const seen = new Set<string>();
+  for (let i = 0; i < 30 && wanted.some((h) => !seen.has(h)); i++) {
+    await page.keyboard.press("Tab");
+    const href = await page.evaluate(() => {
+      const el = document.activeElement;
+      return el?.closest("#top") ? el.getAttribute("href") : null;
+    });
+    if (href) seen.add(href);
+  }
+  expect([...seen]).toEqual(expect.arrayContaining(wanted));
+});
+
+// body has overflow-x: clip, so documentElement.scrollWidth alone can hide a
+// clipped overflow. These check the boxes themselves.
+for (const path of ROUTES.filter((p) => p.includes("/work/"))) {
+  test(`${path}: the diagram scrolls inside the viewport on mobile @mobile`, async ({ page }) => {
+    await page.goto(path);
+    const region = page.locator("figure [role=region]");
+    await expect(region).toHaveCount(1);
+    const width = page.viewportSize()!.width;
+    const { client, scroll } = await region.evaluate((el) => ({
+      client: el.clientWidth,
+      scroll: el.scrollWidth,
+    }));
+    expect(client).toBeLessThanOrEqual(width);
+    expect(scroll).toBeGreaterThan(client);
+  });
+}
+
+for (const path of ROUTES) {
+  test(`${path}: no element sticks out past the viewport`, async ({ page }) => {
+    await page.goto(path);
+    const offenders = await page.evaluate((w) => {
+      const out: string[] = [];
+      for (const el of Array.from(document.body.querySelectorAll("*"))) {
+        // Content of a sideways scroller may extend past it by design.
+        if (el.parentElement?.closest("[role=region]")) continue;
+        const style = getComputedStyle(el);
+        if (style.visibility === "hidden" || style.display === "none") continue;
+        const r = el.getBoundingClientRect();
+        if (r.width === 0 || r.height === 0) continue;
+        // Visually hidden (sr-only) and off-canvas elements.
+        if (r.width <= 1 && r.height <= 1) continue;
+        if (r.right > w + 1 || r.left < -1) {
+          out.push(`${el.tagName.toLowerCase()}.${(el as HTMLElement).className} [${Math.round(r.left)}, ${Math.round(r.right)}]`);
+        }
+      }
+      return out;
+    }, page.viewportSize()!.width);
+    expect(offenders).toEqual([]);
+  });
+}

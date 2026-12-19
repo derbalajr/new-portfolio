@@ -27,7 +27,7 @@ export function diagramCaption(id: DiagramId, locale: Locale): string {
 export function Diagram({ id, locale }: { id: DiagramId; locale: Locale }) {
   const { Draw, height } = DIAGRAMS[id];
   const caption = diagramCaption(id, locale);
-  // On narrow screens the drawing keeps a minimum width (12-unit labels stay
+  // On narrow screens the drawing keeps a minimum width (13-unit labels stay
   // at least 11px) and the region scrolls sideways; it takes focus so the
   // keyboard can scroll it too.
   return (

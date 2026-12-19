@@ -58,7 +58,7 @@ export function Node({
         {label}
       </text>
       {sub ? (
-        <text x={m(cx)} y={cy + 13} textAnchor="middle" fill={MUTE} fontSize={12}>
+        <text x={m(cx)} y={cy + 13} textAnchor="middle" fill={MUTE} fontSize={13}>
           {sub}
         </text>
       ) : null}
@@ -106,7 +106,7 @@ export function Arrow({
       <polygon points={head(pts[n - 2], pts[n - 1])} fill={stroke} />
       {both ? <polygon points={head(pts[1], pts[0])} fill={stroke} /> : null}
       {label && labelAt ? (
-        <text x={m(labelAt[0])} y={labelAt[1]} textAnchor="middle" fill={MUTE} fontSize={12}>
+        <text x={m(labelAt[0])} y={labelAt[1]} textAnchor="middle" fill={MUTE} fontSize={13}>
           {label}
         </text>
       ) : null}
@@ -129,7 +129,7 @@ export function Note({
   tone?: Tone;
 }) {
   return (
-    <text x={m(x)} y={y} textAnchor="middle" fill={STROKE[tone]} fontSize={12}>
+    <text x={m(x)} y={y} textAnchor="middle" fill={STROKE[tone]} fontSize={13}>
       {children}
     </text>
   );
