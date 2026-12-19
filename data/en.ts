@@ -196,7 +196,51 @@ export const projects: Project[] = [
       title: "Cash on delivery is a ledger problem",
       url: "https://dev.to/derbalajr/cash-on-delivery-is-a-ledger-problem-3oec",
     },
-    caseStudy: draftCaseStudy("rahwan-custody", "Rahwan"),
+    caseStudy: {
+      failure:
+        "A parcel is marked delivered when it never reached the customer, or the cash a courier collected disappears somewhere between the customer's hand and the merchant's payout. In cash-on-delivery logistics the money is the product, so a missing pound or a delivery nobody can prove is the failure.",
+      constraints: [
+        "Most customers pay cash on delivery, so every pound a courier collects has to be owed, handed in and paid out on the record.",
+        "A delivery has to be provable: someone other than the courier must be able to say the parcel reached the right person.",
+        "Orders arrive from a dashboard, a spreadsheet upload or a Shopify store, and all three have to end up in one system.",
+        "Staff, couriers and merchants work in Arabic and English, right-to-left layouts included.",
+        "Shopify sets data-protection requirements before an app may handle customer names, phone numbers and addresses.",
+      ],
+      howItHolds: {
+        body: [
+          "Four products share one Laravel core: the merchant and operations dashboard, the courier and hub app for iOS and Android, the Shopify app, and a public tracking page. Each parcel carries a QR label scanned at four handoffs: pickup from the merchant, arrival at the hub, pickup from the hub, and delivery to the customer. The last step also needs a one-time code sent to the customer. Each scan moves the order to its next status, and every order keeps a timeline of its handoffs.",
+          "Money runs through wallets. Merchants, couriers and Rahwan itself each have one. On delivery the merchant is credited the product price, the courier owes the cash collected, and the shipping fee is booked as Rahwan's revenue. Couriers hand cash in against collections and merchants are paid in settlements, so each pound is a ledger entry rather than a number someone remembers.",
+          "Customer data is guarded in the data layer. Delivery addresses are encrypted at rest. Every response that contains customer data writes a row to a read-audit log from the point where the response is built, so a new endpoint is audited without anyone having to remember. Personal data is overwritten 180 days after an order reaches a final state, while the financial rows stay for reconciliation.",
+          "The Shopify app, Rahwan Shipping, forwards new orders to the backend, offers live rates at checkout where the merchant's plan allows it, and polls delivery status every 60 seconds to write fulfilments back to Shopify.",
+        ],
+        diagram: "rahwan-custody",
+        diagramCaption:
+          "One order's path from the merchant to the ledger: four QR handoffs and a customer code, then wallets, collections and settlements.",
+      },
+      hardParts: [
+        {
+          problem:
+            "Customer name, phone and email are searched by partial match: customer lookup, order search, and matching an incoming WhatsApp message to a customer. Application-level encryption is not deterministic, so encrypting those fields would have broken search.",
+          fix: "I encrypted the delivery address, which is never searched, left name, phone and email unencrypted, and said so plainly in the data-protection document instead of claiming full coverage.",
+        },
+        {
+          problem:
+            "The Shopify app's tests mock the Admin API, so a GraphQL query Shopify would reject still passed them, and bugs reached production that way.",
+          fix: "A CI step now validates every GraphQL document against Shopify's real schema on each push. Its first run found two bugs, including a wrong input type on fulfilment creation, and I fixed both.",
+        },
+        {
+          problem:
+            "Running the Shopify development server against a store that production also serves revokes production's token. Webhooks kept arriving, so the app looked healthy while every outbound call failed.",
+          fix: "Reinstalling the app issues a fresh token. I wrote the trap into the operations guide and moved development to a separate store.",
+        },
+      ],
+      results: [
+        { value: "EGP 2M+", label: "in orders delivered through the platform" },
+        { value: "4", label: "products on one core: dashboard, courier app, Shopify app, tracking page" },
+        { value: "4", label: "QR checkpoints per parcel, plus a customer one-time code" },
+        { value: "180 days", label: "before customer personal data is overwritten; financial records are kept" },
+      ],
+    },
   },
   {
     slug: "delecato",
