@@ -4,12 +4,13 @@
 //   npm run brand:export
 //
 // Writes public/brand/* (SVGs + avatars) and the PWA/favicon set in public/.
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { Resvg } from "@resvg/resvg-js";
+import * as fontkit from "fontkit";
 import { Mark, type MarkProps } from "@/components/brand/Mark";
 import { COLORS, MARK_HEIGHT, MARK_WIDTH } from "@/components/brand/geometry";
 
@@ -51,6 +52,37 @@ function tile({ canvas, background, fill, tone, light = false, variant = "full",
     `<g transform="translate(${x} ${y}) scale(${scale})">${mark}</g>` +
     `</svg>`
   );
+}
+
+// Archivo variable, Latin subset (the same file next/font serves the site),
+// vendored with its OFL licence so exports never depend on the network.
+const ARCHIVO = join(ROOT, "scripts", "brand", "fonts", "Archivo-latin-variable.woff2");
+
+/** Lays `text` out in Archivo 800/125 and returns it as outlined paths. */
+function outline(
+  text: string,
+  { x, capHeight, centreY, fill }: { x: number; capHeight: number; centreY: number; fill: string },
+): { svg: string; width: number } {
+  const file = fontkit.create(readFileSync(ARCHIVO));
+  if (!("getVariation" in file)) throw new Error(`${ARCHIVO} is a collection, expected one font`);
+  const font = file.getVariation({ wght: 800, wdth: 125 });
+  const scale = capHeight / font.capHeight;
+  const baseline = centreY + capHeight / 2;
+  const run = font.layout(text);
+  const r = (n: number) => Math.round(n * 1000) / 1000;
+  let cursor = 0;
+  const paths: string[] = [];
+  run.glyphs.forEach((glyph, i) => {
+    const pos = run.positions[i];
+    const d = glyph.path.toSVG();
+    if (d) {
+      const gx = r(x + (cursor + pos.xOffset) * scale);
+      const gy = r(baseline - pos.yOffset * scale);
+      paths.push(`<path transform="translate(${gx} ${gy}) scale(${r(scale)} ${r(-scale)})" fill="${fill}" d="${d}"/>`);
+    }
+    cursor += pos.xAdvance;
+  });
+  return { svg: paths.join(""), width: cursor * scale };
 }
 
 function png(svg: string, width: number): Buffer {
@@ -96,12 +128,18 @@ write(
   markSvg({ size: MASTER, tone: "field", light: true, title: "Omar Derbala" }) + "\n",
 );
 
-// Mark + name. Text stays live (Archivo, expanded bold); textLength pins its
-// width so the lockup holds its proportions in any fallback font.
+// Mark + name. The name is outlined from Archivo (wght 800, wdth 125) at
+// export time, so the file needs no font wherever it ends up.
 {
   const gap = 34;
-  const textWidth = 470;
-  const w = MARK_WIDTH + gap + textWidth + 6; // 6: room for the last glyph's overshoot
+  const name = outline("OMAR DERBALA", {
+    x: MARK_WIDTH + gap,
+    // Centre the capitals on the rings' centre line.
+    capHeight: 36,
+    centreY: MARK_HEIGHT / 2,
+    fill: COLORS.ground,
+  });
+  const w = Math.ceil(MARK_WIDTH + gap + name.width) + 4; // 4: margin past the final A
   const inner = markSvg({ size: MASTER, tone: "ground", light: true })
     .replace(/^<svg[^>]*>/, "")
     .replace(/<\/svg>$/, "");
@@ -109,11 +147,10 @@ write(
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${MARK_HEIGHT}" width="${w * 2}" height="${MARK_HEIGHT * 2}" fill="none" role="img">` +
     `<title>Omar Derbala</title>` +
     inner +
-    `<text x="${MARK_WIDTH + gap}" y="${MARK_HEIGHT / 2}" dominant-baseline="central" fill="${COLORS.ground}" ` +
-    `font-family="Archivo, 'Helvetica Neue', Arial, sans-serif" font-weight="800" font-stretch="125%" font-size="46" ` +
-    `textLength="${textWidth}" lengthAdjust="spacingAndGlyphs">OMAR DERBALA</text>` +
+    name.svg +
     `</svg>\n`;
   write(join(BRAND, "mark-wordmark.svg"), svg);
+  write(join(BRAND, "mark-wordmark.png"), png(svg, w * 2));
 }
 
 // --- Avatars ----------------------------------------------------------------
