@@ -22,7 +22,14 @@ const nextConfig = {
       { source: "/omar.webp", destination: "/omar-derbala-headshot.webp", permanent: true },
       { source: "/omar-derbala.webp", destination: "/omar-derbala-headshot.webp", permanent: true },
       { source: "/omar-derbala-portrait.webp", destination: "/omar-derbala-headshot.webp", permanent: true },
-      { source: "/og.webp", destination: "/og.jpg", permanent: true },
+      // /og.webp is not redirected: og.jpg is gone and the generated card's
+      // URL carries a build hash, so there is no stable target. It 404s.
+      // External profiles still link the old CV file name.
+      {
+        source: "/Omar_Derbala_Senior_Software_Engineer.pdf",
+        destination: "/Omar_Derbala_CV.pdf",
+        permanent: true,
+      },
     ];
   },
   async headers() {

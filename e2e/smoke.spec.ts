@@ -118,3 +118,19 @@ for (const path of ROUTES) {
     expect(offenders).toEqual([]);
   });
 }
+
+test("/cv renders the CV and is noindex", async ({ page }) => {
+  const res = await page.goto("/cv");
+  expect(res?.status()).toBe(200);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("OMAR DERBALA");
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+});
+
+test("the old CV file name redirects to the new PDF", async ({ request }) => {
+  const res = await request.get("/Omar_Derbala_Senior_Software_Engineer.pdf", { maxRedirects: 0 });
+  expect(res.status()).toBe(308);
+  expect(res.headers().location).toBe("/Omar_Derbala_CV.pdf");
+  const pdf = await request.get("/Omar_Derbala_CV.pdf");
+  expect(pdf.status()).toBe(200);
+  expect(pdf.headers()["content-type"]).toContain("application/pdf");
+});
