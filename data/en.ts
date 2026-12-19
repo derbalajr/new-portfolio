@@ -136,13 +136,50 @@ export const projects: Project[] = [
     tier: "lead",
     status: "holding",
     name: "Multi-tenant ERP/CRM at The Address Investments",
-    oneLine: "One codebase, three tenants, 6,000+ employees.",
+    oneLine: "One codebase running HR, sales and unit inventory for three real-estate companies.",
     role: "Senior Software Engineer",
     period: "Jan 2025 — Present",
     stack: ["Laravel 12", "PHP 8.4", "PostgreSQL", "Redis", "Octane", "Reverb", "Next.js 16", "React 19", "Odoo"],
     // No public URL and no screenshots: the case study is the link.
     link: { href: "/work/the-address-erp", label: "Case study" },
-    caseStudy: draftCaseStudy("address-sync", "the ERP/CRM"),
+    caseStudy: {
+      failure:
+        "A unit gets sold twice, or an employee's appraisal score changes when scoring moves from the old process to the new one. Both are records people act on: a unit's status decides who can sign a contract, and a score decides pay and promotion. The system has to stay correct while three companies, thousands of employees and an external ERP all write to it.",
+      constraints: [
+        "Three companies share one codebase, but each has its own rules, data and settings.",
+        "Units, their status and their contracts also live in Odoo, so two systems change the same records.",
+        "Appraisal results from the previous process must not change when scoring moves to a configurable engine.",
+        "Contract documents arrive as scans, so a field read by one OCR provider cannot be trusted on its own.",
+      ],
+      howItHolds: {
+        body: [
+          "The backend is split into 132 bounded contexts: units, deals, leads, HR, appraisal and more. Differences between the companies sit behind one company setting, so a rule written for one company is gated in one place instead of copied. Most of my work went in as new contexts or extensions of existing ones, and every change ships with tests.",
+          "Appraisal scoring reads a setting instead of hard-coded rules: the scale, the weight of each section, and whether questions are pooled or scored per section. Before any company moved onto it, I wrote parity tests proving that a setting shaped like the old rules scores exactly as the old calculator did. With no setting present, the old code path runs unchanged. Cycles run in two halves a year, and distribution alerts per sector flag a skewed spread of scores before HR confirms a cycle.",
+          "Units, statuses and contracts sync both ways with Odoo, under explicit push and pull rules per field. Status changes are broadcast over Reverb, so every open screen updates live. Scanned contracts go through two OCR providers, a consensus check picks each value by validation, and a command resolves the cases that get stuck.",
+        ],
+        diagram: "address-sync",
+        diagramCaption: "One API serves three companies; the Odoo sync, OCR and live updates hang off the same core.",
+      },
+      hardParts: [
+        {
+          problem: "Replacing the appraisal calculator without moving anyone's score.",
+          fix: "Scoring reads a settings object. Tests prove that a setting shaped like the old rules gives the old calculator's output, and the old path still runs when no setting exists.",
+        },
+        {
+          problem: "Odoo and the CRM both edit unit and contract data.",
+          fix: "Explicit push and pull rules for each field, defaults for empty flags, and archived units ignored on pull, with a test on each rule.",
+        },
+        {
+          problem: "A single OCR reading of a scanned contract can be wrong.",
+          fix: "Consensus mode loads the results of both providers and selects each value by validation, with a command for the cases that get stuck.",
+        },
+      ],
+      results: [
+        { value: "132", label: "bounded contexts in one backend" },
+        { value: "3", label: "companies on one codebase" },
+        { value: "2", label: "OCR providers checked against each other on every scanned contract" },
+      ],
+    },
   },
   {
     slug: "rahwan",
