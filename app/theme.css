@@ -224,3 +224,11 @@
     }
   }
 }
+
+/* Fail-safe identity motion (keyframes live in tailwind.config.ts). */
+@media (prefers-reduced-motion: reduce) {
+  .animate-draw-rule,
+  .animate-pulse-light {
+    animation: none !important;
+  }
+}

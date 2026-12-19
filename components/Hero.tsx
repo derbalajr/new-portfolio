@@ -1,5 +1,4 @@
 import Image from "next/image";
-import HeroCanvas from "./HeroCanvas";
 import type { Content } from "@/data";
 
 export default function Hero({ hero }: { hero: Content["heroData"] }) {
@@ -10,7 +9,6 @@ export default function Hero({ hero }: { hero: Content["heroData"] }) {
       id="top"
       className="relative flex min-h-[100svh] items-center overflow-hidden pb-14 pt-[92px] md:pb-0 md:pt-[120px]"
     >
-      <HeroCanvas />
       {/* No blur filter: the radial gradient already fades to nothing, and a
           blur over it repainted on every scroll frame for no visible gain. */}
       <div

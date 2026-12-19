@@ -9,22 +9,22 @@
      and Arial has Arabic glyphs — so in a Latin-first stack Arabic text never
      reaches the Arabic face. Arabic pages therefore lead with the Arabic
      face. Its files cover only Arabic code points, so Latin words in an
-     Arabic sentence still fall through to Space Grotesk / Manrope. */
+     Arabic sentence still fall through to Archivo. */
   html {
     --ff-display: var(--font-display), system-ui, sans-serif;
-    --ff-sans: var(--font-sans), system-ui, sans-serif;
+    --ff-sans: var(--font-display), system-ui, sans-serif;
     --ff-mono: var(--font-mono), monospace;
   }
   html[lang="ar"] {
     --ff-display: var(--font-display-ar), var(--font-display), system-ui,
       sans-serif;
-    --ff-sans: var(--font-sans-ar), var(--font-sans), system-ui, sans-serif;
+    --ff-sans: var(--font-sans-ar), var(--font-display), system-ui, sans-serif;
     --ff-mono: var(--font-sans-ar), var(--font-mono), monospace;
   }
 
   html {
     scroll-behavior: smooth;
-    background: #05070c;
+    background: #0A0A0A;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     /* iOS Safari inflates text in landscape without this. */
@@ -39,7 +39,7 @@
   }
 
   body {
-    @apply bg-bg font-sans text-txt;
+    @apply bg-ground font-sans text-field;
     text-wrap: pretty;
     /* clip, not hidden: `overflow: hidden` makes body a scroll container,
        which silently breaks the position: sticky column in About. */
@@ -85,7 +85,7 @@
   }
 
   ::selection {
-    background: rgba(76, 111, 255, 0.35);
+    background: rgba(255, 200, 30, 0.35);
   }
 
   /* Arrows that point along the reading direction (→ ↗) mirror in RTL. */
@@ -95,7 +95,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid #4c6fff;
+    outline: 2px solid #FFC81E;
     outline-offset: 3px;
     border-radius: 2px;
   }
@@ -104,13 +104,19 @@
     width: 10px;
   }
   ::-webkit-scrollbar-track {
-    background: #05070c;
+    background: #0A0A0A;
   }
   ::-webkit-scrollbar-thumb {
-    background: #1b2536;
+    background: #3A3A36;
     border-radius: 99px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #27334a;
+    background: #55554F;
+  }
+}
+
+@layer utilities {
+  .font-expanded {
+    font-stretch: 125%;
   }
 }

@@ -7,3 +7,6 @@ it.each([["en", en], ["ar", ar]])("%s content has no employer internals", (_, mo
 it("allStrings walks nested values", () => {
   expect(allStrings({ a: ["x", { b: "y" }], c: 1 })).toEqual(["x", "y"]);
 });
+it("BANNED catches a known-bad string (positive control)", () => {
+  expect(BANNED.some((r) => r.test("see mytai.app"))).toBe(true);
+});

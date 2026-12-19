@@ -1,9 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import {
-  Space_Grotesk,
-  Manrope,
+  Archivo,
   JetBrains_Mono,
-  Alexandria,
+  Noto_Kufi_Arabic,
   IBM_Plex_Sans_Arabic,
 } from "next/font/google";
 import { getContent, dir, SITE_URL, type Locale } from "@/data";
@@ -13,19 +12,14 @@ import "./globals.css";
 // app/(ar)/layout.tsx for /ar. Each needs its own <html lang dir>, which is
 // why this is two root layouts rather than one.
 
-// Weight 400 is omitted: every font-display usage in the codebase pairs with
-// font-medium, font-semibold or font-bold, so 400 was a file nobody rendered.
-const display = Space_Grotesk({
+// One variable Archivo serves both roles: headlines set it at font-stretch
+// 125% and 700-800, body copy at normal width 400-500. --font-display is the
+// only variable it exposes; --ff-sans in app/globals.css points at it too.
+const display = Archivo({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: "variable",
+  axes: ["wdth"],
   variable: "--font-display",
-  display: "swap",
-});
-
-const sans = Manrope({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-sans",
   display: "swap",
 });
 
@@ -42,12 +36,12 @@ const mono = JetBrains_Mono({
 // unicode-range, which would catch the Latin text first. Not preloaded, since
 // English pages never use them.
 //
-// Alexandria for display: geometric like Space Grotesk, and drawn by an
-// Egyptian designer. IBM Plex Sans Arabic for text: open counters that hold
-// up at 13px, and the same engineered tone as the mono.
-const displayAr = Alexandria({
+// Noto Kufi Arabic for headings: the squared Kufi construction matches the
+// expanded Latin display. IBM Plex Sans Arabic for text: open counters that
+// hold up at 13px, and the same engineered tone as the mono.
+const displayAr = Noto_Kufi_Arabic({
   subsets: ["arabic"],
-  weight: ["500", "600", "700"],
+  weight: ["600", "800"],
   variable: "--font-display-ar",
   display: "swap",
   preload: false,
@@ -162,7 +156,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#05070c",
+  themeColor: "#0A0A0A",
 };
 
 // JSON-LD structured data
@@ -358,7 +352,7 @@ export function RootShell({
     <html
       lang={locale}
       dir={dir[locale]}
-      className={`${display.variable} ${sans.variable} ${mono.variable} ${displayAr.variable} ${sansAr.variable}`}
+      className={`${display.variable} ${mono.variable} ${displayAr.variable} ${sansAr.variable}`}
     >
       <head>
         {/* Google shows the favicon beside results and wants a multiple of

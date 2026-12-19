@@ -1,18 +1,14 @@
 "use client";
 
 import type { Content, Stat } from "@/data";
-import { useCountUp } from "@/hooks/useCountUp";
 
 function StatCard({ stat }: { stat: Stat }) {
-  const { ref, text } = useCountUp(stat.value, stat.display);
-
   return (
     <div className="rounded-[18px] border border-line bg-panel px-4 py-5 md:px-5 md:py-[22px]">
       <div
-        ref={ref}
         className="font-display text-[26px] font-bold leading-none tracking-[-0.03em] text-txt [font-variant-numeric:tabular-nums] md:text-[32px]"
       >
-        {text}
+        {stat.display}
       </div>
       <div className="mt-2 text-[12px] font-medium leading-[1.4] text-dim-2 md:mt-2.5 md:text-[12.5px]">
         {stat.label}

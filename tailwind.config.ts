@@ -17,20 +17,12 @@ const config: Config = {
     },
     extend: {
       colors: {
-        bg: { DEFAULT: "#05070c", "2": "#080d15" },
-        panel: { DEFAULT: "#0c121c", "2": "#101825" },
-        line: {
-          DEFAULT: "rgba(233,240,250,0.10)",
-          "2": "rgba(233,240,250,0.18)",
-        },
-        txt: "#e9f0fa",
-        dim: { DEFAULT: "#8d9aad", "2": "#5d6979" },
-        accent: { DEFAULT: "#4c6fff", soft: "#7d95ff" },
-        teal: "#24d8c4",
-        // Giantrex brand orange. Used only in the Giantrex section.
-        // soft is the text tint: the base orange drops under 4.5:1 over its
-        // own glow.
-        grex: { DEFAULT: "#e54e20", soft: "#ff7a4d" },
+        ground: "#0A0A0A",
+        field: "#F4F4F1",
+        signal: "#FFC81E",
+        graphite: "#55554F",
+        mute: "#B8B8B2",
+        line: "#3A3A36",
       },
       fontFamily: {
         // The stacks are per language — see the --ff-* variables in
@@ -40,13 +32,18 @@ const config: Config = {
         mono: ["var(--ff-mono)"],
       },
       keyframes: {
-        "pulse-dot": {
-          "0%, 100%": { opacity: "1", transform: "scale(1)" },
-          "50%": { opacity: "0.45", transform: "scale(0.8)" },
+        "draw-rule": {
+          from: { transform: "scaleX(0)" },
+          to: { transform: "scaleX(1)" },
+        },
+        "pulse-light": {
+          "0%, 100%": { opacity: "1" },
+          "50%": { opacity: "0.35" },
         },
       },
       animation: {
-        "pulse-dot": "pulse-dot 2.4s ease-in-out infinite",
+        "draw-rule": "draw-rule 700ms ease-out both",
+        "pulse-light": "pulse-light 2.4s ease-in-out infinite",
       },
     },
   },

@@ -1,6 +1,5 @@
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
-import Ticker from "@/components/Ticker";
 import About from "@/components/About";
 import Giantrex from "@/components/Giantrex";
 import Projects from "@/components/Projects";
@@ -21,7 +20,6 @@ export default function Home({ locale }: { locale: Locale }) {
     <div className="relative min-h-screen bg-bg">
       <Nav items={c.navItems} ui={c.ui} contact={c.contact} />
       <Hero hero={c.heroData} />
-      <Ticker items={c.ticker} />
       {/* About, Giantrex, Work, Stack and Path share one padded container.
           References and Contact sit outside it — they bleed to the viewport
           edge. */}
