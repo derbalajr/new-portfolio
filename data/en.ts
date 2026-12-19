@@ -87,7 +87,49 @@ export const projects: Project[] = [
     link: { href: "https://akazatravel.com/", label: "akazatravel.com" },
     image: { src: "/akaza.webp", alt: "Akaza Travel booking site", fit: "center top" },
     venture: "Giantrex",
-    caseStudy: draftCaseStudy("akaza-saga", "Akaza Travel"),
+    caseStudy: {
+      failure:
+        "A customer must never be charged for a booking the supplier did not confirm, and must never be booked twice. The supplier's book call cannot be retried safely, and after a timeout its outcome can be unknown. Retry, and I may double-book. Capture the payment too early, and I charge for a room that does not exist.",
+      constraints: [
+        "The supplier's book call must never be retried. The only handle for finding a booking again is the client reference we send with it.",
+        "Rate keys expire, so every rate is re-checked before payment, and it can still die before the booking is made.",
+        "Stripe allows one capture per payment, so a mixed basket cannot be captured item by item.",
+        "Every customer-facing string, emails and vouchers included, exists in English, German and French.",
+      ],
+      howItHolds: {
+        body: [
+          "Payment is two-phase. Stripe first authorises the amount without capturing it. Then the booking is made with the supplier. Only then is the authorisation captured, or cancelled if the booking failed. Idempotency keys are deterministic and saved before the payment call goes out.",
+          "If the supplier's answer is unknown, I do not call book again. A reconcile job looks the booking up by its client reference and settles from what the supplier actually holds. A sweeper runs every minute and expires anything left unpaid after 15 minutes, cancelling the authorisation and releasing tour seats.",
+          "The basket puts hotel, transfer, tour and VIP items into one order and one payment. Items are fulfilled one at a time, and settlement waits until every item is final. Then it makes one capture for the confirmed items only. A failed item is left out of the capture, so the customer is never charged for it and no refund is needed.",
+          "To spread supplier risk I built a multi-supplier manager: a registry with encrypted credentials, parallel search across suppliers, comparison and de-duplication of results, and a circuit breaker with a cooldown and a half-open probe. It is built and ready behind a flag. The cutover has not been switched on, so customers are still served by the original Hotelbeds path. The new path is designed for Hotelbeds' mutual-TLS hosts, with a separate client certificate per environment.",
+        ],
+        diagram: "akaza-saga",
+        diagramCaption:
+          "Authorise, book with the supplier, then capture or cancel. Unknown outcomes are reconciled by client reference; unpaid orders are swept after 15 minutes.",
+      },
+      hardParts: [
+        {
+          problem:
+            "Switching on the new supplier path would have sold some rates below Hotelbeds' contractual minimum selling price. The old path applied that floor; the new one had none.",
+          fix: "I found it by reading the two pricing paths side by side before the flag goes on, added the floor to the new path, and covered it with tests.",
+        },
+        {
+          problem:
+            "The public hotel search would have shown per-supplier errors and response times to customers, because it reused the operators' response format.",
+          fix: "I split the response by audience. Customers get result counts and a partial-results flag; operators keep the full detail.",
+        },
+        {
+          problem: "A supplier that tripped the circuit breaker stayed switched off until someone reset it by hand.",
+          fix: "I added a cooldown and a half-open probe, so the breaker tests the supplier again and a short outage recovers on its own.",
+        },
+      ],
+      results: [
+        { value: "1,894 → 2,828", label: "passing backend tests across the multi-supplier work, none failing" },
+        { value: "4", label: "service types in one payment: hotel, transfer, tour, VIP" },
+        { value: "15 min", label: "before an unpaid order expires and its authorisation is cancelled" },
+        { value: "3", label: "languages: English, German, French" },
+      ],
+    },
   },
   {
     slug: "the-address-erp",
