@@ -696,7 +696,6 @@ export const meta = {
   ogTitle: "Omar Derbala — CTO & Partner at Giantrex",
   ogDescription:
     "CTO and partner at Giantrex, and a senior software engineer. Enterprise ERP, CRM, booking and commerce platforms.",
-  ogImage: "/og.jpg",
   ogAlt: "Omar Derbala — CTO & Partner, Giantrex · Software Engineer",
   twitterDescription:
     "I build the systems companies run on, from the data model to the interface.",

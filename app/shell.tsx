@@ -122,21 +122,12 @@ export function buildMetadata(locale: Locale): Metadata {
       title: m.ogTitle,
       description: m.ogDescription,
       siteName: m.siteName,
-      images: [
-        {
-          url: m.ogImage,
-          width: 1200,
-          height: 630,
-          alt: m.ogAlt,
-          type: "image/jpeg",
-        },
-      ],
+      // The image itself comes from the opengraph-image.tsx file convention.
     },
     twitter: {
       card: "summary_large_image",
       title: m.ogTitle,
       description: m.twitterDescription,
-      images: [m.ogImage],
     },
     alternates: {
       canonical: m.url,
@@ -174,7 +165,7 @@ const personSchema = {
   image: `${SITE_URL}/omar-derbala-headshot.webp`,
   email: "derbalajr@gmail.com",
   telephone: "+201111293179",
-  jobTitle: ["CTO & Partner", "Senior Full Stack Engineer"],
+  jobTitle: ["CTO & Partner", "Senior Software Engineer"],
   hasOccupation: [
     {
       "@type": "Occupation",
@@ -237,13 +228,10 @@ const personSchema = {
     "Shopify",
     "Stripe",
   ],
-  sameAs: [
-    "https://www.linkedin.com/in/derbalajr/",
-    "https://github.com/derbalajr",
-    "https://gitlab.com/derbalajr",
-    "https://www.upwork.com/freelancers/derbalajr",
-    "https://dev.to/derbalajr",
-  ],
+  // Every public profile the site links, minus email and WhatsApp.
+  sameAs: getContent("en")
+    .contact.socials.map((s) => s.url)
+    .filter((url) => !url.startsWith("mailto:") && !url.includes("wa.me")),
   // description is filled in per language by RootShell.
 };
 
@@ -304,8 +292,12 @@ export function RootShell({
         "@type": "CreativeWork",
         name: p.name,
         description: p.oneLine,
-        // Only external links: internal ones point at the case study itself.
-        ...(p.link?.href.startsWith("http") ? { url: p.link.href } : {}),
+        // The live site where there is one, else the case study's own page.
+        ...(p.link?.href.startsWith("http")
+          ? { url: p.link.href }
+          : p.caseStudy
+            ? { url: `${m.url}/work/${p.slug}` }
+            : {}),
         creator: { "@id": `${SITE_URL}/#person` },
         ...(p.venture === "Giantrex"
           ? { producer: { "@id": "https://giantrex.net/#organization" } }
