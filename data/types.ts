@@ -1,5 +1,8 @@
 export type Locale = "en" | "ar";
 
+/** Where a system stands today. Only `holding` earns the signal colour. */
+export type Status = "holding" | "in-progress" | "handed-over" | "offline";
+
 export type NavItem = { name: string; link: string };
 
 export type Stat = { value: string; display: string; label: string };
