@@ -1,13 +1,36 @@
 import { getContent, type Locale } from "@/data";
+import { Nav } from "./site/Nav";
+import { Footer } from "./site/Footer";
+import { Hero } from "./home/Hero";
+import { ProofStrip } from "./home/ProofStrip";
+import { Systems } from "./home/Systems";
+import { HowIWork } from "./home/HowIWork";
+import { WorkWithMe } from "./home/WorkWithMe";
+import { References } from "./home/References";
+import MobileCta from "./MobileCta";
 
-// Temporary: the fail-safe home sections are built in Task 8.
 export default function Home({ locale }: { locale: Locale }) {
   const c = getContent(locale);
+  const newTab = c.ui.newTab;
   return (
-    <main className="min-h-screen bg-ground px-5 py-24 text-field md:px-10">
-      <h1 className="font-display text-[clamp(36px,8vw,96px)] font-extrabold leading-none">
-        {c.hero.headline}
-      </h1>
-    </main>
+    <>
+      <Nav nav={c.nav} ui={c.ui.nav} home={locale === "ar" ? "/ar" : "/"} />
+      <main id="main">
+        <Hero hero={c.hero} />
+        <ProofStrip proof={c.proof} />
+        <Systems locale={locale} systems={c.systems} ui={c.ui} />
+        <HowIWork howIWork={c.howIWork} newTab={newTab} />
+        <WorkWithMe
+          workWithMe={c.workWithMe}
+          roles={c.roles}
+          skills={c.skills}
+          portrait={c.hero.portrait}
+          newTab={newTab}
+        />
+        <References section={c.testimonialsSection} testimonials={c.testimonials} />
+      </main>
+      <Footer contact={c.contact} footer={c.footer} newTab={newTab} />
+      <MobileCta cta={c.hero.cta} />
+    </>
   );
 }
