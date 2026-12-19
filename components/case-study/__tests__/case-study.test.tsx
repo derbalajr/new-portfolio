@@ -1,0 +1,122 @@
+import { render, screen, within } from "@testing-library/react";
+import { getCaseStudy, caseStudySlugs } from "@/data/selectors";
+import * as en from "@/data/en";
+import * as ar from "@/data/ar";
+import { CaseStudyPage } from "@/components/case-study/CaseStudyPage";
+import { Bidi } from "@/components/case-study/Bidi";
+import { Diagram } from "@/components/diagrams";
+import EnPage, { generateStaticParams, dynamicParams } from "@/app/(en)/work/[slug]/page";
+import ArPage from "@/app/(ar)/ar/work/[slug]/page";
+import { generateMetadata } from "@/app/(en)/work/[slug]/page";
+
+vi.mock("next/navigation", () => ({
+  notFound: vi.fn(() => {
+    throw new Error("NEXT_NOT_FOUND");
+  }),
+}));
+
+const params = (slug: string) => ({ params: Promise.resolve({ slug }) });
+
+describe("case-study routes", () => {
+  it("unknown slugs have no case study and the page calls notFound()", async () => {
+    expect(getCaseStudy("en", "nope")).toBeUndefined();
+    await expect(EnPage(params("nope"))).rejects.toThrow("NEXT_NOT_FOUND");
+    await expect(ArPage(params("nope"))).rejects.toThrow("NEXT_NOT_FOUND");
+  });
+
+  it("statically generates exactly the four lead slugs", () => {
+    expect(dynamicParams).toBe(false);
+    expect(generateStaticParams()).toEqual(caseStudySlugs().map((slug) => ({ slug })));
+    expect(caseStudySlugs()).toHaveLength(4);
+  });
+
+  it("metadata has a canonical and en/ar/x-default alternates", async () => {
+    const m = await generateMetadata(params("rahwan"));
+    expect(m.alternates?.canonical).toBe("https://www.derbalajr.com/work/rahwan");
+    expect(m.alternates?.languages).toEqual({
+      en: "https://www.derbalajr.com/work/rahwan",
+      ar: "https://www.derbalajr.com/ar/work/rahwan",
+      "x-default": "https://www.derbalajr.com/work/rahwan",
+    });
+  });
+});
+
+describe.each(caseStudySlugs())("%s", (slug) => {
+  it("renders the template with the diagram and a next link (en)", () => {
+    render(<CaseStudyPage locale="en" slug={slug} />);
+    expect(screen.getByRole("heading", { name: en.ui.caseStudy.failure })).toBeInTheDocument();
+    const cs = getCaseStudy("en", slug)!;
+    expect(screen.getByRole("img", { name: cs.caseStudy.howItHolds.diagramCaption })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: new RegExp(en.ui.caseStudy.next) })).toBeInTheDocument();
+  });
+
+  it("renders the Arabic headings (ar)", () => {
+    render(<CaseStudyPage locale="ar" slug={slug} />);
+    expect(screen.getByRole("heading", { name: ar.ui.caseStudy.failure })).toBeInTheDocument();
+    const cs = getCaseStudy("ar", slug)!;
+    expect(screen.getByRole("img", { name: cs.caseStudy.howItHolds.diagramCaption })).toBeInTheDocument();
+  });
+
+  it("every digit run in Arabic text sits inside a <bdi>", () => {
+    const { container } = render(<CaseStudyPage locale="ar" slug={slug} />);
+    const root = container.cloneNode(true) as HTMLElement;
+    root.querySelectorAll("svg").forEach((s) => s.remove());
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const bad: string[] = [];
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      if (/\d/.test(n.textContent ?? "") && !n.parentElement?.closest("bdi")) bad.push(n.textContent!);
+    }
+    expect(bad).toEqual([]);
+  });
+});
+
+describe("next / previous wrap", () => {
+  it("Delecato's next case study is Akaza", () => {
+    render(<CaseStudyPage locale="en" slug="delecato" />);
+    const next = screen.getByRole("link", { name: new RegExp(en.ui.caseStudy.next) });
+    expect(next).toHaveAttribute("href", "/work/akaza-travel");
+    expect(within(next).getByText("Akaza Travel")).toBeInTheDocument();
+  });
+
+  it("Akaza's previous case study is Delecato, with ar paths in ar", () => {
+    render(<CaseStudyPage locale="ar" slug="akaza-travel" />);
+    const prev = screen.getByRole("link", { name: new RegExp(ar.ui.caseStudy.previous) });
+    expect(prev).toHaveAttribute("href", "/ar/work/delecato");
+  });
+});
+
+describe("links", () => {
+  it("the-address-erp has no outbound link", () => {
+    const { container } = render(<CaseStudyPage locale="en" slug="the-address-erp" />);
+    const hrefs = [...container.querySelectorAll("a")].map((a) => a.getAttribute("href"));
+    expect(hrefs.filter((h) => h?.startsWith("http"))).toEqual([]);
+  });
+
+  it("rahwan links its dev.to write-up, never a live site", () => {
+    render(<CaseStudyPage locale="en" slug="rahwan" />);
+    const a = screen.getByRole("link", { name: new RegExp(en.ui.readArticle) });
+    expect(a.getAttribute("href")).toMatch(/^https:\/\/dev\.to\//);
+    expect(document.body.textContent).not.toMatch(/live site/i);
+  });
+
+  it("links back to the home page of its locale", () => {
+    render(<CaseStudyPage locale="ar" slug="rahwan" />);
+    expect(screen.getByRole("link", { name: ar.ui.caseStudy.home })).toHaveAttribute("href", "/ar");
+  });
+});
+
+describe("Bidi", () => {
+  it("isolates Latin and number runs", () => {
+    const { container } = render(<p><Bidi text="يسمح Stripe بتحصيل 15 دقيقة" /></p>);
+    expect([...container.querySelectorAll("bdi")].map((b) => b.textContent)).toEqual(["Stripe", "15"]);
+    expect(container.textContent).toBe("يسمح Stripe بتحصيل 15 دقيقة");
+  });
+});
+
+describe("Diagram", () => {
+  it("mirrors the flow in Arabic", () => {
+    const enSvg = render(<Diagram id="rahwan-custody" locale="en" />).container.innerHTML;
+    const arSvg = render(<Diagram id="rahwan-custody" locale="ar" />).container.innerHTML;
+    expect(arSvg).not.toBe(enSvg);
+  });
+});
