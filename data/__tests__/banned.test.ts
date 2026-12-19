@@ -1,0 +1,9 @@
+import * as en from "@/data/en"; import * as ar from "@/data/ar";
+import { allStrings } from "@/data/selectors"; import { BANNED } from "@/data/banned";
+it.each([["en", en], ["ar", ar]])("%s content has no employer internals", (_, mod) => {
+  const hits = allStrings(mod).filter((s) => BANNED.some((r) => r.test(s)));
+  expect(hits).toEqual([]);
+});
+it("allStrings walks nested values", () => {
+  expect(allStrings({ a: ["x", { b: "y" }], c: 1 })).toEqual(["x", "y"]);
+});
