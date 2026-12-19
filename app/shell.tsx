@@ -307,7 +307,7 @@ export function RootShell({
         // Only external links: internal ones point at the case study itself.
         ...(p.link?.href.startsWith("http") ? { url: p.link.href } : {}),
         creator: { "@id": `${SITE_URL}/#person` },
-        ...(p.role.includes("Giantrex")
+        ...(p.venture === "Giantrex"
           ? { producer: { "@id": "https://giantrex.net/#organization" } }
           : {}),
         keywords: p.stack.join(", "),

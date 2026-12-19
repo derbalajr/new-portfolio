@@ -1,6 +1,6 @@
 import * as en from "@/data/en";
 import * as ar from "@/data/ar";
-import { caseStudySlugs, getCaseStudy, projectsByTier } from "@/data/selectors";
+import { allStrings, caseStudySlugs, getCaseStudy, projectsByTier } from "@/data/selectors";
 import type { Status } from "@/data/types";
 
 const STATUSES: Status[] = ["holding", "in-progress", "handed-over", "offline"];
@@ -30,8 +30,37 @@ describe.each(mods)("%s projects", (_, mod) => {
     expect(mod.projects.find((p) => p.slug === "rahwan")!.status).toBe("offline");
   });
 
-  it("every holding project has a link", () => {
-    for (const p of mod.projects.filter((p) => p.status === "holding")) expect(p.link).toBeDefined();
+  it("every holding project has a link or is private", () => {
+    for (const p of mod.projects.filter((p) => p.status === "holding")) {
+      expect(p.link !== undefined || p.private === true).toBe(true);
+    }
+  });
+
+  it("no link is a placeholder", () => {
+    for (const p of mod.projects) expect(p.link?.href).not.toBe("#");
+  });
+
+  it("the three internal systems are private", () => {
+    const priv = mod.projects.filter((p) => p.private).map((p) => p.slug);
+    expect(priv).toEqual(["hush", "akaza-education", "be-queuing"]);
+  });
+
+  it("Giantrex-built projects carry the venture explicitly", () => {
+    const built = mod.projects.filter((p) => p.venture === "Giantrex").map((p) => p.slug);
+    expect(built).toEqual([
+      "akaza-travel", "rahwan", "giantrex-erp", "akaza-education", "blue-banana", "giantrex-website", "klangwelt",
+    ]);
+  });
+
+  it("has no [DRAFT] placeholders left", () => {
+    // Case studies land one per commit; the last one widens this to everything.
+    const { projects, ...rest } = mod;
+    const home = [rest, projects.map(({ caseStudy: _cs, ...p }) => p)];
+    expect(allStrings(home).filter((s) => s.includes("[DRAFT]"))).toEqual([]);
+  });
+
+  it("the references kicker is not numbered", () => {
+    expect(mod.testimonialsSection.kicker).not.toMatch(/\d/);
   });
 
   it("supporting and craft tiers hold the right projects", () => {

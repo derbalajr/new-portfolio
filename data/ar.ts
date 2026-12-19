@@ -1,6 +1,5 @@
 // النص العربي. يطابق كل تصدير في data/en.ts؛ ويتحقق data/index.ts من تطابق
-// الشكل. النصوص المعلّمة بـ [DRAFT] مؤقتة: نص الصفحة الرئيسية في Task 6،
-// ودراسات الحالة في Task 7.
+// الشكل.
 
 import { SITE_URL } from "./site";
 import type {
@@ -30,7 +29,7 @@ export const nav = {
 export const hero = {
   headline: "أنظمة لا يُسمح لها بالفشل.",
   proofLine:
-    "[DRAFT] مدفوعات لا تُخصم مرتين. حسابات تتوازن حتى آخر قرش. طوابير تستمر حين تنقطع الشبكة.",
+    "مدفوعات لا تُخصم مرتين. دفاتر تتوازن حتى آخر قرش. طوابير تواصل العمل حين تنقطع الشبكة.",
   cta: {
     primary: { text: "توظّف؟ السيرة الذاتية ودراسات الحالة", link: "#work-with-me-role" },
     secondary: { text: "لديك مشروع؟ لنبدأ", link: "#work-with-me-project" },
@@ -52,7 +51,7 @@ export const proof: ProofItem[] = [
 
 export const systems = {
   kicker: "الأنظمة",
-  heading: "[DRAFT] أنظمة بنيتها، وهل ما زالت صامدة اليوم",
+  heading: "أنظمة بنيتها، وهل ما زالت صامدة اليوم",
   leadHeading: "دراسات الحالة",
   supportingHeading: "صامدة أيضًا",
   craftHeading: "الحرفة",
@@ -86,6 +85,7 @@ export const projects: Project[] = [
     stack: ["Laravel 12", "PostgreSQL", "Redis", "Octane", "Next.js 16", "React 19", "Stripe", "Hotelbeds"],
     link: { href: "https://akazatravel.com/", label: "akazatravel.com" },
     image: { src: "/akaza.webp", alt: "موقع الحجز Akaza Travel", fit: "center top" },
+    venture: "Giantrex",
     caseStudy: draftCaseStudy("akaza-saga", "Akaza Travel"),
   },
   {
@@ -110,6 +110,7 @@ export const projects: Project[] = [
     period: "نوفمبر 2025 — 2026",
     stack: ["Laravel 12", "PostgreSQL", "Octane", "Next.js 15", "React 19", "Flutter", "Shopify"],
     image: { src: "/rahwan.webp", alt: "لوحة تحكم Rahwan للتوصيل", fit: "center top" },
+    venture: "Giantrex",
     article: {
       title: "Cash on delivery is a ledger problem",
       url: "https://dev.to/derbalajr/cash-on-delivery-is-a-ledger-problem-3oec",
@@ -134,73 +135,76 @@ export const projects: Project[] = [
     tier: "supporting",
     status: "holding",
     name: "نظام خلفي للمبيعات الميدانية",
-    oneLine: "[DRAFT] إرسال طلبات آمن من التكرار إلى نظام ERP غير مستقر، مع سياج جغرافي.",
+    oneLine: "يرسل كل طلب إلى نظام ERP غير مستقر مرة واحدة فقط، مع سياج جغرافي بنظام GPS لمندوبي المبيعات.",
     role: "مهندس واجهة خلفية",
-    period: "[DRAFT]",
+    period: "يونيو 2026 — حتى الآن",
     stack: ["Laravel", "PostgreSQL", "Odoo"],
-    link: { href: "#", label: "[DRAFT] رابط" },
+    private: true,
   },
   {
     slug: "giantrex-erp",
     tier: "supporting",
     status: "holding",
     name: "Giantrex ERP",
-    oneLine: "[DRAFT] محاسبة بالقيد المزدوج متعددة العملات مع الفاتورة الإلكترونية.",
+    oneLine: "محاسبة بالقيد المزدوج متعددة العملات، مع الفاتورة الإلكترونية المصرية.",
     role: "المدير التقني · Giantrex، مع مهندس شريك",
-    period: "[DRAFT]",
+    period: "يناير 2026 — حتى الآن",
     stack: ["Laravel", "PostgreSQL", "Next.js"],
     link: { href: "https://erp.giantrex.net/", label: "erp.giantrex.net" },
+    venture: "Giantrex",
   },
   {
     slug: "akaza-education",
     tier: "supporting",
     status: "holding",
     name: "AKAZA Education",
-    oneLine: "[DRAFT] حجز مدرسة لغات يحجز المقعد أثناء الدفع.",
-    role: "[DRAFT] Giantrex",
-    period: "[DRAFT]",
-    stack: ["Laravel", "PostgreSQL"],
-    link: { href: "#", label: "[DRAFT] رابط" },
+    oneLine: "حجز لمدرسة لغات يُبقي المقعد محجوزًا ريثما يُتمّ المتعلّم الدفع.",
+    role: "المدير التقني · Giantrex",
+    period: "2026",
+    stack: ["Laravel", "PostgreSQL", "Next.js", "Stripe"],
+    private: true,
+    venture: "Giantrex",
   },
   {
     slug: "blue-banana",
     tier: "supporting",
     status: "in-progress",
     name: "Blue Banana Media Network",
-    oneLine: "[DRAFT] ثلاث علامات إخبارية خليجية على قاعدة شيفرة واحدة.",
+    oneLine: "ثلاث علامات إخبارية خليجية على قاعدة شيفرة واحدة، بالعربية والإنجليزية.",
     role: "المهندس الوحيد · Giantrex",
-    period: "[DRAFT]",
+    period: "نوفمبر 2026 — حتى الآن",
     stack: ["Laravel", "Filament"],
+    venture: "Giantrex",
   },
   {
     slug: "gas-station",
     tier: "supporting",
     status: "in-progress",
     name: "الإقفال الشهري لمحطة وقود",
-    oneLine: "[DRAFT] تسجيل يعمل دون اتصال ومحرك حسابات دقيق حتى القرش.",
+    oneLine: "قراءات تُسجَّل دون اتصال، ومجاميع آخر الشهر دقيقة حتى القرش.",
     role: "المهندس الوحيد",
-    period: "[DRAFT]",
-    stack: ["[DRAFT]"],
+    period: "نوفمبر 2026",
+    stack: ["Next.js", "PostgreSQL", "Drizzle", "decimal.js"],
   },
   {
     slug: "be-queuing",
     tier: "supporting",
     status: "holding",
     name: "be-queuing",
-    oneLine: "[DRAFT] نظام طوابير يُبقي 30 شاشة تعمل رغم انقطاع الشبكة.",
+    oneLine: "نظام طوابير يُبقي 30 شاشة تعمل رغم انقطاع الشبكة.",
     role: "المهندس الوحيد",
-    period: "[DRAFT]",
+    period: "نوفمبر 2026",
     stack: ["Laravel", "PostgreSQL", "Reverb"],
-    link: { href: "#", label: "[DRAFT] رابط" },
+    private: true,
   },
   {
     slug: "tiba",
     tier: "craft",
     status: "in-progress",
     name: "Tiba International Trading",
-    oneLine: "[DRAFT] رحلة حاوية تُروى بالتمرير بالألمانية والإنجليزية والعربية.",
+    oneLine: "رحلة حاوية تُروى بالتمرير، بالألمانية والإنجليزية والعربية.",
     role: "المهندس الوحيد",
-    period: "[DRAFT]",
+    period: "أكتوبر 2026 — حتى الآن",
     stack: ["Next.js", "Cloudflare"],
   },
   {
@@ -208,11 +212,12 @@ export const projects: Project[] = [
     tier: "craft",
     status: "holding",
     name: "موقع Giantrex",
-    oneLine: "[DRAFT] Next.js على Workers مع ربط العملاء المحتملين بنظام ERP.",
+    oneLine: "Next.js على Cloudflare Workers، ويصل كل استفسار مباشرة إلى نظام ERP.",
     role: "المدير التقني · Giantrex، مع مهندس شريك",
-    period: "[DRAFT]",
+    period: "2026",
     stack: ["Next.js", "Cloudflare Workers"],
     link: { href: "https://giantrex.net/", label: "giantrex.net" },
+    venture: "Giantrex",
   },
   {
     slug: "refaq",
@@ -231,10 +236,11 @@ export const projects: Project[] = [
     tier: "craft",
     status: "in-progress",
     name: "Klangwelt Taş",
-    oneLine: "[DRAFT] قالب Shopify بمحرك مواسم يعتمد على التاريخ.",
-    role: "المهندس الوحيد",
-    period: "[DRAFT]",
+    oneLine: "قالب Shopify يتبدّل موسمه بحسب التقويم.",
+    role: "المهندس الوحيد · Giantrex",
+    period: "نوفمبر 2026 — حتى الآن",
     stack: ["Shopify", "Liquid"],
+    venture: "Giantrex",
   },
   {
     slug: "welhof",
@@ -263,25 +269,29 @@ export const projects: Project[] = [
 
 export const howIWork = {
   kicker: "طريقة عملي",
-  heading: "[DRAFT] المواصفة، ثم الخطة، ثم الاختبار أولًا، ثم المراجعة",
-  body: ["[DRAFT] إضافة mo3gza والحلقة التي تديرها."],
+  heading: "المواصفة، ثم الخطة، ثم الاختبار أولًا، ثم المراجعة",
+  body: [
+    "أكتب المواصفة قبل أي شيفرة: ما الذي يجب ألا يفعله النظام أبدًا، وما الذي يعتمد عليه، وكيف يبدو حين يكتمل. ثم أقسّمها إلى خطة من مهام صغيرة، لكل مهمة الاختبار الذي سيثبتها.",
+    "mo3gza إضافة كتبتها لـ Claude Code لتدير هذه الحلقة. تذهب كل مهمة إلى وكيل جديد يكتب الاختبار الفاشل أولًا ثم الشيفرة. ويجب أن يُجيز العملَ مراجعٌ يُختار من بين 21 مراجعًا بحسب ما يمسّه التغيير، قبل أن تبدأ المهمة التالية.",
+    "الوكلاء يكتبون الشيفرة، وأنا أملك المواصفة والخطة وبوابة المراجعة، ولا يُدمج شيء حتى تنجح الاختبارات وأقرأ المراجعة بنفسي.",
+  ],
   link: { href: "https://github.com/derbalajr/mo3gza", label: "github.com/derbalajr/mo3gza" },
 };
 
 export const workWithMe = {
   kicker: "اعمل معي",
-  heading: "[DRAFT] اعمل معي",
+  heading: "طريقتان للعمل معي",
   role: {
     heading: "لوظيفة",
-    body: "[DRAFT] متاح لأدوار هندسية عليا.",
-    cv: { text: "تنزيل السيرة الذاتية", link: "/Omar_Derbala_Senior_Software_Engineer.pdf", hrefLang: "en" },
+    body: "أنا متاح لأدوار هندسية عليا: بدوام كامل أو بعقد، عن بُعد أو مع الانتقال.",
+    cv: { text: "تنزيل السيرة الذاتية", link: "/Omar_Derbala_CV.pdf", hrefLang: "en" },
     linkedin: { text: "LinkedIn", link: "https://www.linkedin.com/in/derbalajr/" },
     pathHeading: "المسيرة",
     skillsHeading: "الأدوات",
   },
   project: {
     heading: "لمشروع",
-    body: "[DRAFT] عبر Giantrex أو على Upwork.",
+    body: "لمنتج يُبنى من أوله إلى آخره، تعاقد مع Giantrex، الاستوديو الذي أعمل فيه مديرًا تقنيًا. ولعمل محدد النطاق يُدفع على مراحل، تعاقد معي على Upwork.",
     giantrex: {
       href: "https://giantrex.net/",
       label: "giantrex.net",
@@ -417,7 +427,7 @@ export const skills: SkillGroup[] = [
 ];
 
 export const testimonialsSection = {
-  kicker: "06 / التوصيات",
+  kicker: "التوصيات",
   heading: "عملاء عملت معهم",
   note: "الاقتباسات مترجمة عن الإنجليزية.",
 };
@@ -455,7 +465,7 @@ export const testimonials: Testimonial[] = [
 
 export const contact = {
   kicker: "تواصل",
-  heading: "[DRAFT] تواصل",
+  heading: "البريد الإلكتروني أسرع طريقة للوصول إليّ",
   email: "derbalajr@gmail.com",
   emailLabel: "البريد",
   whatsapp: "https://wa.me/201111293179",

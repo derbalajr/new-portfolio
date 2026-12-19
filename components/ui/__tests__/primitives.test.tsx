@@ -32,6 +32,11 @@ describe("StatusLabel", () => {
     expect(el).toHaveTextContent(text);
   });
 
+  it("marks the label as English in both locales", () => {
+    const { container } = render(<StatusLabel status="holding" label="HOLDING" />);
+    expect(container.firstElementChild).toHaveAttribute("lang", "en");
+  });
+
   it("is mono uppercase", () => {
     const { container } = render(<StatusLabel status="holding" label="Holding" />);
     expect(container.firstElementChild).toHaveClass("font-mono", "uppercase");
@@ -60,14 +65,6 @@ describe("DoubledRule", () => {
   });
 
   it("motion is switched off under prefers-reduced-motion", () => {
-    window.matchMedia = vi.fn().mockImplementation((query: string) => ({
-      matches: query === "(prefers-reduced-motion: reduce)",
-      media: query,
-      addEventListener: vi.fn(),
-      removeEventListener: vi.fn(),
-    }));
-    render(<DoubledRule animate />);
-    expect(window.matchMedia("(prefers-reduced-motion: reduce)").matches).toBe(true);
     const css = readFileSync(join(process.cwd(), "app/theme.css"), "utf8");
     const block = css.match(/@media \(prefers-reduced-motion: reduce\)\s*{([^@]*?animation: none[^}]*})/g)?.join("\n") ?? "";
     expect(block).toContain(".animate-draw-rule");

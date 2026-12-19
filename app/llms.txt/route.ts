@@ -31,6 +31,13 @@ export function GET() {
     .map((g) => `- ${g.title}: ${g.items.join(", ")}`)
     .join("\n");
 
+  // Email is listed on its own line; the phone number behind WhatsApp is never
+  // printed here, so neither link appears among the profiles.
+  const profiles = c.contact.socials
+    .filter((s) => !s.url.startsWith("mailto:") && !s.url.includes("wa.me"))
+    .map((s) => `${s.name} ${s.url}`)
+    .join(" · ");
+
   const body = `# Omar Derbala
 
 > ${c.meta.personDescription}
@@ -41,7 +48,7 @@ ${hero.proofLine}
 - Company: Giantrex — ${giantrex.href} (CTO & Partner)
 - Location: Cairo, Egypt (GMT+3), works remotely
 - Email: ${c.contact.email}
-- Profiles: ${c.contact.socials.map((s) => `${s.name} ${s.url}`).join(" · ")}
+- Profiles: ${profiles}
 - Upwork: Top Rated, 100% Job Success
 - CV: ${SITE_URL}${c.workWithMe.role.cv.link}
 

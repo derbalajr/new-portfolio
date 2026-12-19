@@ -34,6 +34,10 @@ export type Project = {
   /** A write-up about the project, linked from its card. */
   article?: { title: string; url: string };
   caseStudy?: CaseStudy;
+  /** An internal system with no public URL; it is listed without a link. */
+  private?: true;
+  /** Built under Giantrex; the JSON-LD names Giantrex as producer. */
+  venture?: "Giantrex";
 };
 
 export type NavItem = { name: string; link: string };

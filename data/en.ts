@@ -1,6 +1,5 @@
 // English copy. data/ar.ts mirrors every export here; data/index.ts checks
-// that the two stay the same shape. Strings marked [DRAFT] are placeholders:
-// home copy lands in Task 6, case studies in Task 7.
+// that the two stay the same shape.
 
 import { SITE_URL } from "./site";
 import type {
@@ -52,7 +51,7 @@ export const proof: ProofItem[] = [
 
 export const systems = {
   kicker: "Systems",
-  heading: "[DRAFT] Systems I built, and whether they hold today",
+  heading: "Systems I built, and whether they hold today",
   leadHeading: "Case studies",
   supportingHeading: "Also holding",
   craftHeading: "Craft",
@@ -87,6 +86,7 @@ export const projects: Project[] = [
     stack: ["Laravel 12", "PostgreSQL", "Redis", "Octane", "Next.js 16", "React 19", "Stripe", "Hotelbeds"],
     link: { href: "https://akazatravel.com/", label: "akazatravel.com" },
     image: { src: "/akaza.webp", alt: "Akaza Travel booking site", fit: "center top" },
+    venture: "Giantrex",
     caseStudy: draftCaseStudy("akaza-saga", "Akaza Travel"),
   },
   {
@@ -112,6 +112,7 @@ export const projects: Project[] = [
     period: "Nov 2025 — 2026",
     stack: ["Laravel 12", "PostgreSQL", "Octane", "Next.js 15", "React 19", "Flutter", "Shopify"],
     image: { src: "/rahwan.webp", alt: "Rahwan delivery dashboard", fit: "center top" },
+    venture: "Giantrex",
     article: {
       title: "Cash on delivery is a ledger problem",
       url: "https://dev.to/derbalajr/cash-on-delivery-is-a-ledger-problem-3oec",
@@ -136,76 +137,76 @@ export const projects: Project[] = [
     tier: "supporting",
     status: "holding",
     name: "Van-sales backend",
-    oneLine: "[DRAFT] Idempotent order push to an unreliable ERP, with GPS geofencing.",
+    oneLine: "Pushes each order to an unreliable ERP exactly once, with GPS geofencing for the reps.",
     role: "Backend Engineer",
-    period: "[DRAFT]",
+    period: "Jun 2026 — Present",
     stack: ["Laravel", "PostgreSQL", "Odoo"],
-    // [DRAFT] Internal system with no public URL; Task 6 decides the link.
-    link: { href: "#", label: "[DRAFT] link" },
+    private: true,
   },
   {
     slug: "giantrex-erp",
     tier: "supporting",
     status: "holding",
     name: "Giantrex ERP",
-    oneLine: "[DRAFT] Double-entry, multi-currency finance with ETA e-invoicing.",
+    oneLine: "Double-entry, multi-currency finance with Egyptian e-invoicing.",
     role: "CTO · Giantrex, with one co-engineer",
-    period: "[DRAFT]",
+    period: "Jan 2026 — Present",
     stack: ["Laravel", "PostgreSQL", "Next.js"],
     link: { href: "https://erp.giantrex.net/", label: "erp.giantrex.net" },
+    venture: "Giantrex",
   },
   {
     slug: "akaza-education",
     tier: "supporting",
     status: "holding",
     name: "AKAZA Education",
-    oneLine: "[DRAFT] Language-school booking that holds seats during payment.",
-    role: "[DRAFT] Giantrex",
-    period: "[DRAFT]",
-    stack: ["Laravel", "PostgreSQL"],
-    // [DRAFT] Public URL to confirm.
-    link: { href: "#", label: "[DRAFT] link" },
+    oneLine: "Language-school booking that holds a seat while the learner pays.",
+    role: "CTO · Giantrex",
+    period: "2026",
+    stack: ["Laravel", "PostgreSQL", "Next.js", "Stripe"],
+    private: true,
+    venture: "Giantrex",
   },
   {
     slug: "blue-banana",
     tier: "supporting",
     status: "in-progress",
     name: "Blue Banana Media Network",
-    oneLine: "[DRAFT] Three GCC news brands on one codebase, Arabic and English.",
+    oneLine: "Three Gulf news brands on one codebase, in Arabic and English.",
     role: "Sole Engineer · Giantrex",
-    period: "[DRAFT]",
+    period: "Nov 2026 — Present",
     stack: ["Laravel", "Filament"],
+    venture: "Giantrex",
   },
   {
     slug: "gas-station",
     tier: "supporting",
     status: "in-progress",
     name: "Fuel station monthly close",
-    oneLine: "[DRAFT] Offline-first capture and a decimal engine exact to the piastre.",
+    oneLine: "Readings captured offline, and month-end sums exact to the piastre.",
     role: "Sole Engineer",
-    period: "[DRAFT]",
-    stack: ["[DRAFT]"],
+    period: "Nov 2026",
+    stack: ["Next.js", "PostgreSQL", "Drizzle", "decimal.js"],
   },
   {
     slug: "be-queuing",
     tier: "supporting",
     status: "holding",
     name: "be-queuing",
-    oneLine: "[DRAFT] A queue system that keeps 30 screens running through network drops.",
+    oneLine: "A queue system that keeps 30 screens running through network drops.",
     role: "Sole Engineer",
-    period: "[DRAFT]",
+    period: "Nov 2026",
     stack: ["Laravel", "PostgreSQL", "Reverb"],
-    // [DRAFT] Internal system with no public URL; Task 6 decides the link.
-    link: { href: "#", label: "[DRAFT] link" },
+    private: true,
   },
   {
     slug: "tiba",
     tier: "craft",
     status: "in-progress",
     name: "Tiba International Trading",
-    oneLine: "[DRAFT] A scroll-driven container journey in German, English and Arabic.",
+    oneLine: "A container's journey told by scrolling, in German, English and Arabic.",
     role: "Sole Engineer",
-    period: "[DRAFT]",
+    period: "Oct 2026 — Present",
     stack: ["Next.js", "Cloudflare"],
   },
   {
@@ -213,11 +214,12 @@ export const projects: Project[] = [
     tier: "craft",
     status: "holding",
     name: "Giantrex website",
-    oneLine: "[DRAFT] Next.js on Workers with a lead bridge into the ERP.",
+    oneLine: "Next.js on Cloudflare Workers, with every enquiry passed straight into the ERP.",
     role: "CTO · Giantrex, with one co-engineer",
-    period: "[DRAFT]",
+    period: "2026",
     stack: ["Next.js", "Cloudflare Workers"],
     link: { href: "https://giantrex.net/", label: "giantrex.net" },
+    venture: "Giantrex",
   },
   {
     slug: "refaq",
@@ -236,10 +238,11 @@ export const projects: Project[] = [
     tier: "craft",
     status: "in-progress",
     name: "Klangwelt Taş",
-    oneLine: "[DRAFT] A Shopify theme with a date-driven season engine.",
-    role: "Sole Engineer",
-    period: "[DRAFT]",
+    oneLine: "A Shopify theme that changes season by the calendar.",
+    role: "Sole Engineer · Giantrex",
+    period: "Nov 2026 — Present",
     stack: ["Shopify", "Liquid"],
+    venture: "Giantrex",
   },
   {
     slug: "welhof",
@@ -268,25 +271,29 @@ export const projects: Project[] = [
 
 export const howIWork = {
   kicker: "How I work",
-  heading: "[DRAFT] Spec, plan, test first, review",
-  body: ["[DRAFT] The mo3gza plugin and the loop it runs."],
+  heading: "Spec, plan, test first, review",
+  body: [
+    "I write the spec before any code: what the system must never do, what it depends on, and what finished looks like. Then I cut it into a plan of small tasks, each with the test that will prove it.",
+    "mo3gza is the Claude Code plugin I wrote to run that loop. Each task goes to a fresh agent that writes the failing test first and then the code. A reviewer, picked from 21 by what the change touches, has to pass the work before the next task starts.",
+    "The agents do the typing. I own the spec, the plan and the review gate, and nothing merges until the tests pass and I have read the review.",
+  ],
   link: { href: "https://github.com/derbalajr/mo3gza", label: "github.com/derbalajr/mo3gza" },
 };
 
 export const workWithMe = {
   kicker: "Work with me",
-  heading: "[DRAFT] Work with me",
+  heading: "Two ways to work with me",
   role: {
     heading: "For a role",
-    body: "[DRAFT] Open to senior roles.",
-    cv: { text: "Download CV", link: "/Omar_Derbala_Senior_Software_Engineer.pdf", hrefLang: "en" },
+    body: "I'm open to senior roles: full-time or contract, remote or relocating.",
+    cv: { text: "Download CV", link: "/Omar_Derbala_CV.pdf", hrefLang: "en" },
     linkedin: { text: "LinkedIn", link: "https://www.linkedin.com/in/derbalajr/" },
     pathHeading: "Path",
     skillsHeading: "Stack",
   },
   project: {
     heading: "For a project",
-    body: "[DRAFT] Through Giantrex or on Upwork.",
+    body: "For a product built end to end, hire Giantrex, the studio where I'm CTO. For a scoped piece of work paid by milestone, hire me on Upwork.",
     giantrex: {
       href: "https://giantrex.net/",
       label: "giantrex.net",
@@ -422,7 +429,7 @@ export const skills: SkillGroup[] = [
 ];
 
 export const testimonialsSection = {
-  kicker: "06 / References",
+  kicker: "References",
   heading: "People I’ve built for",
   // Shown only where the quotes are translations.
   note: "",
@@ -461,7 +468,7 @@ export const testimonials: Testimonial[] = [
 
 export const contact = {
   kicker: "Contact",
-  heading: "[DRAFT] Contact",
+  heading: "Email is the fastest way to reach me",
   email: "derbalajr@gmail.com",
   emailLabel: "Email",
   // wa.me takes the number in international format with no plus, spaces or
