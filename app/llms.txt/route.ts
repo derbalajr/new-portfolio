@@ -1,4 +1,5 @@
 import { getContent, SITE_URL } from "@/data";
+import { projectsByTier } from "@/data/selectors";
 
 // llms.txt (llmstxt.org): a plain-markdown summary for language models and
 // AI answer engines. Not a ranking signal any engine has confirmed, so it is
@@ -17,6 +18,12 @@ export function GET() {
       return `### ${p.name}${link}\n${p.oneLine} ${p.role}, ${p.period}.\n\nStack: ${p.stack.join(", ")}.${article}`;
     })
     .join("\n\n");
+
+  // The four lead projects each have a written case study on the site.
+  const caseStudies = projectsByTier("en", "lead")
+    .filter((p) => p.caseStudy)
+    .map((p) => `- [${p.name}](${SITE_URL}/work/${p.slug}): ${p.oneLine}`)
+    .join("\n");
 
   const roles = c.roles
     .map((r) => `- **${r.title}**, ${r.company} (${r.period}). ${r.description}`)
@@ -55,6 +62,12 @@ ${hero.proofLine}
 ## Giantrex
 
 ${giantrex.tagline}
+
+## Case studies
+
+Each opens on the failure the system prevents, then shows how it holds.
+
+${caseStudies}
 
 ## Selected work
 
