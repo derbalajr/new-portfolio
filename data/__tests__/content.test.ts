@@ -53,10 +53,7 @@ describe.each(mods)("%s projects", (_, mod) => {
   });
 
   it("has no [DRAFT] placeholders left", () => {
-    // Case studies land one per commit; the last one widens this to everything.
-    const { projects, ...rest } = mod;
-    const home = [rest, projects.map(({ caseStudy: _cs, ...p }) => p)];
-    expect(allStrings(home).filter((s) => s.includes("[DRAFT]"))).toEqual([]);
+    expect(allStrings(mod).filter((s) => s.includes("[DRAFT]"))).toEqual([]);
   });
 
   it("the references kicker is not numbered", () => {

@@ -3,8 +3,6 @@
 
 import { SITE_URL } from "./site";
 import type {
-  CaseStudy,
-  DiagramId,
   NavItem,
   ProofItem,
   Project,
@@ -56,21 +54,6 @@ export const systems = {
   supportingHeading: "Also holding",
   craftHeading: "Craft",
 };
-
-/** Placeholder case study; Task 7 replaces each with researched copy. */
-function draftCaseStudy(diagram: DiagramId, name: string): CaseStudy {
-  return {
-    failure: `[DRAFT] The failure ${name} prevents.`,
-    constraints: ["[DRAFT] Constraint."],
-    howItHolds: {
-      body: ["[DRAFT] How it holds."],
-      diagram,
-      diagramCaption: `[DRAFT] Diagram of ${name}.`,
-    },
-    hardParts: [{ problem: "[DRAFT] Problem.", fix: "[DRAFT] Fix." }],
-    results: [],
-  };
-}
 
 // Order matters: lead, then supporting, then craft. data/ar.ts lists the same
 // slugs in the same order.
@@ -250,10 +233,55 @@ export const projects: Project[] = [
     oneLine: "The engineering behind a German food shop: payouts, price law, stock.",
     role: "Sole Engineer · Freelance",
     period: "2025 — Present",
-    stack: ["Shopify", "Liquid", "JavaScript", "Stripe", "DHL"],
+    stack: ["Shopify", "Shopify Flow", "Liquid", "Python", "JavaScript", "WooCommerce", "Stripe", "DHL"],
     link: { href: "https://delecato.de/", label: "delecato.de" },
     image: { src: "/delecato.webp", alt: "Delecato storefront", fit: "center top" },
-    caseStudy: draftCaseStudy("delecato-payout", "Delecato"),
+    caseStudy: {
+      failure:
+        "A customer is shown a price German law does not allow, a payout cannot be matched to the orders behind it, or a parcel cannot be shipped. Each one is small, and each one lands on the owner, who runs the shop alone and answers to the tax office. The invariant: every invoice reconciles to the cent, and every price on the shop is one the law allows.",
+      constraints: [
+        "Payout invoices have to reconcile to the cent. The shop moved from WooCommerce and Stripe to Shopify in early 2026, so a year of payouts sits across two systems and 257 migrated orders.",
+        "German price law (PAngV) applies to every price shown: a unit price beside the total, and no reduction that was never real.",
+        "Food is taxed at 7%, other goods at 19%, shipping follows the goods, and Stripe dispute fees fall under reverse charge (§13b UStG). One invoice can carry several rates.",
+        "Stock is counted in one size and sold in several: a 500 g bag and a 250 g bag draw from the same shelf.",
+        "DHL takes at most 31.5 kg per label, and Shopify's DHL app puts a whole order on one label.",
+      ],
+      howItHolds: {
+        body: [
+          "Everything that touches money is a script that reads Shopify and refuses to write when its own checks fail. The payout generator takes the tax rate from each order line, falling back to 7% for food and 19% for shipping only where no tax line exists. It writes a summary and an invoice per payout, with credit notes for refunds and dispute fees shown as reverse charge. A separate script re-checks every invoice against Shopify's own tax total.",
+          "Prices are guarded the same way. The unit-price script reads the net content from each variant, multiplies out multipacks, and stops if any variant is unresolved or its title and variant disagree. It never uses shipping weight. Every bulk change writes a backup file first and can be undone.",
+          "Shared stock uses Shopify bundles: the smallest size is the stock unit and larger sizes are bundles of it. The rollout previews to a spreadsheet, refuses to apply if the shop changed since the preview, and checks prices afterwards. Parcels are handled by Shopify Flow: a workflow splits a heavy order into parcels of at most 30 kg, under DHL's limit, and if a rule fails nothing changes and the order is tagged for a person.",
+        ],
+        diagram: "delecato-payout",
+        diagramCaption:
+          "Shopify and the old WooCommerce/Stripe data feed scripts that check, preview and keep an undo file before they write: payouts, prices, stock and parcels.",
+      },
+      hardParts: [
+        {
+          problem:
+            "Migrated orders disagreed with Stripe and with each other. Some stored line prices gross and some net, the API reported discounts twice, migrated orders carried the import date, and a few orders were missing from Shopify altogether.",
+          fix: "I rebuilt each payout from the order data, used each order's own tax flag, subtracted only the remainder of the discount, rebuilt the missing orders from the old invoice PDFs, and compared totals with Shopify's subtotal until the difference was zero.",
+        },
+        {
+          problem:
+            "Strike-through prices. German law ties a claimed reduction to the lowest price of the previous 30 days. I checked 75 days of orders: none of the 97 struck-through variants had ever sold at the struck price.",
+          fix: "I removed the strike-through prices and their percentage badges, left the selling prices alone, and kept a backup of the old values.",
+        },
+        {
+          problem:
+            "Shopify resets a bundle's price to the sum of its parts when sizes are linked, and its REST API loses the link between the component lines of one sold bag.",
+          fix: "The rollout always sends the flag that stops the recalculation and verifies prices against its backup, and invoices are built from GraphQL line groups. A Flow workflow lets the owner link a new product's sizes himself by adding a tag.",
+        },
+      ],
+      results: [
+        { value: "494 of 495", label: "orders whose invoice VAT matches Shopify's tax total to the cent; the one exception was edited afterwards" },
+        { value: "18", label: "legacy Stripe and WooCommerce payouts rebuilt from 257 migrated orders" },
+        { value: "176", label: "variants given a legal unit price, across 112 products" },
+        { value: "97", label: "strike-through prices removed after none was found charged" },
+        { value: "13 of 19", label: "legal audit findings fixed and verified live (Sep 2026)" },
+        { value: "17", label: "product groups on shared stock" },
+      ],
+    },
   },
   {
     slug: "hush",
