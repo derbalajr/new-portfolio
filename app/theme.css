@@ -5,3 +5,21 @@
     animation: none !important;
   }
 }
+
+/* Testimonial quote marks: decorative, per language, and kept out of the
+   accessible name where the alt-text syntax is supported. */
+.quote-marks {
+  quotes: "\201C" "\201D";
+}
+:lang(ar) .quote-marks,
+.quote-marks:lang(ar) {
+  quotes: "\00AB" "\00BB";
+}
+.quote-marks::before {
+  content: open-quote;
+  content: open-quote / "";
+}
+.quote-marks::after {
+  content: close-quote;
+  content: close-quote / "";
+}

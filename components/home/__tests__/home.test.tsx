@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import Home from "@/components/Home";
 import { getContent } from "@/data";
 
@@ -124,5 +124,40 @@ describe("Home (ar)", () => {
   it("has one h1", () => {
     render(<Home locale="ar" />);
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+  });
+});
+
+describe("Home accessibility fixes", () => {
+  it("starts with a skip link to #main", () => {
+    const { container } = render(<Home locale="en" />);
+    const first = container.querySelector("a, button")!;
+    expect(first).toHaveAttribute("href", "#main");
+    expect(first).toHaveTextContent("Skip to content");
+    expect(document.getElementById("main")?.tagName).toBe("MAIN");
+  });
+
+  it("localizes the skip link", () => {
+    const { container } = render(<Home locale="ar" />);
+    expect(container.querySelector("a")).toHaveTextContent("تخطَّ إلى المحتوى");
+  });
+
+  it("renders quotes without literal quote marks", () => {
+    render(<Home locale="en" />);
+    const quotes = document.querySelectorAll("#references blockquote p");
+    expect(quotes.length).toBeGreaterThan(0);
+    quotes.forEach((q) => {
+      expect(q.textContent).not.toMatch(/[“”«»]/);
+      expect(q).toHaveClass("quote-marks");
+    });
+  });
+
+  it("Escape closes the menu and returns focus to the toggle", () => {
+    render(<Home locale="en" />);
+    const toggle = screen.getByRole("button", { name: "Open menu" });
+    fireEvent.click(toggle);
+    expect(toggle).toHaveAttribute("aria-expanded", "true");
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    expect(document.activeElement).toBe(toggle);
   });
 });

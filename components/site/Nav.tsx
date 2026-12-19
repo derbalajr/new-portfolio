@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import type { Content } from "@/data";
 import { Mark } from "@/components/brand/Mark";
@@ -23,11 +23,14 @@ export function Nav({
 }) {
   const [open, setOpen] = useState(false);
   const menuId = useId();
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      toggleRef.current?.focus();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -66,6 +69,7 @@ export function Nav({
             {nav.cta.text}
           </ButtonLink>
           <button
+            ref={toggleRef}
             type="button"
             aria-expanded={open}
             aria-controls={menuId}

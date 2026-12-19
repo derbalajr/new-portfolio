@@ -31,7 +31,7 @@ export function References({
             <li key={t.name} className="bg-ground p-6 md:p-10">
               <figure className="flex h-full flex-col gap-6">
                 <blockquote className="text-lg leading-relaxed">
-                  <p>“{t.quote}”</p>
+                  <p className="quote-marks">{t.quote}</p>
                 </blockquote>
                 <figcaption className="mt-auto flex items-center gap-4">
                   <span
