@@ -1,7 +1,7 @@
-import { getContent } from "@/data";
-import { OG_SIZE, OG_TYPE, homeOg } from "@/components/og/card";
+import { OG_SIZE, OG_TYPE, homeOg, homeOgAlt } from "@/components/og/card";
 
-export const alt = getContent("ar").meta.ogAlt;
+// The card is drawn in English for both locales, so its alt text is English too.
+export const alt = homeOgAlt();
 export const size = OG_SIZE;
 export const contentType = OG_TYPE;
 

@@ -52,13 +52,13 @@ export function Node({
         y={sub ? cy - 3 : cy + 4}
         textAnchor="middle"
         fill={tone === "signal" ? COLORS.signal : COLORS.field}
-        fontSize={13}
+        fontSize={14}
         fontWeight={500}
       >
         {label}
       </text>
       {sub ? (
-        <text x={m(cx)} y={cy + 13} textAnchor="middle" fill={MUTE} fontSize={10}>
+        <text x={m(cx)} y={cy + 13} textAnchor="middle" fill={MUTE} fontSize={12}>
           {sub}
         </text>
       ) : null}
@@ -106,7 +106,7 @@ export function Arrow({
       <polygon points={head(pts[n - 2], pts[n - 1])} fill={stroke} />
       {both ? <polygon points={head(pts[1], pts[0])} fill={stroke} /> : null}
       {label && labelAt ? (
-        <text x={m(labelAt[0])} y={labelAt[1]} textAnchor="middle" fill={MUTE} fontSize={10}>
+        <text x={m(labelAt[0])} y={labelAt[1]} textAnchor="middle" fill={MUTE} fontSize={12}>
           {label}
         </text>
       ) : null}
@@ -129,7 +129,7 @@ export function Note({
   tone?: Tone;
 }) {
   return (
-    <text x={m(x)} y={y} textAnchor="middle" fill={STROKE[tone]} fontSize={10}>
+    <text x={m(x)} y={y} textAnchor="middle" fill={STROKE[tone]} fontSize={12}>
       {children}
     </text>
   );

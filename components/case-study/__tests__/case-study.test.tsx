@@ -114,6 +114,15 @@ describe("Bidi", () => {
 });
 
 describe("Diagram", () => {
+  it("sits in a focusable, labelled region that scrolls on narrow screens", () => {
+    render(<Diagram id="akaza-saga" locale="en" />);
+    const caption = getCaseStudy("en", "akaza-travel")!.caseStudy.howItHolds.diagramCaption;
+    const region = screen.getByRole("region", { name: caption });
+    expect(region).toHaveAttribute("tabIndex", "0");
+    expect(region).toHaveClass("overflow-x-auto");
+    expect(region.querySelector("svg")).toHaveClass("min-w-[880px]");
+  });
+
   it("mirrors the flow in Arabic", () => {
     const enSvg = render(<Diagram id="rahwan-custody" locale="en" />).container.innerHTML;
     const arSvg = render(<Diagram id="rahwan-custody" locale="ar" />).container.innerHTML;

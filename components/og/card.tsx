@@ -131,3 +131,17 @@ export async function caseStudyOg(slug: string): Promise<ImageResponse> {
     { ...OG_SIZE, fonts: await fonts() },
   );
 }
+
+/** Alt text for the home card. The card is English in both locales, so is this. */
+export function homeOgAlt() {
+  const c = getContent("en");
+  return `${c.hero.headline} ${c.meta.ogTitle}`;
+}
+
+/** Alt text for a case-study card, in English like the card itself. */
+export function caseStudyOgAlt(slug: string) {
+  const p = getCaseStudy("en", slug);
+  return p
+    ? `Case study: ${p.name}, ${STATUS_TEXT[p.status].toLowerCase()}. ${p.oneLine}`
+    : homeOgAlt();
+}
