@@ -3,52 +3,44 @@ export type Locale = "en" | "ar";
 /** Where a system stands today. Only `holding` earns the signal colour. */
 export type Status = "holding" | "in-progress" | "handed-over" | "offline";
 
-export type NavItem = { name: string; link: string };
+/** Lead projects get full case studies; supporting get cards; craft a dense list. */
+export type Tier = "lead" | "supporting" | "craft";
 
-export type Stat = { value: string; display: string; label: string };
+export type DiagramId = "akaza-saga" | "address-sync" | "rahwan-custody" | "delecato-payout";
+
+export type CaseStudy = {
+  /** "The failure it prevents" — one paragraph naming the invariant. */
+  failure: string;
+  constraints: string[];
+  howItHolds: { body: string[]; diagram: DiagramId; diagramCaption: string };
+  /** One to three. */
+  hardParts: { problem: string; fix: string }[];
+  /** Verified numbers only. */
+  results: { value: string; label: string }[];
+};
 
 export type Project = {
-  num: string;
+  slug: string;
+  tier: Tier;
+  status: Status;
   name: string;
-  subject: string;
+  oneLine: string;
   role: string;
   period: string;
-  description: string;
-  impact: string[];
   stack: string[];
-  link?: string;
-  linkLabel?: string;
-  /** Omitted where no shareable screenshot exists; the plate ships instead. */
-  image?: string;
-  /** CSS object-position for the screenshot. */
-  fit: string;
-  /** Shown behind a screenshot while it decodes. Screenshot cards only. */
-  plateTitle?: string;
-  /** Mono caption under plateTitle. Screenshot cards only. */
-  shot?: string;
-  /**
-   * The media surface for a project with no shareable screenshot: an index of
-   * what the project is, plus a note saying why there's no picture. Every card
-   * keeps the same footprint, so the grid stays regular.
-   */
-  plate?: {
-    entries: { name: string; detail: string }[];
-    note: string;
-  };
-  span: 1 | 2;
-  ratio: "21/9" | "16/10";
+  link?: { href: string; label: string };
+  /** `fit` is the CSS object-position for the screenshot. */
+  image?: { src: string; alt: string; fit: string };
   /** A write-up about the project, linked from its card. */
   article?: { title: string; url: string };
-  /** Set on products shipped under Giantrex; the venture section lists them. */
-  venture?: "Giantrex";
+  caseStudy?: CaseStudy;
 };
 
-export type SkillGroup = {
-  title: string;
-  num: string;
-  span: 2 | 3 | 4;
-  items: string[];
-};
+export type NavItem = { name: string; link: string };
+
+export type ProofItem = { value: string; label: string };
+
+export type SkillGroup = { title: string; items: string[] };
 
 export type Role = {
   period: string;

@@ -1,0 +1,96 @@
+import * as en from "@/data/en";
+import * as ar from "@/data/ar";
+import { caseStudySlugs, getCaseStudy, projectsByTier } from "@/data/selectors";
+import type { Status } from "@/data/types";
+
+const STATUSES: Status[] = ["holding", "in-progress", "handed-over", "offline"];
+const mods = [["en", en], ["ar", ar]] as const;
+
+describe.each(mods)("%s projects", (_, mod) => {
+  it("every status is one of the four", () => {
+    for (const p of mod.projects) expect(STATUSES).toContain(p.status);
+  });
+
+  it("slugs are unique", () => {
+    const slugs = mod.projects.map((p) => p.slug);
+    expect(new Set(slugs).size).toBe(slugs.length);
+  });
+
+  it("lead projects are the four case studies, in order", () => {
+    const lead = mod.projects.filter((p) => p.tier === "lead");
+    expect(lead.map((p) => p.slug)).toEqual(["akaza-travel", "the-address-erp", "rahwan", "delecato"]);
+    for (const p of lead) {
+      expect(p.caseStudy).toBeDefined();
+      expect(p.caseStudy!.hardParts.length).toBeGreaterThanOrEqual(1);
+      expect(p.caseStudy!.hardParts.length).toBeLessThanOrEqual(3);
+    }
+  });
+
+  it("rahwan is offline", () => {
+    expect(mod.projects.find((p) => p.slug === "rahwan")!.status).toBe("offline");
+  });
+
+  it("every holding project has a link", () => {
+    for (const p of mod.projects.filter((p) => p.status === "holding")) expect(p.link).toBeDefined();
+  });
+
+  it("supporting and craft tiers hold the right projects", () => {
+    const slugs = (t: string) => mod.projects.filter((p) => p.tier === t).map((p) => p.slug);
+    expect(slugs("supporting")).toEqual(["hush", "giantrex-erp", "akaza-education", "blue-banana", "gas-station", "be-queuing"]);
+    expect(slugs("craft")).toEqual(["tiba", "giantrex-website", "refaq", "klangwelt", "welhof", "egyptian-customs"]);
+  });
+
+  it("ui.status holds the four labels", () => {
+    expect(Object.keys(mod.ui.status).sort()).toEqual([...STATUSES].sort());
+  });
+
+  it("contact socials carry the full set, without GitLab", () => {
+    const names = mod.contact.socials.map((s) => s.name);
+    for (const n of ["Email", "WhatsApp", "GitHub", "LinkedIn", "Upwork", "dev.to", "Giantrex"]) expect(names).toContain(n);
+    expect(names).not.toContain("GitLab");
+  });
+});
+
+it("anonymised clients stay anonymous (EN)", () => {
+  const hush = en.projects.find((p) => p.slug === "hush")!;
+  const gas = en.projects.find((p) => p.slug === "gas-station")!;
+  expect(hush.name).not.toMatch(/hush/i);
+  expect(hush.name).toMatch(/van-sales|field sales/i);
+  expect(gas.name).toMatch(/fuel station|gas station/i);
+});
+
+it("anonymised clients stay anonymous (AR)", () => {
+  for (const slug of ["hush", "gas-station"]) {
+    expect(ar.projects.find((p) => p.slug === slug)!.name).not.toMatch(/hush/i);
+  }
+});
+
+it("EN and AR list the same slugs in the same order", () => {
+  expect(ar.projects.map((p) => p.slug)).toEqual(en.projects.map((p) => p.slug));
+});
+
+it("en.ui.status uses the exact labels", () => {
+  expect(en.ui.status).toEqual({
+    holding: "HOLDING",
+    "in-progress": "IN PROGRESS",
+    "handed-over": "HANDED OVER",
+    offline: "OFFLINE",
+  });
+});
+
+describe("selectors", () => {
+  it("projectsByTier filters by tier, keeping order", () => {
+    expect(projectsByTier("en", "lead").map((p) => p.slug)).toEqual(["akaza-travel", "the-address-erp", "rahwan", "delecato"]);
+    expect(projectsByTier("ar", "craft")).toHaveLength(6);
+  });
+
+  it("caseStudySlugs lists EN lead projects with a case study", () => {
+    expect(caseStudySlugs()).toEqual(["akaza-travel", "the-address-erp", "rahwan", "delecato"]);
+  });
+
+  it("getCaseStudy returns the project with its case study, or undefined", () => {
+    expect(getCaseStudy("ar", "rahwan")?.caseStudy.howItHolds.diagram).toBe("rahwan-custody");
+    expect(getCaseStudy("en", "tiba")).toBeUndefined();
+    expect(getCaseStudy("en", "nope")).toBeUndefined();
+  });
+});

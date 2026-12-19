@@ -5,4 +5,5 @@ export const BANNED: RegExp[] = [
   /\bstg\./i,
   /grafana\.addressinv\.com/i,
   /ocr\.mytai\.app/i,
+  /Live product/,
 ];

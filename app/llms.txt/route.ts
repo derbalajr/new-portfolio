@@ -7,13 +7,14 @@ export const dynamic = "force-static";
 
 export function GET() {
   const c = getContent("en");
-  const hero = c.heroData;
+  const hero = c.hero;
+  const giantrex = c.workWithMe.project.giantrex;
 
   const projects = c.projects
     .map((p) => {
-      const link = p.link ? ` — ${p.link}` : "";
+      const link = p.link?.href.startsWith("http") ? ` — ${p.link.href}` : "";
       const article = p.article ? `\n\nWrite-up: [${p.article.title}](${p.article.url})` : "";
-      return `### ${p.name}${link}\n${p.subject}. ${p.role}, ${p.period}.\n\n${p.description}\n\nStack: ${p.stack.join(", ")}.${article}`;
+      return `### ${p.name}${link}\n${p.oneLine} ${p.role}, ${p.period}.\n\nStack: ${p.stack.join(", ")}.${article}`;
     })
     .join("\n\n");
 
@@ -34,25 +35,19 @@ export function GET() {
 
 > ${c.meta.personDescription}
 
-${hero.tagline}
+${hero.proofLine}
 
 - Website: ${SITE_URL} (English), ${SITE_URL}/ar (Arabic)
-- Company: Giantrex — ${c.giantrex.link.href} (CTO & Partner)
+- Company: Giantrex — ${giantrex.href} (CTO & Partner)
 - Location: Cairo, Egypt (GMT+3), works remotely
 - Email: ${c.contact.email}
 - Profiles: ${c.contact.socials.map((s) => `${s.name} ${s.url}`).join(" · ")}
 - Upwork: Top Rated, 100% Job Success
-- CV: ${SITE_URL}${hero.cta.secondary.link}
-
-## About
-
-${c.about.lead}
-
-${c.about.body.join("\n\n")}
+- CV: ${SITE_URL}${c.workWithMe.role.cv.link}
 
 ## Giantrex
 
-${c.giantrex.tagline} ${c.giantrex.body}
+${giantrex.tagline}
 
 ## Selected work
 

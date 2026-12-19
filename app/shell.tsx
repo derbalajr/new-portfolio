@@ -296,17 +296,18 @@ export function RootShell({
     "@context": "https://schema.org",
     "@type": "ItemList",
     "@id": `${m.url}/#work`,
-    name: c.work.heading,
+    name: c.systems.heading,
     itemListElement: c.projects.map((p, i) => ({
       "@type": "ListItem",
       position: i + 1,
       item: {
         "@type": "CreativeWork",
         name: p.name,
-        description: p.description,
-        ...(p.link ? { url: p.link } : {}),
+        description: p.oneLine,
+        // Only external links: internal ones point at the case study itself.
+        ...(p.link?.href.startsWith("http") ? { url: p.link.href } : {}),
         creator: { "@id": `${SITE_URL}/#person` },
-        ...(p.venture
+        ...(p.role.includes("Giantrex")
           ? { producer: { "@id": "https://giantrex.net/#organization" } }
           : {}),
         keywords: p.stack.join(", "),

@@ -1,448 +1,298 @@
-// Arabic copy. Mirrors data/en.ts export for export; data/index.ts checks the
-// two stay the same shape. Product, company and tool names stay in Latin
-// script, as they are written in Egyptian tech writing, and digits stay
-// Western.
+// النص العربي. يطابق كل تصدير في data/en.ts؛ ويتحقق data/index.ts من تطابق
+// الشكل. النصوص المعلّمة بـ [DRAFT] مؤقتة: نص الصفحة الرئيسية في Task 6،
+// ودراسات الحالة في Task 7.
 
 import { SITE_URL } from "./site";
-import type { NavItem, Stat, Project, SkillGroup, Role, Testimonial } from "./types";
+import type {
+  CaseStudy,
+  DiagramId,
+  NavItem,
+  ProofItem,
+  Project,
+  SkillGroup,
+  Role,
+  Status,
+  Testimonial,
+} from "./types";
 
-export const navItems: NavItem[] = [
-  { name: "Giantrex", link: "#giantrex" },
-  { name: "الأعمال", link: "#work" },
-  { name: "التقنيات", link: "#stack" },
-  { name: "الخبرة", link: "#path" },
-  { name: "التوصيات", link: "#words" },
+const navItems: NavItem[] = [
+  { name: "الأنظمة", link: "#systems" },
+  { name: "طريقة عملي", link: "#how-i-work" },
+  { name: "اعمل معي", link: "#work-with-me" },
+  { name: "التوصيات", link: "#references" },
 ];
 
-export const heroData = {
-  badge: "عمر دربالة · المدير التقني وشريك في Giantrex",
-  headline: ["أبني الأنظمة", "التي تُدار بها"],
-  headlineAccent: "الشركات.",
-  tagline:
-    "المدير التقني وشريك في Giantrex، ومهندس برمجيات أول. أصمّم وأبني المنصات التي تُدار بها الأعمال، من نموذج البيانات حتى الواجهة، بأي تقنية تتطلبها المشكلة.",
-  proof: ["★ Top Rated على Upwork", "نسبة نجاح 100%", "أكثر من 4 سنوات في بيئة الإنتاج"],
+export const nav = {
+  items: navItems,
+  cta: { text: "لنتحدث", link: "#work-with-me" },
+};
+
+export const hero = {
+  headline: "أنظمة لا يُسمح لها بالفشل.",
+  proofLine:
+    "[DRAFT] مدفوعات لا تُخصم مرتين. حسابات تتوازن حتى آخر قرش. طوابير تستمر حين تنقطع الشبكة.",
+  cta: {
+    primary: { text: "توظّف؟ السيرة الذاتية ودراسات الحالة", link: "#work-with-me-role" },
+    secondary: { text: "لديك مشروع؟ لنبدأ", link: "#work-with-me-project" },
+  },
   portrait: {
     src: "/omar-derbala-headshot.webp",
     width: 1200,
     height: 1607,
-    alt: "عمر دربالة، المدير التقني وشريك في Giantrex",
-    caption: "عمر دربالة",
-    status: "متصل",
-  },
-  cta: {
-    primary: { text: "تصفّح المشاريع", link: "#work" },
-    secondary: {
-      text: "تحميل السيرة الذاتية (بالإنجليزية)",
-      hrefLang: "en",
-      link: "/Omar_Derbala_Senior_Software_Engineer.pdf",
-    },
+    alt: "عمر دربالة",
   },
 };
 
-export const ticker: string[] = [
-  "Laravel",
-  "PostgreSQL",
-  "Next.js",
-  "React",
-  "TypeScript",
-  "Redis",
-  "Octane",
-  "Docker",
-  "Shopify",
-  "Stripe",
-  "Flutter",
-  "Node.js",
-  "GraphQL",
-  "DDD",
+export const proof: ProofItem[] = [
+  { value: "6,000+", label: "مستخدم لنظام ERP في The Address" },
+  { value: "2,828", label: "اختبارًا على مسار الأموال في Akaza" },
+  { value: "EGP 2M+", label: "قيمة طلبات وُصّلت عبر Rahwan" },
+  { value: "Top Rated", label: "نسبة نجاح 100% على Upwork" },
 ];
 
-export const about = {
-  kicker: "01 / نبذة",
-  lead: "أربع سنوات في بناء أنظمة تعتمد عليها الشركات فعلًا — أنظمة ERP وCRM، ومنصات حجز، وأسواق إلكترونية.",
-  body: [
-    "أنا شريك في Giantrex ومديرها التقني. تبني الشركة البرمجيات وأنظمة الذكاء الاصطناعي ومحاكاة الواقع الممتد، وأتولى معمارية كل منتج برمجي تطلقه. وإلى جانبها أعمل مهندسًا أول على نظام ERP/CRM متعدد المستأجرين يستخدمه أكثر من 6,000 موظف، على الواجهتين الخلفية والأمامية معًا بدل أن أسلّم واجهة برمجية وأمضي، وأقبل عقودًا مختارة عبر Upwork.",
-    "أكثر ما أفخر به عادةً هو العمل البعيد عن الأضواء: حسابات مالية لا تنحرف، وتكاملات مع الموردين تصمد حين يغيّر المورد شيئًا، ومزامنة بين نظامين لا يتفقان على أيّ البيانات هي الصحيحة.",
-  ],
+export const systems = {
+  kicker: "الأنظمة",
+  heading: "[DRAFT] أنظمة بنيتها، وهل ما زالت صامدة اليوم",
+  leadHeading: "دراسات الحالة",
+  supportingHeading: "صامدة أيضًا",
+  craftHeading: "الحرفة",
 };
 
-export const stats: Stat[] = [
-  { value: "4+", display: "4+", label: "سنوات في بيئة الإنتاج" },
-  { value: "6000+", display: "6,000+", label: "مستخدم يوميًا" },
-  { value: "3", display: "3", label: "أنظمة حكومية وطنية" },
-  { value: "100%", display: "100%", label: "نسبة النجاح على Upwork" },
-];
-
-export const giantrex = {
-  kicker: "02 / شركتي",
-  role: "المدير التقني والشريك",
-  logo: {
-    src: "/giantrex-lockup.png",
-    width: 837,
-    height: 129,
-  },
-  tagline: "برمجيات، وذكاء اصطناعي، ومحاكاة بالواقع الممتد.",
-  body: "تبني Giantrex برمجيات يجب أن تصمد في بيئة الإنتاج: محركات حجز، ومنصات لوجستية، وتكاملات للتجارة الإلكترونية. وبصفتي شريكًا ومديرًا تقنيًا أحدد التوجه التقني، وأختار التقنيات، وأصمم معمارية كل منتج برمجي، ثم أكتب أصعب أجزائه بنفسي.",
-  practicesHeading: "ما نبنيه",
-  shippedHeading: "منتجات أطلقناها في Giantrex",
-  visit: "زيارة",
-  practices: [
-    {
-      name: "البرمجيات والذكاء الاصطناعي والأتمتة",
-      detail: "منصات، وتطبيقات، ووكلاء ذكاء اصطناعي، وأتمتة",
+/** دراسة حالة مؤقتة؛ تستبدلها Task 7 بنص موثّق. */
+function draftCaseStudy(diagram: DiagramId, name: string): CaseStudy {
+  return {
+    failure: `[DRAFT] الفشل الذي يمنعه ${name}.`,
+    constraints: ["[DRAFT] قيد."],
+    howItHolds: {
+      body: ["[DRAFT] كيف يصمد."],
+      diagram,
+      diagramCaption: `[DRAFT] مخطط ${name}.`,
     },
-    {
-      name: "الواقع الممتد والمحاكاة والتدريب",
-      detail: "برامج تدريب، ومحاكاة، وبيئات غامرة",
-    },
-  ],
-  link: { href: "https://giantrex.net/", label: "giantrex.net" },
-};
+    hardParts: [{ problem: "[DRAFT] المشكلة.", fix: "[DRAFT] الحل." }],
+    results: [],
+  };
+}
 
-export const work = {
-  kicker: "03 / أعمال مختارة",
-  heading: "أنظمة تعمل في بيئة الإنتاج",
-  blurb: "تسع منصات في مجالات المؤسسات والحكومة والسفر والخدمات اللوجستية والتجارة.",
-};
-
+// الترتيب مهم ويطابق data/en.ts: الرئيسية، ثم الداعمة، ثم الحرفة.
 export const projects: Project[] = [
   {
-    num: "01",
+    slug: "akaza-travel",
+    tier: "lead",
+    status: "holding",
     name: "Akaza Travel",
-    subject: "حجز الفنادق والجولات والتنقلات",
-    role: "المدير التقني وكبير المهندسين · Giantrex",
+    oneLine: "حجز الفنادق والجولات والتنقلات في سلة واحدة.",
+    role: "المدير التقني والمهندس الرئيسي · Giantrex",
     period: "فبراير 2026 — حتى الآن",
-    description:
-      "ثلاثة منتجات قابلة للحجز في سلة واحدة: فنادق عبر Hotelbeds، وجولات سياحية بتقويم إتاحة خاص وأيام محجوبة وتسعير حسب فئة الضيف، وتنقلات من المطار وإليه مسعّرة حسب المسار وفئة المركبة. تُثبَّت الأسعار وشروط الإلغاء لحظة الحجز، فلا يغيّر أي تعديل لاحق من المورد حجزًا مؤكدًا. تمر المدفوعات عبر Stripe وPayPal من خلال واجهة دفع موحدة، مع حساب دقيق بالأعداد الصحيحة لكل مبلغ متعدد العملات. ويحيط بذلك محرك عروض ترويجية بحملات موجهة وأكواد مولّدة وشروط استحقاق وتقارير استخدام، وسجلات عملاء تشمل العملاء المحتملين والملاحظات، وإشعارات بقوالب، وقسائم PDF، وتقارير إيرادات — والمنصة كلها بالإنجليزية والألمانية والفرنسية.",
-    impact: [
-      "فنادق وجولات وتنقلات",
-      "بنك أسرّة Hotelbeds",
-      "Stripe + PayPal",
-      "EN / DE / FR",
-    ],
-    stack: [
-      "Laravel 12",
-      "PostgreSQL",
-      "Redis",
-      "Octane",
-      "Next.js 16",
-      "React 19",
-      "Three.js",
-      "Stripe",
-      "Hotelbeds",
-    ],
-    link: "https://akazatravel.com/",
-    linkLabel: "akazatravel.com",
-    image: "/akaza.webp",
-    fit: "center top",
-    plateTitle: "Akaza Travel",
-    shot: "منتج قيد التشغيل",
-    span: 2,
-    ratio: "21/9",
-    venture: "Giantrex",
+    stack: ["Laravel 12", "PostgreSQL", "Redis", "Octane", "Next.js 16", "React 19", "Stripe", "Hotelbeds"],
+    link: { href: "https://akazatravel.com/", label: "akazatravel.com" },
+    image: { src: "/akaza.webp", alt: "موقع الحجز Akaza Travel", fit: "center top" },
+    caseStudy: draftCaseStudy("akaza-saga", "Akaza Travel"),
   },
   {
-    num: "02",
+    slug: "the-address-erp",
+    tier: "lead",
+    status: "holding",
+    name: "نظام ERP/CRM متعدد المستأجرين في The Address Investments",
+    oneLine: "قاعدة شيفرة واحدة، وثلاثة مستأجرين، وأكثر من 6,000 موظف.",
+    role: "مهندس برمجيات أول",
+    period: "يناير 2025 — حتى الآن",
+    stack: ["Laravel 12", "PHP 8.4", "PostgreSQL", "Redis", "Octane", "Reverb", "Next.js 16", "React 19", "Odoo"],
+    link: { href: "/ar/work/the-address-erp", label: "دراسة الحالة" },
+    caseStudy: draftCaseStudy("address-sync", "نظام ERP/CRM"),
+  },
+  {
+    slug: "rahwan",
+    tier: "lead",
+    status: "offline",
     name: "Rahwan",
-    subject: "منصة توصيل وإدارة مخزون",
-    role: "المدير التقني ومهندس الواجهة الخلفية الوحيد · Giantrex",
-    period: "نوفمبر 2025 — حتى الآن",
-    description:
-      "منصة لوجستية متعددة الأطراف للتجار في مصر، تخدم البائعين ومندوبي التوصيل وموظفي المستودعات والعملاء. تنتقل الشحنات من البائع إلى المستودع ثم إلى العميل عبر دورة حياة من إحدى عشرة حالة، مع توثيق كل عملية تسلّم برمز QR، وتأكيد الاستلام برمز تحقق لمرة واحدة (OTP). وفي الأساس دفتر قيود دائن ومدين يسوّي مبالغ الدفع عند الاستلام ورسوم الشحن وقيم الطلبات في محافظ البائعين، لتُصرف دفعات أو تُحصَّل. بنيت الواجهة الخلفية، ولوحة الإدارة وبوابة العملاء، وتطبيق Flutter للبائعين والمندوبين، وتطبيق Shopify — المنشور الآن على Shopify App Store — يسحب طلبات التجار مباشرة.",
-    impact: [
-      "بائعون ومندوبون ومستودعات وعملاء",
-      "تسوية الدفع عند الاستلام",
-      "ويب وإدارة وموبايل وShopify",
-    ],
-    stack: [
-      "Laravel 12",
-      "PostgreSQL",
-      "Octane",
-      "Next.js 15",
-      "React 19",
-      "Flutter",
-      "Shopify",
-      "Leaflet",
-    ],
+    oneLine: "توصيل الميل الأخير مع تسوية الدفع عند الاستلام في دفتر حسابات.",
+    role: "المدير التقني والمهندس الوحيد للواجهة الخلفية · Giantrex",
+    period: "نوفمبر 2025 — 2026",
+    stack: ["Laravel 12", "PostgreSQL", "Octane", "Next.js 15", "React 19", "Flutter", "Shopify"],
+    image: { src: "/rahwan.webp", alt: "لوحة تحكم Rahwan للتوصيل", fit: "center top" },
     article: {
       title: "Cash on delivery is a ledger problem",
       url: "https://dev.to/derbalajr/cash-on-delivery-is-a-ledger-problem-3oec",
     },
-    link: "https://rahwan.co/",
-    linkLabel: "rahwan.co",
-    image: "/rahwan.webp",
-    fit: "center top",
-    plateTitle: "Rahwan",
-    shot: "منتج قيد التشغيل",
-    span: 1,
-    ratio: "16/10",
-    venture: "Giantrex",
+    caseStudy: draftCaseStudy("rahwan-custody", "Rahwan"),
   },
   {
-    num: "03",
-    name: "Rahwan Shipping",
-    subject: "تطبيق Shopify لتوصيل الميل الأخير",
-    role: "المدير التقني والمهندس الوحيد · Giantrex",
-    period: "2026 — حتى الآن",
-    description:
-      "تطبيق Shopify يحوّل شركة شحن محلية إلى خيار شحن عند الدفع. تأتي الأسعار الحية من Carrier Service API، وتُرسل الطلبات إلى شركة الشحن تلقائيًا، ومع تحرك الطرد يكتب التطبيق حالات التنفيذ وأحداث التوصيل في Shopify، فيظهر الطلب «مُنفَّذًا» ويحصل العميل على رابط التتبع. بُني بأقل الصلاحيات الممكنة، مع webhooks الامتثال الثلاثة التي تشترطها GDPR، ومراقبة لسلامة الـ webhooks تنبّه التاجر إذا توقفت الطلبات عن الوصول، ومهمة خلفية لإعادة المحاولة بفواصل زمنية متزايدة.",
-    impact: [
-      "منشور على Shopify App Store",
-      "أسعار حية عبر Carrier Service API",
-      "تحديث التنفيذ والتتبع في Shopify",
-    ],
-    stack: [
-      "React Router 7 (Remix)",
-      "Prisma",
-      "PostgreSQL",
-      "Polaris",
-      "App Bridge",
-      "Shopify Admin API",
-      "Laravel",
-    ],
-    link: "https://apps.shopify.com/rahwan",
-    linkLabel: "apps.shopify.com/rahwan",
-    image: "/rahwan-shopify.webp",
-    fit: "center top",
-    plateTitle: "Rahwan Shipping",
-    shot: "Shopify App Store",
-    span: 1,
-    ratio: "16/10",
-    venture: "Giantrex",
+    slug: "delecato",
+    tier: "lead",
+    status: "holding",
+    name: "الأنظمة الخلفية لـ Delecato",
+    oneLine: "الهندسة خلف متجر أغذية ألماني: المدفوعات وقانون الأسعار والمخزون.",
+    role: "المهندس الوحيد · عمل حر",
+    period: "2025 — حتى الآن",
+    stack: ["Shopify", "Liquid", "JavaScript", "Stripe", "DHL"],
+    link: { href: "https://delecato.de/", label: "delecato.de" },
+    image: { src: "/delecato.webp", alt: "متجر Delecato", fit: "center top" },
+    caseStudy: draftCaseStudy("delecato-payout", "Delecato"),
   },
   {
-    num: "04",
+    slug: "hush",
+    tier: "supporting",
+    status: "holding",
+    name: "نظام خلفي للمبيعات الميدانية",
+    oneLine: "[DRAFT] إرسال طلبات آمن من التكرار إلى نظام ERP غير مستقر، مع سياج جغرافي.",
+    role: "مهندس واجهة خلفية",
+    period: "[DRAFT]",
+    stack: ["Laravel", "PostgreSQL", "Odoo"],
+    link: { href: "#", label: "[DRAFT] رابط" },
+  },
+  {
+    slug: "giantrex-erp",
+    tier: "supporting",
+    status: "holding",
+    name: "Giantrex ERP",
+    oneLine: "[DRAFT] محاسبة بالقيد المزدوج متعددة العملات مع الفاتورة الإلكترونية.",
+    role: "المدير التقني · Giantrex، مع مهندس شريك",
+    period: "[DRAFT]",
+    stack: ["Laravel", "PostgreSQL", "Next.js"],
+    link: { href: "https://erp.giantrex.net/", label: "erp.giantrex.net" },
+  },
+  {
+    slug: "akaza-education",
+    tier: "supporting",
+    status: "holding",
+    name: "AKAZA Education",
+    oneLine: "[DRAFT] حجز مدرسة لغات يحجز المقعد أثناء الدفع.",
+    role: "[DRAFT] Giantrex",
+    period: "[DRAFT]",
+    stack: ["Laravel", "PostgreSQL"],
+    link: { href: "#", label: "[DRAFT] رابط" },
+  },
+  {
+    slug: "blue-banana",
+    tier: "supporting",
+    status: "in-progress",
+    name: "Blue Banana Media Network",
+    oneLine: "[DRAFT] ثلاث علامات إخبارية خليجية على قاعدة شيفرة واحدة.",
+    role: "المهندس الوحيد · Giantrex",
+    period: "[DRAFT]",
+    stack: ["Laravel", "Filament"],
+  },
+  {
+    slug: "gas-station",
+    tier: "supporting",
+    status: "in-progress",
+    name: "الإقفال الشهري لمحطة وقود",
+    oneLine: "[DRAFT] تسجيل يعمل دون اتصال ومحرك حسابات دقيق حتى القرش.",
+    role: "المهندس الوحيد",
+    period: "[DRAFT]",
+    stack: ["[DRAFT]"],
+  },
+  {
+    slug: "be-queuing",
+    tier: "supporting",
+    status: "holding",
+    name: "be-queuing",
+    oneLine: "[DRAFT] نظام طوابير يُبقي 30 شاشة تعمل رغم انقطاع الشبكة.",
+    role: "المهندس الوحيد",
+    period: "[DRAFT]",
+    stack: ["Laravel", "PostgreSQL", "Reverb"],
+    link: { href: "#", label: "[DRAFT] رابط" },
+  },
+  {
+    slug: "tiba",
+    tier: "craft",
+    status: "in-progress",
+    name: "Tiba International Trading",
+    oneLine: "[DRAFT] رحلة حاوية تُروى بالتمرير بالألمانية والإنجليزية والعربية.",
+    role: "المهندس الوحيد",
+    period: "[DRAFT]",
+    stack: ["Next.js", "Cloudflare"],
+  },
+  {
+    slug: "giantrex-website",
+    tier: "craft",
+    status: "holding",
+    name: "موقع Giantrex",
+    oneLine: "[DRAFT] Next.js على Workers مع ربط العملاء المحتملين بنظام ERP.",
+    role: "المدير التقني · Giantrex، مع مهندس شريك",
+    period: "[DRAFT]",
+    stack: ["Next.js", "Cloudflare Workers"],
+    link: { href: "https://giantrex.net/", label: "giantrex.net" },
+  },
+  {
+    slug: "refaq",
+    tier: "craft",
+    status: "holding",
     name: "REFAQ",
-    subject: "متجر ثنائي اللغة لدار تصميم رخام",
+    oneLine: "متجر ثنائي اللغة لدار تصميم رخام في القاهرة.",
     role: "المهندس الوحيد",
     period: "أكتوبر 2026 — حتى الآن",
-    description:
-      "معرض ومتجر لدار في القاهرة تنحت الأثاث والقطع من الحجر الطبيعي، بالعربية والإنجليزية مع تخطيط كامل من اليمين إلى اليسار. لكل قطعة مقاسات وأنواع حجر، ولكل تركيبة سعرها ومخزونها ومدة تنفيذها. يجمع الزائر طلبه ويرسله دون تسجيل حساب: يعيد الخادم تسعير كل بند، ويحفظ الطلب مرة واحدة مهما تكرر الضغط على الزر، ويصدر رقمًا مرجعيًا ويحوّله إلى WhatsApp ليؤكده الفريق. وخلف ذلك لوحة إدارة للمنتجات والخيارات وأنواع الحجر والصور، وصندوق طلبات مع تصدير CSV، وبطاقات QR قابلة للطباعة لقطع المعارض، وتنبيهات بالبريد وملخصات يومية، وحسابات إدارة بالدعوة فقط. يعمل على Cloudflare Workers وD1 وR2 بتكلفة شبه معدومة شهريًا، وأُطلق في الوقت المناسب لمعرض La Marchée للتصميم.",
-    impact: [
-      "عربي / إنجليزي، RTL كامل",
-      "تسعير ومخزون لكل خيار",
-      "بطاقات QR لقطع المعارض",
-      "Cloudflare Workers + D1",
-    ],
-    stack: [
-      "React Router 8",
-      "TypeScript",
-      "Cloudflare Workers",
-      "D1",
-      "Drizzle",
-      "R2",
-      "Better Auth",
-      "Tailwind CSS",
-      "Playwright",
-    ],
-    link: "https://refaqeg.com/ar",
-    linkLabel: "refaqeg.com",
-    image: "/refaq.webp",
-    fit: "center top",
-    plateTitle: "نُحتت لترافقك العمر",
-    shot: "refaqeg.com — قيد التشغيل",
-    span: 1,
-    ratio: "16/10",
+    stack: ["React Router 8", "TypeScript", "Cloudflare Workers", "D1", "Drizzle", "R2"],
+    link: { href: "https://refaqeg.com/ar", label: "refaqeg.com" },
+    image: { src: "/refaq.webp", alt: "متجر REFAQ", fit: "center top" },
   },
   {
-    num: "05",
-    name: "The Address Investments",
-    subject: "نظام ERP/CRM متعدد المستأجرين",
-    role: "مهندس برمجيات أول",
-    period: "يناير 2025 — حتى الآن",
-    description:
-      "نظام ERP/CRM مؤسسي يستخدمه أكثر من 6,000 موظف في وحدتي أعمال، ويغطي المبيعات والموارد البشرية والمالية والتعلّم وسلاسل الإمداد. أتولى نطاقات العملاء المحتملين والصفقات والوحدات والموارد البشرية والتعلّم وسلاسل الإمداد والحجوزات، على الواجهة الخلفية بـ Laravel والواجهة الأمامية بـ Next.js.",
-    impact: [
-      "أكثر من 6,000 مستخدم يوميًا",
-      "معمارية ثنائية المستأجرين",
-      "مزامنة ثنائية الاتجاه مع Odoo v19",
-    ],
-    stack: [
-      "Laravel 12",
-      "PHP 8.4",
-      "PostgreSQL",
-      "Redis",
-      "Octane",
-      "Next.js 16",
-      "React 19",
-      "TypeScript",
-    ],
-    image: "/the_address.webp",
-    fit: "center top",
-    plateTitle: "The Address Investments",
-    shot: "منتج قيد التشغيل",
-    span: 1,
-    ratio: "16/10",
+    slug: "klangwelt",
+    tier: "craft",
+    status: "in-progress",
+    name: "Klangwelt Taş",
+    oneLine: "[DRAFT] قالب Shopify بمحرك مواسم يعتمد على التاريخ.",
+    role: "المهندس الوحيد",
+    period: "[DRAFT]",
+    stack: ["Shopify", "Liquid"],
   },
   {
-    num: "06",
-    name: "مصلحة الجمارك المصرية",
-    subject: "تحديث منظومة الجمارك على المستوى الوطني",
-    role: "مهندس Full Stack · ACME IES",
-    period: "2024 — 2025",
-    description:
-      "مبادرة وطنية لتحديث عمليات الجمارك في مصر: واجهة خلفية بمعمارية الخدمات المصغّرة، وواجهات برمجية لتسجيل المخلّصين الجمركيين والوكلاء وأصحاب المصلحة، خلف مصادقة متعددة العوامل.",
-    impact: ["نشر على المستوى الوطني", "خدمات مصغّرة", "مصادقة متعددة العوامل"],
-    stack: ["Laravel", "PHP", "MySQL", "Next.js", "GitLab CI"],
-    link: "https://customs.gov.eg/",
-    linkLabel: "customs.gov.eg",
-    image: "/customs.webp",
-    fit: "center top",
-    plateTitle: "الجمارك، رقميًا",
-    shot: "customs.gov.eg — قيد التشغيل",
-    span: 1,
-    ratio: "16/10",
-  },
-  {
-    num: "07",
-    name: "التحول الرقمي الحكومي في مصر",
-    subject: "الأرشيف الوطني والصوامع الوطنية",
-    role: "مهندس Full Stack · ACME IES",
-    period: "2022 — 2024",
-    description:
-      "نظامان وطنيان. منصة الأرشيف الوطني ترقمن السجلات العامة في مصر، مع صلاحيات قائمة على الأدوار ونموذج أذونات مخصص. ومنصة الصوامع الوطنية تدير لوجستيات الحبوب على IBM Cloud Paks، مع خدمات Node.js تقرأ موازين البسكول في الصوامع على مستوى الجمهورية.",
-    impact: [
-      "نظامان وطنيان",
-      "تحكم بالوصول قائم على الأدوار",
-      "IBM Cloud Paks",
-    ],
-    stack: ["Laravel", "PHP", "Node.js", "MySQL", "IBM Cloud Paks"],
-    fit: "center top",
-    plate: {
-      entries: [
-        {
-          name: "الأرشيف الوطني",
-          detail: "السجلات العامة · صلاحيات قائمة على الأدوار",
-        },
-        {
-          name: "الصوامع الوطنية",
-          detail: "لوجستيات الحبوب · IBM Cloud Paks",
-        },
-      ],
-      note: "لا توجد لقطة شاشة عامة — أنظمة داخلية",
-    },
-    span: 1,
-    ratio: "16/10",
-  },
-  {
-    num: "08",
+    slug: "welhof",
+    tier: "craft",
+    status: "handed-over",
     name: "Welhof",
-    subject: "تجارة إلكترونية للأجهزة المجدَّدة",
+    oneLine: "الواجهة الخلفية لمتجر هولندي للأجهزة المجدَّدة.",
     role: "مهندس واجهة خلفية · TSR Ventures",
     period: "سبتمبر 2024 — مارس 2025",
-    description:
-      "الواجهة الخلفية لمنصة تجارة إلكترونية هولندية تبيع الأجهزة المنزلية المجدَّدة: إدارة المنتجات والفئات، وتتبع المستودعات والمخزون، ومعالجة الطلبات وحركة المخزون خلف واجهة المتجر.",
-    impact: ["السوق الهولندي", "إدارة المستودعات", "تتبع المخزون"],
     stack: ["PHP", "Yii", "MySQL", "Linux"],
-    image: "/welhof.webp",
-    fit: "center top",
-    plateTitle: "Welhof",
-    shot: "منتج قيد التشغيل",
-    span: 1,
-    ratio: "16/10",
+    image: { src: "/welhof.webp", alt: "متجر Welhof", fit: "center top" },
   },
   {
-    num: "09",
-    name: "Delecato",
-    subject: "تجارة إلكترونية لأغذية فاخرة",
-    role: "مهندس Full Stack",
-    period: "فبراير — أبريل 2025",
-    description:
-      "متجر إلكتروني لعلامة تجارية مقرها ألمانيا تبيع التمور والمكسرات والفواكه المجففة. بنيت واجهة المتجر وهيكلة المنتجات وتحسينات الأداء، مع مدفوعات Stripe وأتمتة الشحن عبر DPD. سبع مجموعات، وقائمة أمنيات وعرض سريع، وصفحة دفع تدعم Klarna وPayPal وApple Pay.",
-    impact: [
-      "السوق الألماني",
-      "متجر DE / EN / AR",
-      "دفع عبر Stripe وKlarna",
-      "أتمتة الشحن عبر DPD",
-    ],
-    stack: ["Shopify", "Liquid", "JavaScript", "Stripe"],
-    link: "https://delecato.de/",
-    linkLabel: "delecato.de",
-    image: "/delecato.webp",
-    fit: "center top",
-    plateTitle: "Der Orient direkt vor deiner Tür",
-    shot: "delecato.de — قيد التشغيل",
-    span: 1,
-    ratio: "16/10",
+    slug: "egyptian-customs",
+    tier: "craft",
+    status: "handed-over",
+    name: "مصلحة الجمارك المصرية",
+    oneLine: "واجهات تسجيل برمجية لتحديث منظومة الجمارك الوطنية.",
+    role: "مهندس Full Stack · ACME IES",
+    period: "2024 — 2025",
+    stack: ["Laravel", "PHP", "MySQL", "Next.js", "GitLab CI"],
+    link: { href: "https://customs.gov.eg/", label: "customs.gov.eg" },
+    image: { src: "/customs.webp", alt: "موقع مصلحة الجمارك المصرية", fit: "center top" },
   },
 ];
 
-export const skillsSection = {
-  kicker: "04 / القدرات",
-  heading: "ما أعمل به",
+export const howIWork = {
+  kicker: "طريقة عملي",
+  heading: "[DRAFT] المواصفة، ثم الخطة، ثم الاختبار أولًا، ثم المراجعة",
+  body: ["[DRAFT] إضافة mo3gza والحلقة التي تديرها."],
+  link: { href: "https://github.com/derbalajr/mo3gza", label: "github.com/derbalajr/mo3gza" },
 };
 
-export const skills: SkillGroup[] = [
-  {
-    title: "الواجهة الخلفية",
-    num: "01",
-    span: 3,
-    items: [
-      "PHP",
-      "Laravel",
-      "Node.js",
-      "Yii",
-      "REST APIs",
-      "GraphQL",
-      "Octane",
-    ],
+export const workWithMe = {
+  kicker: "اعمل معي",
+  heading: "[DRAFT] اعمل معي",
+  role: {
+    heading: "لوظيفة",
+    body: "[DRAFT] متاح لأدوار هندسية عليا.",
+    cv: { text: "تنزيل السيرة الذاتية", link: "/Omar_Derbala_Senior_Software_Engineer.pdf", hrefLang: "en" },
+    linkedin: { text: "LinkedIn", link: "https://www.linkedin.com/in/derbalajr/" },
+    pathHeading: "المسيرة",
+    skillsHeading: "الأدوات",
   },
-  {
-    title: "الواجهة الأمامية",
-    num: "02",
-    span: 3,
-    items: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Flutter"],
+  project: {
+    heading: "لمشروع",
+    body: "[DRAFT] عبر Giantrex أو على Upwork.",
+    giantrex: {
+      href: "https://giantrex.net/",
+      label: "giantrex.net",
+      tagline: "برمجيات وذكاء اصطناعي ومحاكاة الواقع الممتد.",
+      practices: [
+        { name: "البرمجيات والذكاء الاصطناعي والأتمتة", detail: "منصات وتطبيقات ووكلاء ذكاء اصطناعي وأتمتة" },
+        { name: "الواقع الممتد والمحاكاة والتدريب", detail: "برامج تدريب ومحاكاة وبيئات غامرة" },
+      ],
+    },
+    upwork: { href: "https://www.upwork.com/freelancers/derbalajr", label: "Upwork — Top Rated، نسبة نجاح 100%" },
   },
-  {
-    title: "البيانات",
-    num: "03",
-    span: 2,
-    items: ["PostgreSQL", "MySQL", "Redis", "Typesense", "Laravel Scout"],
-  },
-  {
-    title: "المعمارية",
-    num: "04",
-    span: 4,
-    items: [
-      "التصميم الموجّه بالمجال",
-      "المعمارية النظيفة",
-      "تعدد المستأجرين",
-      "الخدمات المصغّرة",
-      "التصميم القائم على الأحداث",
-    ],
-  },
-  {
-    title: "DevOps",
-    num: "05",
-    span: 3,
-    items: [
-      "Docker",
-      "GitHub Actions",
-      "Nginx",
-      "Linux",
-      "GCP Cloud Build",
-      "Laravel Forge",
-    ],
-  },
-  {
-    title: "التكاملات",
-    num: "06",
-    span: 3,
-    items: [
-      "Shopify",
-      "Stripe",
-      "PayPal",
-      "Hotelbeds",
-      "Odoo",
-      "Meta Ads",
-      "Firebase",
-      "Twilio",
-    ],
-  },
-];
-
-export const experience = {
-  kicker: "05 / المسيرة",
-  heading: "محطات مسيرتي المهنية",
 };
 
 export const roles: Role[] = [
@@ -509,6 +359,63 @@ export const roles: Role[] = [
   },
 ];
 
+export const skills: SkillGroup[] = [
+  {
+    title: "الواجهة الخلفية",
+    items: [
+      "PHP",
+      "Laravel",
+      "Node.js",
+      "Yii",
+      "REST APIs",
+      "GraphQL",
+      "Octane",
+    ],
+  },
+  {
+    title: "الواجهة الأمامية",
+    items: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Flutter"],
+  },
+  {
+    title: "البيانات",
+    items: ["PostgreSQL", "MySQL", "Redis", "Typesense", "Laravel Scout"],
+  },
+  {
+    title: "المعمارية",
+    items: [
+      "التصميم الموجّه بالمجال",
+      "المعمارية النظيفة",
+      "تعدد المستأجرين",
+      "الخدمات المصغّرة",
+      "التصميم القائم على الأحداث",
+    ],
+  },
+  {
+    title: "DevOps",
+    items: [
+      "Docker",
+      "GitHub Actions",
+      "Nginx",
+      "Linux",
+      "GCP Cloud Build",
+      "Laravel Forge",
+    ],
+  },
+  {
+    title: "التكاملات",
+    items: [
+      "Shopify",
+      "Stripe",
+      "PayPal",
+      "Hotelbeds",
+      "Odoo",
+      "Meta Ads",
+      "Firebase",
+      "Twilio",
+    ],
+  },
+];
+
 export const testimonialsSection = {
   kicker: "06 / التوصيات",
   heading: "عملاء عملت معهم",
@@ -547,44 +454,40 @@ export const testimonials: Testimonial[] = [
 ];
 
 export const contact = {
-  kicker: "07 / تواصل",
-  heading: ["لنبنِ معًا", "الجزء الصعب"],
-  blurb:
-    "متاح لأدوار هندسية عليا في الواجهة الخلفية وFull Stack، ولعقود عمل على الأنظمة المؤسسية.",
+  kicker: "تواصل",
+  heading: "[DRAFT] تواصل",
   email: "derbalajr@gmail.com",
   emailLabel: "البريد",
-  whatsappLabel: "WhatsApp",
-  whatsappCta: "راسلني على WhatsApp",
   whatsapp: "https://wa.me/201111293179",
+  whatsappLabel: "WhatsApp",
+  // أسماء الحسابات تبقى بالإنجليزية في اللغتين.
   socials: [
+    { name: "Email", url: "mailto:derbalajr@gmail.com" },
+    { name: "WhatsApp", url: "https://wa.me/201111293179" },
     { name: "GitHub", url: "https://github.com/derbalajr" },
-    { name: "GitLab", url: "https://gitlab.com/derbalajr" },
     { name: "LinkedIn", url: "https://www.linkedin.com/in/derbalajr/" },
     { name: "Upwork", url: "https://www.upwork.com/freelancers/derbalajr" },
-    { name: "DEV", url: "https://dev.to/derbalajr" },
+    { name: "dev.to", url: "https://dev.to/derbalajr" },
+    { name: "Giantrex", url: "https://giantrex.net/" },
   ],
-  upwork: {
-    kicker: "حالة Upwork",
-    score: "100%",
-    scoreLabel: "نسبة نجاح الأعمال",
-    facts: [
-      "★ Top Rated منذ 2022",
-      "◷ أرد خلال 24 ساعة",
-      "◉ GMT+3 — ساعات عمل مشتركة مع أوروبا وشرق الولايات المتحدة",
-    ],
-  },
 };
 
 export const footer = {
   left: "© 2026 عمر دربالة — derbalajr.com",
-  venture: { label: "المدير التقني والشريك، Giantrex", url: "https://giantrex.net/" },
   right: "القاهرة، مصر · GMT+3",
+};
+
+// تسميات الحالة تبقى بالإنجليزية في اللغتين.
+const status: Record<Status, string> = {
+  holding: "HOLDING",
+  "in-progress": "IN PROGRESS",
+  "handed-over": "HANDED OVER",
+  offline: "OFFLINE",
 };
 
 export const ui = {
   nav: {
     brand: "عمر دربالة",
-    talk: "لنتحدث",
     openMenu: "فتح القائمة",
     closeMenu: "إغلاق القائمة",
     siteMenu: "قائمة الموقع",
@@ -592,8 +495,16 @@ export const ui = {
     switchLang: "en",
     switchHref: "/",
   },
-  readMore: "اقرأ المزيد",
-  showLess: "عرض أقل",
+  status,
+  caseStudy: {
+    failure: "الفشل الذي يمنعه",
+    constraints: "القيود",
+    howItHolds: "كيف يصمد",
+    hardParts: "الأجزاء الصعبة",
+    results: "النتائج",
+    stack: "الأدوات",
+    next: "دراسة الحالة التالية",
+  },
   readArticle: "اقرأ المقال (بالإنجليزية)",
   newTab: "(يفتح في علامة تبويب جديدة)",
   notFound: {
