@@ -1,234 +1,25 @@
-/* Effects the design artifact defines that don't read well as Tailwind
-   utilities. Keyframes bound to animation-timeline live here rather than in the
-   Tailwind config, because Tailwind's animation shorthand can't express them. */
-
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(28px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@keyframes grow-line {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-@keyframes drift {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-@keyframes floaty {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-14px);
-  }
-}
-@keyframes sweep {
-  from {
-    background-position: 200% 50%;
-  }
-  to {
-    background-position: -100% 50%;
-  }
-}
-
-.marquee-track {
-  animation: drift 42s linear infinite;
-}
-.marquee-track-slow {
-  animation: drift 68s linear infinite;
-}
-.marquee:hover .marquee-track,
-.marquee:hover .marquee-track-slow {
-  animation-play-state: paused;
-}
-
-.marquee-mask {
-  -webkit-mask-image: linear-gradient(
-    90deg,
-    transparent,
-    #000 8%,
-    #000 92%,
-    transparent
-  );
-  mask-image: linear-gradient(
-    90deg,
-    transparent,
-    #000 8%,
-    #000 92%,
-    transparent
-  );
-}
-
-/* Same fade as .marquee-mask, but only from 720px up. Below that the
-   References track is a scroll container, and masking would fade the leading
-   card's edge in a way that reads as clipped rather than intentional. */
-@media (min-width: 720px) {
-  .marquee-mask-md {
-    -webkit-mask-image: linear-gradient(
-      90deg,
-      transparent,
-      #000 8%,
-      #000 92%,
-      transparent
-    );
-    mask-image: linear-gradient(
-      90deg,
-      transparent,
-      #000 8%,
-      #000 92%,
-      transparent
-    );
-  }
-}
-
-.no-scrollbar {
-  scrollbar-width: none;
-}
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-
-/* Below 720px the References track is swiped, not driven. Leaving the
-   animation on would fight the user's scroll. */
-@media (max-width: 719.98px) {
-  .marquee-track-slow {
-    animation: none;
-  }
-}
-
-.hero-grid-overlay {
-  background-image: linear-gradient(
-      rgba(233, 240, 250, 0.028) 1px,
-      transparent 1px
-    ),
-    linear-gradient(90deg, rgba(233, 240, 250, 0.028) 1px, transparent 1px);
-  background-size: 72px 72px;
-  -webkit-mask-image: radial-gradient(
-    ellipse 80% 70% at 30% 40%,
-    #000 10%,
-    transparent 72%
-  );
-  mask-image: radial-gradient(
-    ellipse 80% 70% at 30% 40%,
-    #000 10%,
-    transparent 72%
-  );
-}
-
-.sweep-text {
-  background: linear-gradient(96deg, #7d95ff, #24d8c4 55%, #7d95ff);
-  background-size: 300% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: sweep 9s linear infinite;
-}
-
-.card-lift {
-  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
-    border-color 0.35s ease, background-color 0.35s ease;
-}
-.shot {
-  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.5s ease;
-}
-.chip-row > span {
-  transition: border-color 0.3s ease, color 0.3s ease;
-}
-
-/* Touch devices synthesise :hover on first tap and latch it until the user
-   taps elsewhere, so a tapped card would stay lifted. Gate every hover
-   effect on a real pointer and give touch a press state instead. */
-@media (hover: hover) and (pointer: fine) {
-  .card-lift:hover {
-    transform: translateY(-6px);
-    border-color: rgba(233, 240, 250, 0.18);
-    background-color: #101825;
-  }
-  .card-lift:hover .shot {
-    transform: scale(1.05);
-    filter: saturate(1.1);
-  }
-  .card-lift:hover .chip-row > span {
-    border-color: rgba(233, 240, 250, 0.18);
-  }
-}
-
-@media (hover: none) {
-  .card-lift:active {
-    border-color: rgba(233, 240, 250, 0.18);
-    background-color: #101825;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .marquee-track,
-  .marquee-track-slow,
-  .floater,
-  .sweep-text {
-    animation: none !important;
-  }
-  .card-lift,
-  .shot {
-    transition: none;
-  }
-  .card-lift:hover {
-    transform: none;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .floater {
-    animation: floaty 7s ease-in-out infinite;
-  }
-
-  /* Native scroll-driven animation. Where unsupported, content is simply
-     visible — no JS fallback, no flash of hidden content. */
-  @supports (animation-timeline: view()) {
-    .reveal {
-      animation: rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 20%;
-    }
-
-    /* Sections run several screens tall on a phone, so `cover 20%` resolves
-       far below the fold and the rise finishes before it is ever seen. */
-    @media (max-width: 719.98px) {
-      .reveal {
-        animation-range: entry 0% entry 60%;
-      }
-    }
-    .rule-grow {
-      animation: grow-line linear both;
-      animation-timeline: view();
-      animation-range: entry 10% cover 26%;
-      /* start, so the rule grows from the reading edge in Arabic too. */
-      transform-origin: left;
-    }
-    [dir="rtl"] .rule-grow {
-      transform-origin: right;
-    }
-  }
-}
-
 /* Fail-safe identity motion (keyframes live in tailwind.config.ts). */
 @media (prefers-reduced-motion: reduce) {
   .animate-draw-rule,
   .animate-pulse-light {
     animation: none !important;
   }
+}
+
+/* Testimonial quote marks: decorative, per language, and kept out of the
+   accessible name where the alt-text syntax is supported. */
+.quote-marks {
+  quotes: "\201C" "\201D";
+}
+:lang(ar) .quote-marks,
+.quote-marks:lang(ar) {
+  quotes: "\00AB" "\00BB";
+}
+.quote-marks::before {
+  content: open-quote;
+  content: open-quote / "";
+}
+.quote-marks::after {
+  content: close-quote;
+  content: close-quote / "";
 }
