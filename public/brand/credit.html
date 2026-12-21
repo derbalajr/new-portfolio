@@ -1,0 +1,135 @@
+<!-- Omar Derbala footer credit: "Crafted by Omar Derbala". Self-contained: the OD mark is inline SVG, no fonts, images or libraries needed.
+     Paste the <a> and the <style> into the site's footer. It inherits the footer's font.
+     Dark footer (default): ink is light. Light footer: add data-theme="light" to the <a>.
+     RTL pages: works as is (the underline and arrow follow dir="rtl"). -->
+<a class="od-credit" href="https://www.derbalajr.com" target="_blank" rel="noopener" aria-label="Crafted by Omar Derbala (opens in a new tab)">
+  <span>Crafted by</span>
+  <svg class="od-credit-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 120" width="22" height="13" fill="none" stroke="currentColor" stroke-width="11" aria-hidden="true">
+    <circle class="od-credit-outer" cx="56" cy="60" r="46"/>
+    <circle class="od-credit-inner" cx="56" cy="60" r="26"/>
+    <path class="od-credit-outer" d="M118 14 H140 A46 46 0 0 1 140 106 H118 Z" stroke-linejoin="miter"/>
+    <path class="od-credit-inner" d="M138 34 H140 A26 26 0 0 1 140 86 H138 Z" stroke-linejoin="miter"/>
+  </svg>
+  <span class="od-credit-name">Omar Derbala<span class="od-credit-dot"></span></span>
+  <svg class="od-credit-arrow" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+</a>
+
+<style>
+  .od-credit {
+    --od-ink: #f4f4f1;      /* text and mark on dark footers */
+    --od-signal: #ffc81e;   /* the signal yellow: full stop, shine, underline, arrow */
+    --od-shine: #ffffff;    /* the brightest point of the shine */
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    line-height: 1;
+    color: var(--od-ink);
+    text-decoration: none;
+    text-transform: none;
+    letter-spacing: normal;
+  }
+  .od-credit[data-theme='light'] {
+    --od-ink: #55554f;
+    --od-shine: #0a0a0a;
+  }
+  .od-credit:focus { outline: none; }
+  .od-credit:focus-visible { outline: 2px solid var(--od-signal); outline-offset: 4px; }
+
+  /* The OD mark: its two lines, the doubled stroke of the brand. */
+  .od-credit-mark { flex: none; overflow: visible; }
+  .od-credit-mark .od-credit-inner,
+  .od-credit-mark .od-credit-outer {
+    transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .od-credit-name {
+    position: relative;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    white-space: nowrap;
+    /* Latin name: keep it and its full stop left to right on RTL pages too. */
+    direction: ltr;
+    unicode-bidi: isolate;
+    /* A pass of light runs across the name every 7 seconds. */
+    background: linear-gradient(100deg, var(--od-ink) 0%, var(--od-ink) 40%, var(--od-signal) 47%, var(--od-shine) 50%, var(--od-signal) 53%, var(--od-ink) 60%, var(--od-ink) 100%);
+    background-size: 300% 100%;
+    background-position: 100% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: odShine 7s ease-in-out 2s infinite;
+  }
+  /* The signal full stop, as on derbalajr.com: a square that blinks, then holds. */
+  .od-credit-dot {
+    display: inline-block;
+    width: 0.42em;
+    height: 0.42em;
+    margin-inline-start: 0.16em;
+    background: var(--od-signal);
+    animation: odBlink 7s steps(1) 2s infinite;
+  }
+  .od-credit-name::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -4px;
+    height: 2px;
+    background: var(--od-signal);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  [dir='rtl'] .od-credit-name::after { transform-origin: right; }
+
+  .od-credit-arrow {
+    flex: none;
+    color: var(--od-signal);
+    opacity: 0;
+    transform: translate(-3px, 3px);
+    transition: opacity 0.25s, transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  [dir='rtl'] .od-credit-arrow { transform: translate(3px, 3px) scaleX(-1); }
+
+  /* Hover and keyboard focus: the name settles to ink, the underline draws,
+     the arrow comes in and the mark's inner line pulls in, like a lens focusing. */
+  .od-credit:hover .od-credit-name,
+  .od-credit:focus-visible .od-credit-name {
+    animation: none;
+    background: none;
+    color: var(--od-ink);
+  }
+  .od-credit:hover .od-credit-dot,
+  .od-credit:focus-visible .od-credit-dot { animation: none; }
+  .od-credit:hover .od-credit-name::after,
+  .od-credit:focus-visible .od-credit-name::after { transform: scaleX(1); }
+  .od-credit:hover .od-credit-arrow,
+  .od-credit:focus-visible .od-credit-arrow { opacity: 1; transform: none; }
+  [dir='rtl'] .od-credit:hover .od-credit-arrow,
+  [dir='rtl'] .od-credit:focus-visible .od-credit-arrow { transform: scaleX(-1); }
+  .od-credit:hover .od-credit-inner,
+  .od-credit:focus-visible .od-credit-inner { transform: scale(0.82); }
+
+  @keyframes odShine {
+    0% { background-position: 100% 0; }
+    18%, 100% { background-position: 0% 0; }
+  }
+  /* Three blinks at the start of each 7s cycle, lit the rest of the time. */
+  @keyframes odBlink {
+    0%, 2%, 4%, 6%, 100% { opacity: 1; }
+    1%, 3%, 5% { opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .od-credit-name { animation: none; background: none; color: var(--od-ink); }
+    .od-credit-dot { animation: none; }
+    .od-credit-mark .od-credit-inner,
+    .od-credit-mark .od-credit-outer,
+    .od-credit-arrow,
+    .od-credit-name::after { transition: none; }
+  }
+</style>

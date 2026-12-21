@@ -253,8 +253,8 @@ export const projects: Project[] = [
     slug: "delecato",
     tier: "lead",
     status: "holding",
-    name: "Delecato back office",
-    oneLine: "The engineering behind a German food shop: payouts, price law, stock.",
+    name: "Delecato",
+    oneLine: "A German food shop, built end to end: the Shopify store, payouts, price law, stock.",
     role: "Sole Engineer · Freelance",
     period: "2025 — Present",
     stack: ["Shopify", "Shopify Flow", "Liquid", "Python", "JavaScript", "WooCommerce", "Stripe", "DHL"],
@@ -266,7 +266,7 @@ export const projects: Project[] = [
       failure:
         "A customer is shown a price German law does not allow, a payout cannot be matched to the orders behind it, or a parcel cannot be shipped. Each one is small, and each one lands on the owner, who runs the shop alone and answers to the tax office. The invariant: every invoice reconciles to the cent, and every price on the shop is one the law allows.",
       constraints: [
-        "Payout invoices have to reconcile to the cent. The shop moved from WooCommerce and Stripe to Shopify in early 2026, so a year of payouts sits across two systems and 257 migrated orders.",
+        "Payout invoices have to reconcile to the cent. I moved the shop from WooCommerce and Stripe to Shopify in early 2026, so a year of payouts sits across two systems and 257 migrated orders.",
         "German price law (PAngV) applies to every price shown: a unit price beside the total, and no reduction that was never real.",
         "Food is taxed at 7%, other goods at 19%, shipping follows the goods, and Stripe dispute fees fall under reverse charge (§13b UStG). One invoice can carry several rates.",
         "Stock is counted in one size and sold in several: a 500 g bag and a 250 g bag draw from the same shelf.",
@@ -274,7 +274,7 @@ export const projects: Project[] = [
       ],
       howItHolds: {
         body: [
-          "Everything that touches money is a script that reads Shopify and refuses to write when its own checks fail. The payout generator takes the tax rate from each order line, falling back to 7% for food and 19% for shipping only where no tax line exists. It writes a summary and an invoice per payout, with credit notes for refunds and dispute fees shown as reverse charge. A separate script re-checks every invoice against Shopify's own tax total.",
+          "I built the shop itself on Shopify, its theme in Liquid, and moved it over from WooCommerce and Stripe. Everything behind the storefront is mine too, and everything that touches money is a script that reads Shopify and refuses to write when its own checks fail. The payout generator takes the tax rate from each order line, falling back to 7% for food and 19% for shipping only where no tax line exists. It writes a summary and an invoice per payout, with credit notes for refunds and dispute fees shown as reverse charge. A separate script re-checks every invoice against Shopify's own tax total.",
           "Prices are guarded the same way. The unit-price script reads the net content from each variant, multiplies out multipacks, and stops if any variant is unresolved or its title and variant disagree. It never uses shipping weight. Every bulk change writes a backup file first and can be undone.",
           "Shared stock uses Shopify bundles: the smallest size is the stock unit and larger sizes are bundles of it. The rollout previews to a spreadsheet, refuses to apply if the shop changed since the preview, and checks prices afterwards. For parcels I built a Shopify Flow workflow, tested on a staging store, that splits a heavy order into parcels of at most 30 kg, under DHL's 31.5 kg limit; if a rule fails nothing changes and the order is tagged for a person.",
         ],
