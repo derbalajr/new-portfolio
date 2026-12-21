@@ -111,6 +111,27 @@ describe("getArticles", () => {
     expect(list[0].image).toBeNull();
   });
 
+  it("drops an image whose path escapes /storage/ or uses another host", () => {
+    const urls = [
+      "https://api.giantrex.net/storage/../x.png",
+      "https://api.giantrex.net.evil.example/storage/a.png",
+      "http://api.giantrex.net/storage/a.png",
+      "not a url",
+    ];
+    for (const featured_image of urls) {
+      expect(parsePosts([post({ featured_image })], "en")[0].image).toBeNull();
+    }
+    expect(parsePosts([post()], "en")[0].image).toBe("https://api.giantrex.net/storage/146/e8c934aa.png");
+  });
+
+  it("warns when the API returned posts but none could be read", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const fetch = stubFetch({ "software:en": page([{ ...post(), published_at: undefined }]) });
+    await getArticles("en", { fetch, source: "api" });
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining("none could be read"));
+    warn.mockRestore();
+  });
+
   it("drops a post that trips the banned-string guard, with a warning", async () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     const fetch = stubFetch({

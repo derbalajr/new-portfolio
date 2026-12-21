@@ -16,8 +16,9 @@ export const AUTHOR_ID = 3;
 export const MAX_ARTICLES = 6;
 const REVALIDATE = 86400;
 const TIMEOUT_MS = 5000;
-const MAX_PAGES = 5;
-const IMAGE_PREFIX = "https://api.giantrex.net/storage/";
+const MAX_PAGES = 2;
+const IMAGE_HOST = "api.giantrex.net";
+const IMAGE_PATH = "/storage/";
 
 /** The fields of an API post this site reads (the API sends many more). */
 export type RawPost = {
@@ -54,6 +55,18 @@ const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object
 const str = (v: unknown) => (typeof v === "string" ? v.trim() : "");
 const SAFE_SEGMENT = /^[a-z0-9][a-z0-9-]*$/i;
 
+/** The image URL if it is an https file under the API's /storage/, else null. */
+function safeImage(raw: string): string | null {
+  try {
+    const u = new URL(raw);
+    return u.protocol === "https:" && u.hostname === IMAGE_HOST && u.pathname.startsWith(IMAGE_PATH)
+      ? u.toString()
+      : null;
+  } catch {
+    return null;
+  }
+}
+
 /** One API item → an Article, or null when it is not Omar's or not usable. */
 function toArticle(item: unknown, locale: Locale): Article | null {
   if (!isObj(item)) return null;
@@ -80,7 +93,7 @@ function toArticle(item: unknown, locale: Locale): Article | null {
     excerpt: str(item.excerpt),
     publishedAt: published,
     readingTime: Number.isFinite(minutes) && minutes >= 1 ? Math.round(minutes) : 1,
-    image: image.startsWith(IMAGE_PREFIX) ? image : null,
+    image: safeImage(image),
     lang,
     url: `https://giantrex.net/${lang === "ar" ? "ar/" : ""}${division}/blog/${slug}`,
   };
@@ -111,7 +124,12 @@ export function parsePosts(items: unknown[], locale: Locale): Article[] {
 type Fetch = typeof fetch;
 
 /** Every raw item of one division, following `links.next`. Throws on any failure. */
-async function fetchDivision(fetchFn: Fetch, division: string, locale: Locale): Promise<unknown[]> {
+async function fetchDivision(
+  fetchFn: Fetch,
+  division: string,
+  locale: Locale,
+  signal: AbortSignal,
+): Promise<unknown[]> {
   const first = new URL(API);
   first.searchParams.set("division", division);
   if (locale === "ar") first.searchParams.set("locale", "ar");
@@ -121,7 +139,7 @@ async function fetchDivision(fetchFn: Fetch, division: string, locale: Locale): 
     const res = await fetchFn(url, {
       headers: { Accept: "application/json" },
       next: { revalidate: REVALIDATE },
-      signal: AbortSignal.timeout(TIMEOUT_MS),
+      signal,
     } as RequestInit);
     if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
     const body: unknown = await res.json();
@@ -136,7 +154,9 @@ async function fetchDivision(fetchFn: Fetch, division: string, locale: Locale): 
 
 /** All raw items for a locale across divisions. Throws on any failure. */
 export async function fetchRawPosts(locale: Locale, fetchFn: Fetch = fetch): Promise<unknown[]> {
-  const pages = await Promise.all(DIVISIONS.map((d) => fetchDivision(fetchFn, d, locale)));
+  // One deadline for the whole read, however many pages it takes.
+  const signal = AbortSignal.timeout(TIMEOUT_MS);
+  const pages = await Promise.all(DIVISIONS.map((d) => fetchDivision(fetchFn, d, locale, signal)));
   return pages.flat();
 }
 
@@ -155,7 +175,14 @@ export async function getArticles(
 ): Promise<Article[]> {
   if (source === "snapshot") return fromSnapshot(locale);
   try {
-    return parsePosts(await fetchRawPosts(locale, fetchFn), locale);
+    const raw = await fetchRawPosts(locale, fetchFn);
+    const articles = parsePosts(raw, locale);
+    const mine = raw.filter((i) => isObj(i) && isObj(i.author) && i.author.id === AUTHOR_ID).length;
+    if (mine > 0 && articles.length === 0) {
+      // The API answered but its shape drifted: say so rather than hide the section quietly.
+      console.warn(`[writing] the API returned ${mine} post(s) by Omar but none could be read`);
+    }
+    return articles;
   } catch (err) {
     console.warn(`[writing] Giantrex API unavailable, using the snapshot: ${String(err)}`);
     return fromSnapshot(locale);

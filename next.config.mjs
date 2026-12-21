@@ -7,8 +7,8 @@ const nextConfig = {
   },
   images: {
     formats: ["image/webp", "image/avif"],
-    dangerouslyAllowSVG: true,
-    minimumCacheTTL: 60,
+    // Remote featured images have UUID names and never change.
+    minimumCacheTTL: 86400,
     // Featured images of the Giantrex blog posts in the Writing section.
     remotePatterns: [{ protocol: "https", hostname: "api.giantrex.net", pathname: "/storage/**" }],
   },
