@@ -199,8 +199,23 @@ describe("getArticles", () => {
   });
 
   it("keeps the DEV article when the Giantrex API is down", async () => {
-    const list = await getArticles("en", { fetch: stubFetch({}), source: "api" });
-    expect(list.map((a) => a.source)).toContain("devto");
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const fetch = vi.fn(async () => new Response("", { status: 503 })) as unknown as typeof globalThis.fetch;
+    const list = await getArticles("en", { fetch, source: "api" });
+    expect(list.map((a) => a.slug)).toEqual(
+      expect.arrayContaining(["chatbot-losing-customers", "cash-on-delivery-is-a-ledger-problem"]),
+    );
+    warn.mockRestore();
+  });
+
+  it("shows a cross-posted article once, as the Giantrex post", async () => {
+    const fetch = stubFetch({
+      "software:en": page([post({ slug: "cash-on-delivery-is-a-ledger-problem" })]),
+    });
+    const list = await getArticles("en", { fetch, source: "api" });
+    expect(list.filter((a) => a.slug === "cash-on-delivery-is-a-ledger-problem").map((a) => a.source)).toEqual([
+      "giantrex",
+    ]);
   });
 });
 

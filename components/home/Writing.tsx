@@ -9,7 +9,7 @@ const IMG_H = 630;
 
 /** "Giantrex" and "DEV" as bidi islands, so they keep their place in Arabic runs. */
 function isolateBrand(text: string) {
-  return text.split(/(Giantrex|DEV)/).map((part, i) =>
+  return text.split(/\b(Giantrex|DEV)\b/).map((part, i) =>
     part === "Giantrex" || part === "DEV" ? <bdi key={i}>{part}</bdi> : part,
   );
 }

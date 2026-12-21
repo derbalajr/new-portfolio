@@ -46,7 +46,7 @@ export function Hero({ hero }: { hero: Content["hero"] }) {
               src={hero.portrait.src}
               alt={hero.portrait.alt}
               fill
-              sizes="(min-aspect-ratio: 6/5) and (min-width: 560px) 70vh, 90vw"
+              sizes="(min-aspect-ratio: 6/5) and (min-width: 560px) min(69vh, 750px), 90vw"
               loading="eager"
               fetchPriority="high"
               className="poster-portrait object-cover object-[50%_6%]"

@@ -174,9 +174,9 @@ const external = (): Article[] =>
     .filter((a) => !BANNED.some((re) => re.test(a.title) || re.test(a.excerpt)))
     .map((a) => ({ ...a, image: null, lang: "en" as const }));
 
-/** Giantrex posts plus the external ones, newest first, at most six. */
+/** Giantrex posts plus the external ones (a cross-post shows once, as the Giantrex one), newest first, at most six. */
 const mergeExternal = (giantrex: Article[]): Article[] =>
-  [...giantrex, ...external()]
+  [...giantrex, ...external().filter((x) => !giantrex.some((g) => g.slug === x.slug))]
     .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt))
     .slice(0, MAX_ARTICLES);
 

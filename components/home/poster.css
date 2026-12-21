@@ -57,17 +57,19 @@ html[lang="ar"] .poster-hero-section {
    ratio (1200×1607), so its face always spans the same share of its box:
    75% of the width from the start side of the box is clear of the face. The
    claim stops 40px before that (24px gap plus room for a classic scrollbar,
-   which 100vw includes). Both the claim and the portrait keep to the same
+   which 100vw includes, on whichever side the browser draws it). Both the claim and the portrait keep to the same
    1440px frame as the rest of the page on very wide screens. */
+/* Selectors are scoped under the section so they beat the Tailwind utilities
+   on the same elements whatever order the stylesheets load in. */
 @media (min-aspect-ratio: 6/5) and (min-width: 560px) {
-  .poster-hero-section {
+  section.poster-hero-section {
     --portrait-h: min(92svh, 1000px);
     --portrait-w: calc(var(--portrait-h) * 1200 / 1607);
     --portrait-end: max(clamp(0px, 5vw, 90px), (100vw - 1440px) / 2);
     --text-start: max(var(--hero-pad), (100vw - 1440px) / 2 + var(--hero-pad));
     padding-top: clamp(76px, 11svh, 96px);
   }
-  .poster-hero-portrait {
+  .poster-hero-section .poster-hero-portrait {
     position: absolute;
     bottom: 0;
     inset-inline-end: var(--portrait-end);
@@ -76,7 +78,7 @@ html[lang="ar"] .poster-hero-section {
     min-height: 0;
     flex: none;
   }
-  .poster-hero-frame {
+  .poster-hero-section .poster-hero-frame {
     aspect-ratio: auto;
     width: 100%;
   }
@@ -95,11 +97,11 @@ html[lang="ar"] .poster-hero-section {
 /* Short landscape screens (phones on their side): the face reaches down to
    the intro, so the whole text block keeps to the start side of it. */
 @media (min-aspect-ratio: 6/5) and (min-width: 560px) and (max-height: 500px) {
-  .poster-hero-text {
+  .poster-hero-section .poster-hero-text {
     margin-inline: 0;
     max-width: calc(100vw - var(--portrait-end) - 0.75 * var(--portrait-w) - 16px);
   }
-  .poster-hero-text p {
+  .poster-hero-section .poster-hero-text p {
     font-size: 16px;
   }
 }
