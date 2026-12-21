@@ -332,6 +332,17 @@ export const projects: Project[] = [
     venture: "Giantrex",
   },
   {
+    slug: "aurakore-erp",
+    tier: "supporting",
+    status: "holding",
+    name: "AuraKore ERP",
+    oneLine: "نظام ERP قائم على الذكاء الاصطناعي للمبيعات والمالية والمحاسبة والشؤون القانونية، ولا يُرحَّل شيء إلى الدفاتر إلا بموافقة شخص.",
+    role: "مهندس برمجيات · Upwork",
+    period: "فبراير 2026 — حتى الآن",
+    stack: [],
+    link: { href: "https://aurakore.ai/erp", label: "aurakore.ai" },
+  },
+  {
     slug: "blue-banana",
     tier: "supporting",
     status: "in-progress",

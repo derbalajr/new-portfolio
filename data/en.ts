@@ -334,6 +334,17 @@ export const projects: Project[] = [
     venture: "Giantrex",
   },
   {
+    slug: "aurakore-erp",
+    tier: "supporting",
+    status: "holding",
+    name: "AuraKore ERP",
+    oneLine: "An AI-native ERP for CRM, finance, accounting and legal, where a person approves what posts to the ledger.",
+    role: "Software Engineer · Upwork",
+    period: "Feb 2026 — Present",
+    stack: [],
+    link: { href: "https://aurakore.ai/erp", label: "aurakore.ai" },
+  },
+  {
     slug: "blue-banana",
     tier: "supporting",
     status: "in-progress",
