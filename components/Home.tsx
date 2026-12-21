@@ -18,14 +18,6 @@ const SKIP: Record<Locale, string> = { en: "Skip to content", ar: "تخطَّ إ
 export default function Home({ locale }: { locale: Locale }) {
   const c = getContent(locale);
   const newTab = c.ui.newTab;
-  // Section links point at this page's ids. data's nav.items still carries
-  // the old #systems / #work-with-me targets, so only labels are taken there.
-  const refs = c.nav.items.find((i) => i.link === "#references");
-  const navItems = [
-    { name: c.systems.heading, link: "#work" },
-    { name: c.howIWork.heading, link: "#how-i-work" },
-    { name: refs?.name ?? c.testimonialsSection.kicker, link: "#references" },
-  ];
   return (
     <div className="poster text-[17px] leading-[1.55]">
       <a
@@ -35,8 +27,8 @@ export default function Home({ locale }: { locale: Locale }) {
         {SKIP[locale]}
       </a>
       <Nav
-        items={navItems}
-        cta={{ text: c.nav.cta.text, link: "#contact" }}
+        items={c.nav.items}
+        cta={c.nav.cta}
         ui={c.ui.nav}
         home={locale === "ar" ? "/ar" : "/"}
       />

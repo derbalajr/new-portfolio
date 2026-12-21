@@ -13,15 +13,14 @@ import type {
 } from "./types";
 
 const navItems: NavItem[] = [
-  { name: "Systems", link: "#systems" },
+  { name: "The work", link: "#work" },
   { name: "How I work", link: "#how-i-work" },
-  { name: "Work with me", link: "#work-with-me" },
   { name: "References", link: "#references" },
 ];
 
 export const nav = {
   items: navItems,
-  cta: { text: "Let’s talk", link: "#work-with-me" },
+  cta: { text: "Let’s talk", link: "#contact" },
 };
 
 export const hero = {
@@ -467,6 +466,12 @@ export const experience = {
   sub: "The full detail is in the CV.",
 };
 
+/** The CV's own opening paragraph (the CV is English only). */
+export const cv = {
+  summary:
+    "Senior software engineer. I build the payments, ledgers and queues a business can’t afford to get wrong. CTO and partner at Giantrex, core engineer on a multi-tenant ERP/CRM used by 6,000+ employees, and Top Rated with 100% Job Success on Upwork. Open to senior backend and full-stack roles, remote or relocating.",
+};
+
 export const talk = {
   heading: "Let’s talk",
   body: "Open to senior backend and full-stack roles, remote or relocating. Product builds run through Giantrex, and scoped work by milestone on Upwork.",
@@ -519,7 +524,7 @@ export const roles: Role[] = [
     period: "2022 — Present",
     type: "Freelance · Remote",
     title: "Freelance Software Engineer",
-    company: "Upwork — Top Rated, 100% Job Success",
+    company: "Upwork",
     description:
       "Selected contracts across ERP, SaaS and e-commerce. AuraKore (Feb 2026 – Present), TSR Ventures / Welhof (Sep 2024 – Mar 2025), Leadmedia (2022 – 2024).",
     summary: "Top Rated, 100% Job Success",
@@ -541,7 +546,7 @@ export const roles: Role[] = [
     title: "B.Sc. Computer Science — Dual Degree",
     company: "Arab Open University · The Open University (UK)",
     description: "Graduated with second-class honours.",
-    summary: "Dual degree · Arab Open University and The Open University (UK)",
+    summary: "Dual degree",
     stack: [],
   },
 ];

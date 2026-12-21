@@ -13,15 +13,14 @@ import type {
 } from "./types";
 
 const navItems: NavItem[] = [
-  { name: "الأنظمة", link: "#systems" },
+  { name: "الأعمال", link: "#work" },
   { name: "طريقة عملي", link: "#how-i-work" },
-  { name: "اعمل معي", link: "#work-with-me" },
   { name: "التوصيات", link: "#references" },
 ];
 
 export const nav = {
   items: navItems,
-  cta: { text: "لنتحدث", link: "#work-with-me" },
+  cta: { text: "لنتحدث", link: "#contact" },
 };
 
 export const hero = {
@@ -465,6 +464,12 @@ export const experience = {
   sub: "التفاصيل الكاملة في السيرة الذاتية.",
 };
 
+/** ملخص السيرة الذاتية (السيرة بالإنجليزية فقط، ويبقى الشكل مطابقًا). */
+export const cv = {
+  summary:
+    "مهندس برمجيات أول. أبني المدفوعات وسجلات الحسابات وطوابير العمل التي لا تتحمل الشركة أن تخطئ فيها. الشريك والمدير التقني في Giantrex، ومهندس أساسي في نظام ERP/CRM متعدد الشركات يستخدمه أكثر من 6,000 موظف، وTop Rated بنسبة نجاح 100% على Upwork. متاح لأدوار الواجهة الخلفية وFull Stack، عن بُعد أو بالانتقال.",
+};
+
 export const talk = {
   heading: "لنتحدث",
   body: "متاح لأدوار هندسية عليا في الواجهة الخلفية وfull-stack، عن بُعد أو مع الانتقال. المنتجات تُبنى عبر Giantrex، والأعمال محددة النطاق على مراحل عبر Upwork.",
@@ -517,7 +522,7 @@ export const roles: Role[] = [
     period: "2022 — حتى الآن",
     type: "عمل حر · عن بُعد",
     title: "مهندس برمجيات مستقل",
-    company: "Upwork — Top Rated، نسبة نجاح 100%",
+    company: "Upwork",
     description:
       "عقود مختارة في أنظمة ERP وSaaS والتجارة الإلكترونية: AuraKore (فبراير 2026 – حتى الآن)، وTSR Ventures / Welhof (سبتمبر 2024 – مارس 2025)، وLeadmedia (2022 – 2024).",
     summary: "Top Rated، نسبة نجاح 100%",
@@ -539,7 +544,7 @@ export const roles: Role[] = [
     title: "بكالوريوس علوم الحاسب — شهادة مزدوجة",
     company: "الجامعة العربية المفتوحة · The Open University (المملكة المتحدة)",
     description: "تخرجت بمرتبة الشرف الثانية.",
-    summary: "شهادة مزدوجة · الجامعة العربية المفتوحة وThe Open University (المملكة المتحدة)",
+    summary: "شهادة مزدوجة",
     stack: [],
   },
 ];

@@ -4,17 +4,6 @@ import { RV, SectionHead, WRAP } from "./parts";
 
 const isEducation = (r: Role) => /education|التعليم/i.test(r.type);
 
-/**
- * The line after the title. Usually "company · summary"; where one already
- * says what the other does (Upwork, the degree) only the fuller one shows.
- */
-function where(r: Role) {
-  const lead = r.company.split(/ · | — /)[0];
-  if (r.summary.includes(lead)) return r.summary;
-  if (r.company.includes(r.summary)) return r.company;
-  return `${r.company} · ${r.summary}`;
-}
-
 /** Roles, newest first: period, title, where. Education closes the list. */
 export function Experience({
   experience,
@@ -51,7 +40,7 @@ export function Experience({
                       <GiantrexCredit href={r.url} newTab={newTab} /> · {r.summary}
                     </>
                   ) : (
-                    where(r)
+                    `${r.company} · ${r.summary}`
                   )}
                 </span>
               </li>

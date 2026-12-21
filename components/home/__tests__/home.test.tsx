@@ -47,6 +47,11 @@ describe("Home (en)", () => {
     expect(within(header).getByRole("link", { name: "Let’s talk" })).toHaveAttribute("href", "#contact");
   });
 
+  it("reads the nav from data, which uses the new section ids", () => {
+    expect(c.nav.items.map((i) => i.link)).toEqual(["#work", "#how-i-work", "#references"]);
+    expect(c.nav.cta.link).toBe("#contact");
+  });
+
   it("lists lead blocks in order, each with a name link and a case-study link", () => {
     render(<Home locale="en" />);
     const cards = screen.getAllByTestId("lead-card");

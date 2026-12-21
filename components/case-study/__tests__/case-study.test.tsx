@@ -106,6 +106,56 @@ describe("links", () => {
   });
 });
 
+describe("poster redesign", () => {
+  it("the-address-erp shows My part, the Team project tag and a framed screenshot", () => {
+    render(<CaseStudyPage locale="en" slug="the-address-erp" />);
+    const box = screen.getByTestId("my-part");
+    expect(within(box).getByText("My part:")).toBeInTheDocument();
+    expect(box.textContent).toContain("seven modules");
+    expect(screen.getByText("Team project")).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: /CRM overview dashboard/ })).toBeInTheDocument();
+    // My part comes before "The failure it prevents".
+    const failure = screen.getByRole("heading", { name: en.ui.caseStudy.failure });
+    expect(box.compareDocumentPosition(failure) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it("other case studies have no My part box or Team project tag", () => {
+    render(<CaseStudyPage locale="en" slug="akaza-travel" />);
+    expect(screen.queryByTestId("my-part")).toBeNull();
+    expect(screen.queryByText("Team project")).toBeNull();
+  });
+
+  it("rahwan has no 2M figure in either language", () => {
+    for (const locale of ["en", "ar"] as const) {
+      const { container, unmount } = render(<CaseStudyPage locale={locale} slug="rahwan" />);
+      expect(container.textContent).not.toMatch(/2M/);
+      unmount();
+    }
+  });
+
+  it("has the home nav with links back to home sections", () => {
+    render(<CaseStudyPage locale="en" slug="rahwan" />);
+    const header = screen.getByRole("banner");
+    expect(within(header).getByRole("link", { name: en.nav.cta.text })).toHaveAttribute("href", "/#contact");
+    expect(within(header).getAllByRole("link").map((a) => a.getAttribute("href"))).toContain("/#work");
+  });
+
+  it("arabic nav points at /ar sections and the English twin", () => {
+    render(<CaseStudyPage locale="ar" slug="rahwan" />);
+    const header = screen.getByRole("banner");
+    const hrefs = within(header).getAllByRole("link").map((a) => a.getAttribute("href"));
+    expect(hrefs).toEqual(expect.arrayContaining(["/ar#work", "/ar#contact", "/work/rahwan"]));
+  });
+
+  it("shows the Giantrex credit for venture projects only", () => {
+    const { container, unmount } = render(<CaseStudyPage locale="en" slug="akaza-travel" />);
+    expect(container.querySelector(".gx-credit")).not.toBeNull();
+    unmount();
+    const r = render(<CaseStudyPage locale="en" slug="the-address-erp" />);
+    expect(r.container.querySelector(".gx-credit")).toBeNull();
+  });
+});
+
 describe("Bidi", () => {
   it("isolates Latin and number runs", () => {
     const { container } = render(<p><Bidi text="يسمح Stripe بتحصيل 15 دقيقة" /></p>);

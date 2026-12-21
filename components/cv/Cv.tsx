@@ -33,15 +33,7 @@ export function Cv() {
   const jobs = en.roles.filter((r) => r.type !== "Education");
   const education = en.roles.filter((r) => r.type === "Education");
   const leads = projectsByTier("en", "lead");
-  const upwork = en.roles.find((r) => r.company.startsWith("Upwork"))!.summary;
-  // One text node, so PDF text extraction keeps every space.
-  const summary = [
-    "I build the part that has to be right.",
-    // The hero intro without its leading name and title.
-    en.hero.intro.replace(/^[^.]*\.\s*/, ""),
-    `CTO and partner at Giantrex, senior software engineer on a multi-tenant ERP/CRM used by ${en.proof[0].value} employees, and ${upwork} on Upwork.`,
-    en.talk.body,
-  ].join(" ");
+  const summary = en.cv.summary;
 
   return (
     <article className="cv" lang="en">
