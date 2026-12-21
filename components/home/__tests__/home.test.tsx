@@ -128,6 +128,10 @@ describe("Home (en)", () => {
       "href",
       "https://www.akaza-education.de/en",
     );
+    expect(within(screen.getByTestId("project-klangwelt")).getByRole("link")).toHaveAttribute(
+      "href",
+      "https://klangwelt-tas.de",
+    );
   });
 
   it("links AKAZA Education's Arabic site on /ar", () => {

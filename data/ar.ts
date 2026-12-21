@@ -374,6 +374,7 @@ export const projects: Project[] = [
     role: "المهندس الوحيد · Giantrex",
     period: "نوفمبر 2026 — حتى الآن",
     stack: ["Shopify", "Liquid"],
+    link: { href: "https://klangwelt-tas.de", label: "klangwelt-tas.de" },
     venture: "Giantrex",
   },
   {
