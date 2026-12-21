@@ -45,19 +45,24 @@ for (const { path, title, dir } of MISSING) {
 test.describe("reduced motion", () => {
   test.use({ reducedMotion: "reduce" });
 
-  test("the doubled rule does not animate", async ({ page }) => {
+  test("the hero headline does not animate and every block is visible", async ({ page }) => {
     await page.goto("/");
-    const rule = page.locator(".animate-draw-rule").first();
-    await expect(rule).toBeAttached();
-    const name = await rule.evaluate((el) => getComputedStyle(el).animationName);
-    expect(name).toBe("none");
+    const line = page.locator("#top .poster-line > span").first();
+    await expect(line).toBeAttached();
+    expect(await line.evaluate((el) => getComputedStyle(el).animationName)).toBe("none");
+    // Reveal never marks the document, so nothing waits to fade in.
+    await expect(page.locator("html")).not.toHaveClass(/poster-js/);
+    const hidden = await page
+      .locator(".poster-rv")
+      .evaluateAll((els) => els.filter((el) => getComputedStyle(el).opacity !== "1").length);
+    expect(hidden).toBe(0);
   });
 });
 
-test("the doubled rule animates without the reduced-motion preference", async ({ page }) => {
+test("the hero headline slides in without the reduced-motion preference", async ({ page }) => {
   await page.goto("/");
   const name = await page
-    .locator(".animate-draw-rule")
+    .locator("#top .poster-line > span")
     .first()
     .evaluate((el) => getComputedStyle(el).animationName);
   expect(name).not.toBe("none");
@@ -65,7 +70,7 @@ test("the doubled rule animates without the reduced-motion preference", async ({
 
 test("Tab from the top of the page reaches both hero CTAs", async ({ page }) => {
   await page.goto("/");
-  const wanted = ["#work-with-me-role", "#work-with-me-project"];
+  const wanted = ["#work", "/Omar_Derbala_CV.pdf"];
   const seen = new Set<string>();
   for (let i = 0; i < 30 && wanted.some((h) => !seen.has(h)); i++) {
     await page.keyboard.press("Tab");
@@ -77,6 +82,32 @@ test("Tab from the top of the page reaches both hero CTAs", async ({ page }) => 
   }
   expect([...seen]).toEqual(expect.arrayContaining(wanted));
 });
+
+for (const path of ["/", "/ar"]) {
+  test(`${path}: project screenshots are shown whole`, async ({ page }) => {
+    await page.goto(path);
+    const frames = page.locator('[data-testid="lead-card"] a[aria-hidden="true"] img');
+    await expect(frames).toHaveCount(4);
+    for (const img of await frames.all()) {
+      await img.scrollIntoViewIfNeeded();
+      await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
+      const r = await img.evaluate((el: HTMLImageElement) => ({
+        natural: el.naturalHeight / el.naturalWidth,
+        rendered: el.getBoundingClientRect().height / el.getBoundingClientRect().width,
+        fit: getComputedStyle(el).objectFit,
+      }));
+      expect(r.fit).not.toBe("cover");
+      expect(Math.abs(r.natural - r.rendered)).toBeLessThan(0.01);
+    }
+  });
+
+  test(`${path}: no sideways scroll at 1440`, async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(path);
+    const scroll = await page.evaluate(() => document.documentElement.scrollWidth);
+    expect(scroll).toBeLessThanOrEqual(1440);
+  });
+}
 
 // body has overflow-x: clip, so documentElement.scrollWidth alone can hide a
 // clipped overflow. These check the boxes themselves.

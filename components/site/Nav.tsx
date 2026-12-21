@@ -1,103 +1,62 @@
-"use client";
-
-import { useEffect, useId, useRef, useState } from "react";
-import { Menu, X } from "lucide-react";
 import type { Content } from "@/data";
 import { Mark } from "@/components/brand/Mark";
-import { ButtonLink } from "@/components/ui/ButtonLink";
-import { FOCUS } from "@/components/home/parts";
-import { LocaleSwitch } from "./LocaleSwitch";
+import { FOCUS, WRAP } from "@/components/home/parts";
 
 /**
- * Site header: mark, section links, language switch, CTA. Below `lg` the
- * section links fold into a disclosure menu.
+ * Fixed header that inverts whatever it sits on (mix-blend-mode: difference):
+ * mark and name, section links, language switch, "Let’s talk". Below 821px
+ * the section links drop out; the language switch and the button stay.
  */
 export function Nav({
-  nav,
+  items,
+  cta,
   ui,
   home,
 }: {
-  nav: Content["nav"];
+  items: { name: string; link: string }[];
+  cta: { text: string; link: string };
   ui: Content["ui"]["nav"];
   home: string;
 }) {
-  const [open, setOpen] = useState(false);
-  const menuId = useId();
-  const toggleRef = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key !== "Escape") return;
-      setOpen(false);
-      toggleRef.current?.focus();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
-
-  const linkClass = `inline-flex min-h-[44px] items-center font-mono text-xs uppercase tracking-[0.14em] text-mute rtl:tracking-normal transition-colors hover:text-field motion-reduce:transition-none ${FOCUS}`;
-
+  const link = `inline-flex min-h-[44px] items-center no-underline decoration-2 underline-offset-[6px] hover:underline ${FOCUS}`;
   return (
-    <header className="relative z-20 border-b border-line">
-      <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-4 px-5 py-3 md:px-10">
+    <header className="fixed inset-x-0 top-0 z-20 text-white mix-blend-difference ps-[env(safe-area-inset-left)] pe-[env(safe-area-inset-right)]">
+      <div className={`${WRAP} flex h-[76px] items-center gap-4 min-[821px]:gap-7`}>
         <a
           href={home}
-          className={`inline-flex min-h-[44px] items-center gap-3 ${FOCUS}`}
+          className={`poster-x inline-flex min-h-[44px] items-center gap-2.5 text-[15px] !leading-none no-underline ${FOCUS}`}
         >
-          <Mark size={48} tone="field" light />
-          <span className="font-display text-sm font-extrabold uppercase tracking-[0.04em] font-expanded">
-            {ui.brand}
-          </span>
+          <Mark size={40} tone="field" />
+          {ui.brand}
         </a>
-
-        <nav aria-label={ui.siteMenu} className="hidden lg:block">
-          <ul className="flex items-center gap-7">
-            {nav.items.map((item) => (
-              <li key={item.link}>
-                <a href={item.link} className={linkClass}>
+        <nav aria-label={ui.siteMenu} className="ms-auto text-[15px] font-medium">
+          <ul className="m-0 flex list-none items-center gap-7 p-0">
+            {items.map((item) => (
+              <li key={item.link} className="hidden min-[821px]:block">
+                <a href={item.link} className={link}>
                   {item.name}
                 </a>
               </li>
             ))}
-          </ul>
-        </nav>
-
-        <div className="flex items-center gap-2">
-          <LocaleSwitch nav={ui} />
-          <ButtonLink href={nav.cta.link} variant="outline" className="hidden lg:inline-flex">
-            {nav.cta.text}
-          </ButtonLink>
-          <button
-            ref={toggleRef}
-            type="button"
-            aria-expanded={open}
-            aria-controls={menuId}
-            aria-label={open ? ui.closeMenu : ui.openMenu}
-            onClick={() => setOpen((o) => !o)}
-            className={`inline-flex h-11 w-11 items-center justify-center border border-line text-field lg:hidden ${FOCUS}`}
-          >
-            {open ? <X size={20} aria-hidden /> : <Menu size={20} aria-hidden />}
-          </button>
-        </div>
-      </div>
-
-      <nav
-        id={menuId}
-        aria-label={ui.siteMenu}
-        hidden={!open}
-        className="border-t border-line bg-ground lg:hidden"
-      >
-        <ul className="flex flex-col px-5 py-2 md:px-10">
-          {nav.items.map((item) => (
-            <li key={item.link} className="border-b border-line last:border-b-0">
-              <a href={item.link} onClick={() => setOpen(false)} className={`${linkClass} w-full`}>
-                {item.name}
+            <li>
+              <a
+                href={ui.switchHref}
+                hrefLang={ui.switchLang}
+                lang={ui.switchLang}
+                className={link}
+              >
+                {ui.switchLabel}
               </a>
             </li>
-          ))}
-        </ul>
-      </nav>
+          </ul>
+        </nav>
+        <a
+          href={cta.link}
+          className={`poster-btn inline-flex min-h-[44px] items-center border-2 border-current px-4 text-[15px] font-bold no-underline min-[821px]:min-h-[50px] min-[821px]:px-6 ${FOCUS}`}
+        >
+          {cta.text}
+        </a>
+      </div>
     </header>
   );
 }

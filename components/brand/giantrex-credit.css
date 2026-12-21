@@ -1,0 +1,102 @@
+/* Giantrex credit, ported from
+   docs/superpowers/specs/2026-12-21-poster-mockup/giantrex-credit.html.
+   Ink is set for the dark ground; `.lg` is the size the home page uses. */
+.gx-credit {
+  --gx-ink: #c9c9c3;
+  --gx-1: #e54e20;
+  --gx-2: #e73d1c;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 1;
+  color: var(--gx-ink);
+  text-decoration: none;
+  text-transform: none;
+  letter-spacing: normal;
+}
+.gx-credit:focus { outline: none; }
+.gx-credit:focus-visible { outline: 2px solid color-mix(in srgb, var(--gx-1) 40%, transparent); outline-offset: 3px; }
+.gx-credit-mark {
+  width: 18px;
+  height: auto;
+  transform-origin: 50% 60%;
+  animation: gxShake 7s ease-out 2s infinite;
+}
+.gx-credit-name {
+  position: relative;
+  font-size: 11px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  background: linear-gradient(100deg, var(--gx-ink) 0%, var(--gx-ink) 38%, var(--gx-1) 47%, var(--gx-2) 53%, var(--gx-ink) 62%, var(--gx-ink) 100%);
+  background-size: 300% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  transition: background-position 0.5s ease;
+  animation: gxShine 7s ease-in-out 2s infinite;
+}
+.gx-credit-name::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gx-1), var(--gx-2));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+[dir='rtl'] .gx-credit-name::after { transform-origin: right; }
+.gx-credit-arrow {
+  color: var(--gx-1);
+  opacity: 0;
+  transform: translate(-2px, 2px);
+  transition: all 0.3s;
+}
+[dir='rtl'] .gx-credit-arrow { transform: translate(2px, 2px) scaleX(-1); }
+.gx-credit:hover .gx-credit-name,
+.gx-credit:focus-visible .gx-credit-name {
+  animation: none;
+  background-image: linear-gradient(90deg, var(--gx-1), var(--gx-2));
+  background-size: 100% 100%;
+}
+.gx-credit:hover .gx-credit-name::after,
+.gx-credit:focus-visible .gx-credit-name::after { transform: scaleX(1); }
+.gx-credit:hover .gx-credit-mark,
+.gx-credit:focus-visible .gx-credit-mark { animation: gxShakeOnce 0.5s ease-out; }
+.gx-credit:hover .gx-credit-arrow,
+.gx-credit:focus-visible .gx-credit-arrow { opacity: 1; transform: none; }
+[dir='rtl'] .gx-credit:hover .gx-credit-arrow,
+[dir='rtl'] .gx-credit:focus-visible .gx-credit-arrow { transform: scaleX(-1); }
+
+@keyframes gxShine {
+  0% { background-position: 100% 0; }
+  18%, 100% { background-position: 0% 0; }
+}
+@keyframes gxShake {
+  0%, 9%, 100% { transform: none; }
+  1%, 3%, 5%, 7% { transform: translateX(-1.5px) rotate(-6deg); }
+  2%, 4%, 6%, 8% { transform: translateX(1.5px) rotate(6deg); }
+}
+@keyframes gxShakeOnce {
+  0%, 100% { transform: none; }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-1.5px) rotate(-8deg) scale(1.1); }
+  20%, 40%, 60%, 80% { transform: translateX(1.5px) rotate(8deg) scale(1.1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gx-credit-name, .gx-credit-mark, .gx-credit:hover .gx-credit-mark { animation: none; }
+  .gx-credit-name { background: none; color: var(--gx-ink); transition: none; }
+  .gx-credit:hover .gx-credit-name { color: var(--gx-1); }
+}
+
+.gx-credit.lg { font-size: 15px; gap: 8px; }
+.gx-credit.lg .gx-credit-mark { width: 24px; }
+.gx-credit.lg .gx-credit-name { font-size: 14px; }
+.gx-credit.lg .gx-credit-arrow { width: 15px; height: 15px; }
+
+/* The source's 40% focus ring is too faint on the dark ground. */
+.gx-credit:focus-visible { outline-color: var(--gx-1); }

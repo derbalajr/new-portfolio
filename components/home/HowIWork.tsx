@@ -1,8 +1,10 @@
 import type { Content } from "@/data";
-import { DoubledRule } from "@/components/ui/DoubledRule";
-import { Kicker, TextLink } from "./parts";
+import { RV, SectionHead, WRAP } from "./parts";
 
-/** The loop: spec, plan, test first, review — and the public plugin that runs it. */
+/** The third step, "Test first", is the one the loop turns on. */
+const HOT = 2;
+
+/** The light band: spec → plan → test first → review, and the plugin that runs it. */
 export function HowIWork({
   howIWork,
   newTab,
@@ -10,33 +12,60 @@ export function HowIWork({
   howIWork: Content["howIWork"];
   newTab: string;
 }) {
+  const arrow = (
+    <span aria-hidden="true" className="dir-flip poster-arrow text-[#b7b7b0]">
+      →
+    </span>
+  );
   return (
     <section
       id="how-i-work"
       aria-labelledby="how-i-work-heading"
-      className="scroll-mt-4 border-t border-line"
+      className="mt-[clamp(96px,12vw,180px)] scroll-mt-[72px] bg-field text-ground"
     >
-      <div className="mx-auto grid max-w-[1400px] gap-10 px-5 py-20 md:px-10 md:py-28 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
-        <div>
-          <Kicker>{howIWork.kicker}</Kicker>
-          <h2
-            id="how-i-work-heading"
-            className="mt-4 max-w-[18ch] font-display text-[clamp(28px,4.4vw,56px)] font-extrabold leading-[1.02] font-expanded"
-          >
-            {howIWork.heading}
-          </h2>
-          <DoubledRule className="mt-6 w-24" />
-        </div>
-        <div className="flex flex-col gap-5">
-          {howIWork.steps.map((step) => (
-            <p key={step.name} className="max-w-[60ch] text-lg leading-relaxed text-mute">
-              <strong className="text-field">{step.name}.</strong> {step.body}
-            </p>
+      <div className={WRAP}>
+        <SectionHead
+          id="how-i-work-heading"
+          title={howIWork.heading}
+          sub={howIWork.sub}
+          subClassName="text-graphite"
+        />
+        <ol className="m-0 grid list-none grid-cols-2 gap-y-9 border-t-2 border-ground p-0 min-[821px]:grid-cols-4 min-[821px]:gap-y-0">
+          {howIWork.steps.map((step, i) => (
+            <li key={step.name} className={`${RV} pe-6 pt-7`}>
+              <b
+                className={`poster-x mb-4 text-[clamp(30px,3.4vw,54px)] !leading-none tracking-[-0.02em] ${
+                  i === HOT ? "-ms-2 inline-block bg-signal px-2 pb-1 pt-0.5" : "block"
+                }`}
+              >
+                {i === howIWork.steps.length - 1 ? (
+                  <>
+                    {arrow} {step.name}
+                  </>
+                ) : i === HOT ? (
+                  step.name
+                ) : (
+                  <>
+                    {step.name} {arrow}
+                  </>
+                )}
+              </b>
+              <p className="m-0 max-w-[16em] text-[17px] text-[#2b2b29]">{step.body}</p>
+            </li>
           ))}
-          <TextLink href={howIWork.link.href} newTab={newTab} hrefLang="en">
-            <span dir="ltr">{howIWork.link.label}</span> <span aria-hidden="true">↗</span>
-          </TextLink>
-        </div>
+        </ol>
+        <p className="m-0 pb-[clamp(80px,10vw,140px)] pt-[clamp(40px,5vw,64px)] text-[15px]">
+          <a
+            href={howIWork.link.href}
+            hrefLang="en"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`inline-block py-3 font-semibold text-ground underline decoration-2 underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ground`}
+          >
+            {howIWork.link.label} <span aria-hidden="true" className="dir-flip">↗</span>
+            <span className="sr-only"> {newTab}</span>
+          </a>
+        </p>
       </div>
     </section>
   );

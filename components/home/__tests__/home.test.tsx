@@ -1,97 +1,170 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import Home from "@/components/Home";
 import { getContent } from "@/data";
 
 const LEAD = ["akaza-travel", "the-address-erp", "rahwan", "delecato"];
+const IDS = ["top", "work", "how-i-work", "experience", "references", "contact"];
+
+const lead = (slug: string) =>
+  screen.getAllByTestId("lead-card").find((c) => c.dataset.slug === slug)!;
 
 describe("Home (en)", () => {
-  it("has one h1 with the headline", () => {
+  const c = getContent("en");
+
+  it("has one h1 whose accessible name is the full headline", () => {
     render(<Home locale="en" />);
     const h1s = screen.getAllByRole("heading", { level: 1 });
     expect(h1s).toHaveLength(1);
-    expect(h1s[0]).toHaveTextContent("Systems that can't fail.");
+    expect(screen.getByRole("heading", { level: 1, name: c.hero.srHeadline })).toBe(h1s[0]);
   });
 
   it("renders both hero CTAs with their hrefs", () => {
     render(<Home locale="en" />);
     const hero = document.getElementById("top")!;
-    expect(
-      within(hero).getByRole("link", { name: "Hiring? CV & case studies" }),
-    ).toHaveAttribute("href", "#work-with-me-role");
-    expect(
-      within(hero).getByRole("link", { name: "Have a project? Start one" }),
-    ).toHaveAttribute("href", "#work-with-me-project");
+    expect(within(hero).getByRole("link", { name: "See the work" })).toHaveAttribute(
+      "href",
+      "#work",
+    );
+    const cv = within(hero).getByRole("link", { name: "Download CV" });
+    expect(cv).toHaveAttribute("href", c.hero.cta.secondary.link);
+    expect(cv).toHaveAttribute("hrefLang", "en");
   });
 
-  it("has every section id", () => {
+  it("has every section id and no work-with-me section", () => {
     render(<Home locale="en" />);
-    for (const id of [
-      "systems",
-      "how-i-work",
-      "work-with-me",
-      "work-with-me-role",
-      "work-with-me-project",
-      "references",
-    ]) {
-      expect(document.getElementById(id), id).not.toBeNull();
-    }
+    for (const id of IDS) expect(document.getElementById(id), id).not.toBeNull();
+    expect(document.querySelector('[id^="work-with-me"]')).toBeNull();
+    expect(document.querySelector('a[href^="#work-with-me"]')).toBeNull();
   });
 
-  it("lists lead cards in order, each linking to its case study", () => {
+  it("points the nav at this page's sections and Let’s talk at #contact", () => {
+    render(<Home locale="en" />);
+    const header = screen.getByRole("banner");
+    const hrefs = within(header)
+      .getAllByRole("link")
+      .map((a) => a.getAttribute("href"));
+    expect(hrefs).toEqual(expect.arrayContaining(["#work", "#how-i-work", "#references", "#contact"]));
+    expect(within(header).getByRole("link", { name: "Let’s talk" })).toHaveAttribute("href", "#contact");
+  });
+
+  it("lists lead blocks in order, each with a name link and a case-study link", () => {
     render(<Home locale="en" />);
     const cards = screen.getAllByTestId("lead-card");
-    expect(cards.map((c) => c.dataset.slug)).toEqual(LEAD);
+    expect(cards.map((card) => card.dataset.slug)).toEqual(LEAD);
     cards.forEach((card, i) => {
-      const hrefs = within(card)
+      const href = `/work/${LEAD[i]}`;
+      const focusable = within(card)
         .getAllByRole("link")
-        .map((a) => a.getAttribute("href"));
-      expect(hrefs).toContain(`/work/${LEAD[i]}`);
+        .filter((a) => a.getAttribute("href") === href);
+      // Name + "Read the case study"; the screenshot link is hidden and untabbable.
+      expect(focusable).toHaveLength(2);
+      expect(within(card).getByRole("link", { name: /^Read the case study/ })).toHaveAttribute(
+        "href",
+        href,
+      );
+      const frame = card.querySelector(`a[aria-hidden="true"][href="${href}"]`)!;
+      expect(frame).toHaveAttribute("tabindex", "-1");
     });
+  });
+
+  it("shows screenshots whole, never cropped", () => {
+    render(<Home locale="en" />);
+    for (const card of screen.getAllByTestId("lead-card")) {
+      const img = card.querySelector("img:not(.gx-credit-mark)")!;
+      expect(img).toHaveClass("w-full", "h-auto", "aspect-[1600/914]");
+      expect(img.className).not.toMatch(/object-cover/);
+    }
   });
 
   it("marks Rahwan offline, not holding", () => {
     render(<Home locale="en" />);
-    const rahwan = screen
-      .getAllByTestId("lead-card")
-      .find((c) => c.dataset.slug === "rahwan")!;
-    expect(rahwan).toHaveTextContent("○ OFFLINE");
-    expect(rahwan).not.toHaveTextContent("HOLDING");
+    expect(lead("rahwan")).toHaveTextContent("Offline");
+    expect(lead("rahwan")).not.toHaveTextContent("Holding");
+    expect(lead("akaza-travel")).toHaveTextContent("Holding");
   });
 
-  it("uses signal text only on holding labels", () => {
-    const { container } = render(<Home locale="en" />);
-    const signalText = container.querySelectorAll(".text-signal");
-    expect(signalText.length).toBeGreaterThan(0);
-    signalText.forEach((el) => expect(el).toHaveTextContent("● HOLDING"));
-  });
-
-  it("renders no project link for projects without one", () => {
+  it("frames The Address as a team project with my part, not a must-never", () => {
     render(<Home locale="en" />);
-    const blue = screen.getByTestId("project-blue-banana");
-    expect(within(blue).queryByRole("link")).toBeNull();
-    const giantrex = screen.getByTestId("project-giantrex-erp");
+    const address = lead("the-address-erp");
+    expect(address).toHaveTextContent("Team project");
+    expect(address).toHaveTextContent("My part:");
+    expect(address).not.toHaveTextContent("Must never:");
+    expect(lead("delecato")).toHaveTextContent("Must never:");
+  });
+
+  it("credits Giantrex on Akaza and Rahwan only", () => {
+    render(<Home locale="en" />);
+    const hasGiantrex = (slug: string) =>
+      !!lead(slug).querySelector('a[href^="https://giantrex.net"]');
+    expect(hasGiantrex("akaza-travel")).toBe(true);
+    expect(hasGiantrex("rahwan")).toBe(true);
+    expect(hasGiantrex("delecato")).toBe(false);
+    expect(hasGiantrex("the-address-erp")).toBe(false);
+  });
+
+  it("groups the other projects under Built with Giantrex and Also built", () => {
+    render(<Home locale="en" />);
+    const work = document.getElementById("work")!;
     expect(
-      within(giantrex).getByRole("link", { name: /erp\.giantrex\.net/ }),
-    ).toHaveAttribute("rel", "noopener noreferrer");
+      within(work).getAllByRole("heading", { level: 3, name: /Built with Giantrex/ }),
+    ).toHaveLength(1);
+    expect(within(work).getByRole("heading", { level: 3, name: "Also built" })).toBeInTheDocument();
+    // Linked when public, plain text when private.
+    const erp = screen.getByTestId("project-giantrex-erp");
+    expect(within(erp).getByRole("link")).toHaveAttribute("href", "https://erp.giantrex.net/");
+    expect(within(screen.getByTestId("project-blue-banana")).queryByRole("link")).toBeNull();
+    expect(within(screen.getByTestId("project-hush")).queryByRole("link")).toBeNull();
   });
 
-  it("offers the CV in English and links the mo3gza repo", () => {
+  it("shows the three featured quotes, verbatim", () => {
     render(<Home locale="en" />);
-    const role = document.getElementById("work-with-me-role")!;
-    const cv = within(role).getByRole("link", { name: /Download CV/ });
-    expect(cv).toHaveAttribute("hrefLang", "en");
-    expect(cv).toHaveAttribute("href", getContent("en").talk.cv.link);
-    const how = document.getElementById("how-i-work")!;
-    expect(
-      within(how).getByRole("link", { name: /github\.com\/derbalajr\/mo3gza/ }),
-    ).toHaveAttribute("href", "https://github.com/derbalajr/mo3gza");
-  });
-
-  it("shows every testimonial and every contact", () => {
-    render(<Home locale="en" />);
-    const c = getContent("en");
     const refs = document.getElementById("references")!;
-    for (const t of c.testimonials) expect(refs).toHaveTextContent(t.name);
+    const quotes = refs.querySelectorAll("blockquote");
+    const featured = c.testimonials.filter((t) => t.featured);
+    expect(quotes).toHaveLength(3);
+    quotes.forEach((q, i) => expect(q).toHaveTextContent(featured[i].quote));
+  });
+
+  it("asks no Hiring? or Have a project? questions", () => {
+    const { container } = render(<Home locale="en" />);
+    expect(container).not.toHaveTextContent("Hiring?");
+    expect(container).not.toHaveTextContent("Have a project?");
+  });
+
+  it("offers four ways to talk, the CV in English, and links mo3gza", () => {
+    render(<Home locale="en" />);
+    const contact = document.getElementById("contact")!;
+    expect(within(contact).getByRole("link", { name: c.talk.email.text })).toHaveAttribute(
+      "href",
+      c.talk.email.link,
+    );
+    const cv = within(contact).getByRole("link", { name: /Download CV/ });
+    expect(cv).toHaveAttribute("hrefLang", "en");
+    expect(cv).toHaveAttribute("href", c.talk.cv.link);
+    expect(within(contact).getByRole("link", { name: /LinkedIn/ })).toHaveAttribute(
+      "href",
+      c.talk.linkedin.link,
+    );
+    expect(within(contact).getByRole("link", { name: /Upwork/ })).toHaveAttribute(
+      "href",
+      c.talk.upwork.link,
+    );
+    const how = document.getElementById("how-i-work")!;
+    expect(within(how).getByRole("link", { name: /mo3gza/ })).toHaveAttribute(
+      "href",
+      "https://github.com/derbalajr/mo3gza",
+    );
+  });
+
+  it("lists every role, Giantrex as a credit", () => {
+    render(<Home locale="en" />);
+    const xp = document.getElementById("experience")!;
+    for (const r of c.roles) expect(xp).toHaveTextContent(r.title);
+    expect(xp.querySelector('a[href="https://giantrex.net/"]')).not.toBeNull();
+  });
+
+  it("shows every contact in the footer", () => {
+    render(<Home locale="en" />);
     const footer = screen.getByRole("contentinfo");
     for (const s of c.contact.socials) {
       expect(within(footer).getByRole("link", { name: new RegExp(s.name) })).toHaveAttribute(
@@ -103,31 +176,38 @@ describe("Home (en)", () => {
 
   it("switches to Arabic", () => {
     render(<Home locale="en" />);
-    const sw = screen.getAllByRole("link", { name: "العربية" })[0];
+    const sw = screen.getByRole("link", { name: "العربية" });
     expect(sw).toHaveAttribute("href", "/ar");
     expect(sw).toHaveAttribute("hrefLang", "ar");
   });
 });
 
 describe("Home (ar)", () => {
+  it("has one h1 named by the Arabic headline", () => {
+    render(<Home locale="ar" />);
+    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+    expect(
+      screen.getByRole("heading", { level: 1, name: getContent("ar").hero.srHeadline }),
+    ).toBeInTheDocument();
+  });
+
+  it("has the same section ids", () => {
+    render(<Home locale="ar" />);
+    for (const id of IDS) expect(document.getElementById(id), id).not.toBeNull();
+  });
+
   it("prefixes lead case-study links with /ar", () => {
     render(<Home locale="ar" />);
-    const cards = screen.getAllByTestId("lead-card");
-    cards.forEach((card, i) => {
+    screen.getAllByTestId("lead-card").forEach((card, i) => {
       const hrefs = within(card)
         .getAllByRole("link")
         .map((a) => a.getAttribute("href"));
       expect(hrefs).toContain(`/ar/work/${LEAD[i]}`);
     });
   });
-
-  it("has one h1", () => {
-    render(<Home locale="ar" />);
-    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
-  });
 });
 
-describe("Home accessibility fixes", () => {
+describe("Home accessibility", () => {
   it("starts with a skip link to #main", () => {
     const { container } = render(<Home locale="en" />);
     const first = container.querySelector("a, button")!;
@@ -141,23 +221,16 @@ describe("Home accessibility fixes", () => {
     expect(container.querySelector("a")).toHaveTextContent("تخطَّ إلى المحتوى");
   });
 
-  it("renders quotes without literal quote marks", () => {
+  it("keeps quote marks out of the quote text", () => {
     render(<Home locale="en" />);
-    const quotes = document.querySelectorAll("#references blockquote p");
-    expect(quotes.length).toBeGreaterThan(0);
-    quotes.forEach((q) => {
+    document.querySelectorAll("#references blockquote p").forEach((q) => {
       expect(q.textContent).not.toMatch(/[“”«»]/);
-      expect(q).toHaveClass("quote-marks");
     });
   });
 
-  it("Escape closes the menu and returns focus to the toggle", () => {
+  it("hides the visual headline lines from assistive tech", () => {
     render(<Home locale="en" />);
-    const toggle = screen.getByRole("button", { name: "Open menu" });
-    fireEvent.click(toggle);
-    expect(toggle).toHaveAttribute("aria-expanded", "true");
-    fireEvent.keyDown(window, { key: "Escape" });
-    expect(toggle).toHaveAttribute("aria-expanded", "false");
-    expect(document.activeElement).toBe(toggle);
+    const h1 = screen.getByRole("heading", { level: 1 });
+    expect(h1.querySelector('[aria-hidden="true"]')).toHaveTextContent("Can’t");
   });
 });

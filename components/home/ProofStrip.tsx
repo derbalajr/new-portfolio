@@ -1,18 +1,21 @@
 import type { Content } from "@/data";
+import { WRAP } from "./parts";
 
-/** Static facts from the inventory. No counters. */
+/** Three static facts under the hero. No counters. */
 export function ProofStrip({ proof }: { proof: Content["proof"] }) {
   return (
-    <div className="border-b border-line">
-      <dl className="mx-auto grid max-w-[1400px] grid-cols-2 lg:grid-cols-4">
-        {proof.map((p) => (
+    <div className="border-y border-[#262626]">
+      <dl className={`${WRAP} m-0 grid grid-cols-1 min-[761px]:grid-cols-3`}>
+        {proof.map((p, i) => (
           <div
             key={p.label}
-            className="flex flex-col-reverse gap-2 border-line px-5 py-8 odd:border-e lg:border-e lg:last:border-e-0 md:px-10"
+            className={`flex flex-col-reverse py-[clamp(28px,3.4vw,48px)] pe-5 min-[761px]:border-e min-[761px]:border-[#262626] min-[761px]:last:border-e-0 ${
+              i > 0 ? "min-[761px]:ps-[clamp(14px,2vw,28px)]" : ""
+            }`}
           >
-            <dt className="font-mono text-xs leading-relaxed text-mute">{p.label}</dt>
-            <dd className="font-display text-[clamp(22px,3.2vw,40px)] font-extrabold leading-none font-expanded">
-              {p.value}
+            <dt className="mt-2.5 text-[15px] text-[#9a9a94]">{p.label}</dt>
+            <dd className="poster-x m-0 text-[clamp(30px,3.6vw,58px)] !leading-none tracking-[-0.02em]">
+              <span dir="ltr">{p.value}</span>
             </dd>
           </div>
         ))}
