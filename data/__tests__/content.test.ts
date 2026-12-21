@@ -176,7 +176,7 @@ describe("Delecato", () => {
     expect(enP.name).toBe("Delecato");
     expect(arP.name).toBe("Delecato");
     expect(enP.oneLine).toMatch(/Shopify store/);
-    expect(arP.oneLine).toMatch(/متجر Shopify/);
+    expect(arP.oneLine).toMatch(/واجهة Shopify/);
     expect(enP.caseStudy!.howItHolds.body[0]).toMatch(/^I built the shop itself on Shopify/);
     expect(arP.caseStudy!.howItHolds.body[0]).toMatch(/^بنيتُ المتجر نفسه على Shopify/);
     expect(JSON.stringify(enP)).not.toMatch(/back office/i);

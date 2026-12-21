@@ -1,7 +1,8 @@
 <!-- Omar Derbala footer credit: "Crafted by Omar Derbala". Self-contained: the OD mark is inline SVG, no fonts, images or libraries needed.
      Paste the <a> and the <style> into the site's footer. It inherits the footer's font.
      Dark footer (default): ink is light. Light footer: add data-theme="light" to the <a>.
-     RTL pages: works as is (the underline and arrow follow dir="rtl"). -->
+     RTL pages: works as is (the underline and arrow follow dir="rtl").
+     Non-English sites: translate "Crafted by" and the aria-label, e.g. Arabic: "صُنع بواسطة" and "صُنع بواسطة Omar Derbala (يفتح في علامة تبويب جديدة)". -->
 <a class="od-credit" href="https://www.derbalajr.com" target="_blank" rel="noopener" aria-label="Crafted by Omar Derbala (opens in a new tab)">
   <span>Crafted by</span>
   <svg class="od-credit-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 120" width="22" height="13" fill="none" stroke="currentColor" stroke-width="11" aria-hidden="true">
@@ -18,6 +19,7 @@
   .od-credit {
     --od-ink: #f4f4f1;      /* text and mark on dark footers */
     --od-signal: #ffc81e;   /* the signal yellow: full stop, shine, underline, arrow */
+    --od-glint: #ffc81e;    /* the colour either side of the shine's peak */
     --od-shine: #ffffff;    /* the brightest point of the shine */
     display: inline-flex;
     align-items: center;
@@ -31,6 +33,8 @@
   }
   .od-credit[data-theme='light'] {
     --od-ink: #55554f;
+    /* No yellow in the sweep on light footers: it would wash the name out. */
+    --od-glint: #0a0a0a;
     --od-shine: #0a0a0a;
   }
   .od-credit:focus { outline: none; }
@@ -56,7 +60,7 @@
     direction: ltr;
     unicode-bidi: isolate;
     /* A pass of light runs across the name every 7 seconds. */
-    background: linear-gradient(100deg, var(--od-ink) 0%, var(--od-ink) 40%, var(--od-signal) 47%, var(--od-shine) 50%, var(--od-signal) 53%, var(--od-ink) 60%, var(--od-ink) 100%);
+    background: linear-gradient(100deg, var(--od-ink) 0%, var(--od-ink) 40%, var(--od-glint) 47%, var(--od-shine) 50%, var(--od-glint) 53%, var(--od-ink) 60%, var(--od-ink) 100%);
     background-size: 300% 100%;
     background-position: 100% 0;
     -webkit-background-clip: text;
@@ -123,6 +127,14 @@
   @keyframes odBlink {
     0%, 2%, 4%, 6%, 100% { opacity: 1; }
     1%, 3%, 5% { opacity: 0; }
+  }
+  /* High-contrast modes and browsers without text clipping: plain text. */
+  @supports not ((-webkit-background-clip: text) or (background-clip: text)) {
+    .od-credit-name { animation: none; background: none; color: var(--od-ink); }
+  }
+  @media (forced-colors: active) {
+    .od-credit-name { animation: none; background: none; color: LinkText; }
+    .od-credit-dot { background: LinkText; }
   }
   @media (prefers-reduced-motion: reduce) {
     .od-credit-name { animation: none; background: none; color: var(--od-ink); }

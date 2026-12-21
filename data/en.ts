@@ -266,7 +266,7 @@ export const projects: Project[] = [
       failure:
         "A customer is shown a price German law does not allow, a payout cannot be matched to the orders behind it, or a parcel cannot be shipped. Each one is small, and each one lands on the owner, who runs the shop alone and answers to the tax office. The invariant: every invoice reconciles to the cent, and every price on the shop is one the law allows.",
       constraints: [
-        "Payout invoices have to reconcile to the cent. I moved the shop from WooCommerce and Stripe to Shopify in early 2026, so a year of payouts sits across two systems and 257 migrated orders.",
+        "Payout invoices have to reconcile to the cent. The shop moved from WooCommerce and Stripe to Shopify in early 2026, so a year of payouts sits across two systems and 257 migrated orders.",
         "German price law (PAngV) applies to every price shown: a unit price beside the total, and no reduction that was never real.",
         "Food is taxed at 7%, other goods at 19%, shipping follows the goods, and Stripe dispute fees fall under reverse charge (§13b UStG). One invoice can carry several rates.",
         "Stock is counted in one size and sold in several: a 500 g bag and a 250 g bag draw from the same shelf.",

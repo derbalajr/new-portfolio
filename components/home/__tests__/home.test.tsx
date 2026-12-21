@@ -329,7 +329,7 @@ describe("Let’s talk", () => {
     render(<Home locale="ar" />);
     const section = document.getElementById("contact")!;
     expect(section).toHaveTextContent(
-      "أتولّى أدوارًا هندسية عليا ومشاريع لا يحتمل فيها المال أو التشغيل أي خطأ. أخبرني بما تعمل عليه.",
+      "أعمل في أدوار هندسية عليا وأبني أنظمة لا يحتمل فيها المال أو التشغيل أي خطأ. أخبرني بما تعمل عليه.",
     );
     expect(section.textContent).not.toMatch(/متاح|على مراحل/);
   });
