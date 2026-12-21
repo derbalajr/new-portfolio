@@ -1,10 +1,8 @@
 import type { Content } from "@/data";
-import { DISPLAY, FOCUS, PosterButton, RV, WRAP } from "./parts";
+import { DISPLAY, PosterButton, RV, WRAP } from "./parts";
 
-/** "Let’s talk." — what I'm open to, and four ways to reach me. */
+/** "Let’s talk." — what I take on, and four ways to reach me. */
 export function Talk({ talk, newTab }: { talk: Content["talk"]; newTab: string }) {
-  // The body names Giantrex once; that mention links to the studio.
-  const [before, ...after] = talk.body.split("Giantrex");
   return (
     <section
       id="contact"
@@ -23,20 +21,7 @@ export function Talk({ talk, newTab }: { talk: Content["talk"]; newTab: string }
           className={`${RV} mt-[clamp(40px,5vw,72px)] grid grid-cols-1 items-end gap-[clamp(24px,4vw,64px)] border-t border-[#262626] pt-8 min-[861px]:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]`}
         >
           <p className="m-0 max-w-[26em] text-[clamp(20px,1.9vw,28px)] leading-[1.35]">
-            {before}
-            {after.length ? (
-              <>
-                <a
-                  href={talk.giantrexLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`text-signal underline underline-offset-4 ${FOCUS}`}
-                >
-                  Giantrex<span className="sr-only"> {newTab}</span>
-                </a>
-                {after.join("Giantrex")}
-              </>
-            ) : null}
+            {talk.body}
           </p>
           <div className="flex flex-wrap gap-3 min-[861px]:justify-end">
             <PosterButton href={talk.email.link} solid>

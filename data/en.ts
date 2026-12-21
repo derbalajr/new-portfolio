@@ -253,8 +253,8 @@ export const projects: Project[] = [
     slug: "delecato",
     tier: "lead",
     status: "holding",
-    name: "Delecato back office",
-    oneLine: "The engineering behind a German food shop: payouts, price law, stock.",
+    name: "Delecato",
+    oneLine: "A German food shop, built end to end: the Shopify store, payouts, price law, stock.",
     role: "Sole Engineer · Freelance",
     period: "2025 — Present",
     stack: ["Shopify", "Shopify Flow", "Liquid", "Python", "JavaScript", "WooCommerce", "Stripe", "DHL"],
@@ -274,7 +274,7 @@ export const projects: Project[] = [
       ],
       howItHolds: {
         body: [
-          "Everything that touches money is a script that reads Shopify and refuses to write when its own checks fail. The payout generator takes the tax rate from each order line, falling back to 7% for food and 19% for shipping only where no tax line exists. It writes a summary and an invoice per payout, with credit notes for refunds and dispute fees shown as reverse charge. A separate script re-checks every invoice against Shopify's own tax total.",
+          "I built the shop itself on Shopify, its theme in Liquid, and moved it over from WooCommerce and Stripe. Everything behind the storefront is mine too, and everything that touches money is a script that reads Shopify and refuses to write when its own checks fail. The payout generator takes the tax rate from each order line, falling back to 7% for food and 19% for shipping only where no tax line exists. It writes a summary and an invoice per payout, with credit notes for refunds and dispute fees shown as reverse charge. A separate script re-checks every invoice against Shopify's own tax total.",
           "Prices are guarded the same way. The unit-price script reads the net content from each variant, multiplies out multipacks, and stops if any variant is unresolved or its title and variant disagree. It never uses shipping weight. Every bulk change writes a backup file first and can be undone.",
           "Shared stock uses Shopify bundles: the smallest size is the stock unit and larger sizes are bundles of it. The rollout previews to a spreadsheet, refuses to apply if the shop changed since the preview, and checks prices afterwards. For parcels I built a Shopify Flow workflow, tested on a staging store, that splits a heavy order into parcels of at most 30 kg, under DHL's 31.5 kg limit; if a rule fails nothing changes and the order is tagged for a person.",
         ],
@@ -440,7 +440,7 @@ export const cv = {
 
 export const talk = {
   heading: "Let’s talk",
-  body: "Open to senior backend and full-stack roles, remote or relocating. Product builds run through Giantrex, and scoped work by milestone on Upwork.",
+  body: "I take on senior roles and builds where the money or the operations can’t break. Tell me what you’re working on.",
   email: { text: "derbalajr@gmail.com", link: "mailto:derbalajr@gmail.com" },
   cv: { text: "Download CV", link: "/Omar_Derbala_CV.pdf", hrefLang: "en" },
   linkedin: { text: "LinkedIn", link: "https://www.linkedin.com/in/derbalajr/" },
