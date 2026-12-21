@@ -42,8 +42,8 @@ export const hero = {
 };
 
 export const proof: ProofItem[] = [
-  { value: "6,000+", label: "موظف على نظام ERP الذي أشارك في بنائه في The Address" },
-  { value: "2,828", label: "اختبارًا على مسار الأموال في Akaza" },
+  { value: "6,000+", label: "موظف يعملون على نظام ERP الذي أشارك في بنائه" },
+  { value: "حتى السنت", label: "494 من 495 فاتورة في Delecato تطابق ضريبتها إجمالي Shopify" },
   { value: "Top Rated", label: "نسبة نجاح 100% على Upwork" },
 ];
 

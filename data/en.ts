@@ -42,8 +42,8 @@ export const hero = {
 };
 
 export const proof: ProofItem[] = [
-  { value: "6,000+", label: "employees on the ERP I help build at The Address" },
-  { value: "2,828", label: "tests on Akaza’s money path" },
+  { value: "6,000+", label: "people work in the ERP I help build" },
+  { value: "To the cent", label: "494 of 495 Delecato invoices match Shopify’s tax total" },
   { value: "Top Rated", label: "100% Job Success on Upwork" },
 ];
 

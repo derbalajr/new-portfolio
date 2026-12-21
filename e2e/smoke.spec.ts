@@ -280,3 +280,44 @@ for (const { path, heading, href } of WRITING) {
     });
   }
 }
+
+// The proof row: three values on one top line, none wrapping.
+for (const path of ["/", "/ar"]) {
+  test(`${path}: proof values share one top line at 1440`, async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(path);
+    const tops = await page.locator("dl dd").evaluateAll((els) =>
+      els.slice(0, 3).map((el) => el.getBoundingClientRect().top),
+    );
+    expect(tops).toHaveLength(3);
+    for (const t of tops) expect(Math.abs(t - tops[0])).toBeLessThanOrEqual(1);
+  });
+
+  for (const width of [761, 1024, 1440, 390, 320]) {
+    test(`${path}: proof values fit their column at ${width}px @mobile`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(path);
+      const boxes = await page.locator("dl dd").evaluateAll((els) =>
+        els.slice(0, 3).map((el) => {
+          const cell = el.parentElement!;
+          const s = getComputedStyle(cell);
+          const r = el.getBoundingClientRect();
+          return {
+            lines: Math.round(r.height / parseFloat(getComputedStyle(el).lineHeight)),
+            content: cell.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight),
+            scroll: el.scrollWidth,
+            cellWidth: cell.getBoundingClientRect().width,
+          };
+        }),
+      );
+      for (const b of boxes) {
+        expect(b.lines).toBe(1);
+        expect(b.scroll).toBeLessThanOrEqual(b.content + 1);
+      }
+      if (width >= 761) {
+        // Equal columns: the grid tracks are 1fr each.
+        for (const b of boxes) expect(Math.abs(b.cellWidth - boxes[0].cellWidth)).toBeLessThanOrEqual(1);
+      }
+    });
+  }
+}
