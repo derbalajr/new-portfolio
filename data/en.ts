@@ -422,9 +422,9 @@ export const howIWork = {
 
 export const writing = {
   heading: "Writing",
-  sub: "Notes from building software, published on the Giantrex blog.",
-  /** First part of each article's meta line. */
-  source: "Giantrex blog",
+  sub: "Notes from building software, published on the Giantrex blog and on DEV.",
+  /** First part of each article's meta line, by where it is published. */
+  sources: { giantrex: "Giantrex blog", devto: "DEV" },
 };
 
 export const experience = {

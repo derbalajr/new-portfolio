@@ -13,6 +13,18 @@ const en: Article = {
   image: "https://api.giantrex.net/storage/146/a.png",
   lang: "en",
   url: "https://giantrex.net/software/blog/chatbot-losing-customers",
+  source: "giantrex",
+};
+const dev: Article = {
+  slug: "cash-on-delivery-is-a-ledger-problem",
+  title: "Cash on delivery is a ledger problem",
+  excerpt: "Cash at the door.",
+  publishedAt: "2026-10-24T15:47:34Z",
+  readingTime: 5,
+  image: null,
+  lang: "en",
+  url: "https://dev.to/derbalajr/cash-on-delivery-is-a-ledger-problem-3oec",
+  source: "devto",
 };
 const ar: Article = {
   ...en,
@@ -32,7 +44,7 @@ describe("Writing", () => {
     renderWriting("en", [en]);
     const section = document.getElementById("writing")!;
     expect(within(section).getByRole("heading", { level: 2, name: "Writing" })).toBeInTheDocument();
-    expect(section).toHaveTextContent("Notes from building software, published on the Giantrex blog.");
+    expect(section).toHaveTextContent("Notes from building software, published on the Giantrex blog and on DEV.");
   });
 
   it("makes the whole row one new-tab link named by the title", () => {
@@ -54,6 +66,15 @@ describe("Writing", () => {
     expect(screen.getByRole("heading", { level: 2, name: "مقالات" })).toBeInTheDocument();
     // Giantrex is a bidi island in the Arabic lede.
     expect(document.querySelector("#writing p bdi")).toHaveTextContent("Giantrex");
+  });
+
+  it("names DEV in a DEV article's meta line, as a bidi island on /ar", () => {
+    renderWriting("ar", [dev]);
+    const link = screen.getByRole("link", { name: `${dev.title} (يفتح في علامة تبويب جديدة)` });
+    expect(link).toHaveAttribute("href", dev.url);
+    expect(link).toHaveTextContent("DEV · 5 دقائق قراءة · أكتوبر 2026");
+    expect(within(link).getByRole("heading", { level: 3 })).toHaveAttribute("lang", "en");
+    expect([...link.querySelectorAll("bdi")].map((b) => b.textContent)).toContain("DEV");
   });
 
   it("marks an English fallback title and excerpt on /ar", () => {
