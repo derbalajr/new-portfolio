@@ -9,7 +9,7 @@ export const dynamic = "force-static";
 export function GET() {
   const c = getContent("en");
   const hero = c.hero;
-  const giantrex = c.workWithMe.project.giantrex;
+  const giantrexHref = c.talk.giantrexLink;
 
   const projects = c.projects
     .map((p) => {
@@ -49,19 +49,19 @@ export function GET() {
 
 > ${c.meta.personDescription}
 
-${hero.proofLine}
+${hero.name}${hero.intro}
 
 - Website: ${SITE_URL} (English), ${SITE_URL}/ar (Arabic)
-- Company: Giantrex — ${giantrex.href} (CTO & Partner)
+- Company: Giantrex — ${giantrexHref} (CTO & Partner)
 - Location: Cairo, Egypt (GMT+3), works remotely
 - Email: ${c.contact.email}
 - Profiles: ${profiles}
 - Upwork: Top Rated, 100% Job Success
-- CV: ${SITE_URL}${c.workWithMe.role.cv.link}
+- CV: ${SITE_URL}${c.talk.cv.link}
 
 ## Giantrex
 
-${giantrex.tagline}
+Software, AI and XR simulations.
 
 ## Case studies
 

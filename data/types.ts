@@ -17,6 +17,8 @@ export type CaseStudy = {
   hardParts: { problem: string; fix: string }[];
   /** Verified numbers only. */
   results: { value: string; label: string }[];
+  /** Team projects only: paragraphs for the "My part" box at the top. */
+  myPart?: string[];
 };
 
 export type Project = {
@@ -36,6 +38,12 @@ export type Project = {
   caseStudy?: CaseStudy;
   /** An internal system with no public URL; it is listed without a link. */
   private?: true;
+  /** The lead "Must never" line: lowercase start, ends with a full stop. */
+  mustNever?: string;
+  /** Team projects only: `part` is the "My part" line. */
+  team?: { part: string };
+  /** Browser-bar text on the project's screenshot frame. */
+  frameLabel?: string;
   /** Built under Giantrex; the JSON-LD names Giantrex as producer. */
   venture?: "Giantrex";
 };
@@ -54,6 +62,8 @@ export type Role = {
   /** Makes the company name a link. */
   url?: string;
   description: string;
+  /** One short line for the home Experience list. */
+  summary: string;
   stack: string[];
 };
 
@@ -62,4 +72,6 @@ export type Testimonial = {
   initials: string;
   name: string;
   title: string;
+  /** Shown on the home page, in the order the entries are listed. */
+  featured?: true;
 };

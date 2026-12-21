@@ -25,12 +25,14 @@ export const nav = {
 };
 
 export const hero = {
-  headline: "أنظمة لا يُسمح لها بالفشل.",
-  proofLine:
-    "مدفوعات لا تُخصم مرتين. دفاتر تتوازن حتى آخر قرش. طوابير تواصل العمل حين تنقطع الشبكة.",
+  claim: "لا يفشل.",
+  srHeadline: "عمر دربالة. أنظمة لا تفشل.",
+  name: "عمر دربالة",
+  intro:
+    "، مهندس برمجيات أول. أبني المدفوعات والدفاتر والطوابير التي لا تملك أي شركة أن تخطئ فيها.",
   cta: {
-    primary: { text: "توظّف؟ السيرة الذاتية ودراسات الحالة", link: "#work-with-me-role" },
-    secondary: { text: "لديك مشروع؟ لنبدأ", link: "#work-with-me-project" },
+    primary: { text: "شاهد الأعمال", link: "#work" },
+    secondary: { text: "تنزيل السيرة الذاتية", link: "/Omar_Derbala_CV.pdf", hrefLang: "en" },
   },
   portrait: {
     src: "/omar-derbala-headshot.webp",
@@ -41,18 +43,24 @@ export const hero = {
 };
 
 export const proof: ProofItem[] = [
-  { value: "6,000+", label: "مستخدم لنظام ERP في The Address" },
+  { value: "6,000+", label: "موظف على نظام ERP الذي أشارك في بنائه في The Address" },
   { value: "2,828", label: "اختبارًا على مسار الأموال في Akaza" },
-  { value: "EGP 2M+", label: "قيمة طلبات وُصّلت عبر Rahwan" },
   { value: "Top Rated", label: "نسبة نجاح 100% على Upwork" },
 ];
 
 export const systems = {
   kicker: "الأنظمة",
-  heading: "أنظمة بنيتها، وهل ما زالت صامدة اليوم",
+  heading: "الأعمال",
   leadHeading: "دراسات الحالة",
   supportingHeading: "صامدة أيضًا",
   craftHeading: "الحرفة",
+  sub: "أربعة أنظمة، وما لا يجوز أن يخطئ فيه كل منها، وهل ما زال صامدًا اليوم.",
+  mustNeverLabel: "يجب ألا:",
+  myPartLabel: "دوري:",
+  teamTag: "مشروع فريق",
+  readCase: "اقرأ دراسة الحالة",
+  builtWith: "بُني بـ",
+  alsoBuilt: "بنيتُ أيضًا",
 };
 
 // الترتيب مهم ويطابق data/en.ts: الرئيسية، ثم الداعمة، ثم الحرفة.
@@ -68,6 +76,8 @@ export const projects: Project[] = [
     stack: ["Laravel 12", "PostgreSQL", "Redis", "Octane", "Next.js 16", "React 19", "Stripe", "Hotelbeds"],
     link: { href: "https://akazatravel.com/", label: "akazatravel.com" },
     image: { src: "/akaza.webp", alt: "موقع الحجز Akaza Travel", fit: "center top" },
+    frameLabel: "akazatravel.com",
+    mustNever: "يخصم ثمن غرفة لم يؤكدها المورّد.",
     venture: "Giantrex",
     caseStudy: {
       failure:
@@ -117,13 +127,26 @@ export const projects: Project[] = [
     slug: "the-address-erp",
     tier: "lead",
     status: "holding",
-    name: "نظام ERP/CRM متعدد المستأجرين في The Address Investments",
+    name: "The Address Investments",
     oneLine: "قاعدة شيفرة واحدة تدير الموارد البشرية والمبيعات ومخزون الوحدات لثلاث شركات عقارية.",
     role: "مهندس برمجيات أول",
     period: "يناير 2025 — حتى الآن",
     stack: ["Laravel 12", "PHP 8.4", "PostgreSQL", "Redis", "Octane", "Reverb", "Next.js 16", "React 19", "Odoo"],
     link: { href: "/ar/work/the-address-erp", label: "دراسة الحالة" },
+    image: {
+      src: "/the_address.webp",
+      alt: "لوحة النظرة العامة في نظام CRM لدى The Address، مع إخفاء الأرقام والأسماء",
+      fit: "center top",
+    },
+    frameLabel: "The Address · CRM",
+    team: {
+      part: "مهندس أساسي في نظام ERP/CRM الخاص بالمجموعة. أتولى سبع وحدات منه من أولها إلى آخرها: العملاء المحتملون والصفقات والوحدات والموارد البشرية والتعلّم وسلاسل الإمداد والحجوزات، في الواجهتين الخلفية والأمامية.",
+    },
     caseStudy: {
+      myPart: [
+        "نظام ERP/CRM يبنيه فريق في The Address. أنا أحد مهندسيه الأساسيين، وأتولى سبع وحدات منه من أولها إلى آخرها: العملاء المحتملون والصفقات والوحدات والموارد البشرية والتعلّم وسلاسل الإمداد والحجوزات، على الواجهة الخلفية بـ Laravel والواجهة الأمامية بـ Next.js.",
+        "تتناول هذه الصفحة مشكلات داخل وحداتي: حساب درجات التقييم، وتزامن الوحدات مع Odoo، وحالة الوحدة الحية، ومسح العقود.",
+      ],
       failure:
         "أن تُباع الوحدة نفسها مرتين، أو أن تتغير درجة تقييم موظف حين ينتقل التقييم من الطريقة القديمة إلى الجديدة. كلاهما سجلّ يتصرف الناس بناءً عليه: حالة الوحدة تحدد من يحق له توقيع العقد، والدرجة تحدد الراتب والترقية. وعلى النظام أن يبقى صحيحًا بينما تكتب فيه ثلاث شركات وآلاف الموظفين ونظام ERP خارجي.",
       constraints: [
@@ -134,9 +157,9 @@ export const projects: Project[] = [
       ],
       howItHolds: {
         body: [
-          "الواجهة الخلفية مقسّمة إلى 132 سياقًا محددًا: الوحدات والصفقات والعملاء المحتملون والموارد البشرية والتقييم وغيرها. الفروق بين الشركات تقع خلف إعداد واحد للشركة، فالقاعدة المكتوبة لشركة واحدة تُضبط في موضع واحد بدل أن تُنسخ. أضفتُ معظم عملي سياقاتٍ جديدة أو توسعةً لسياقات قائمة، وكل تغيير يصحبه اختباراته.",
+          "الواجهة الخلفية للفريق مقسّمة إلى 132 سياقًا محددًا: الوحدات والصفقات والعملاء المحتملون والموارد البشرية والتقييم وغيرها. الفروق بين الشركات تقع خلف إعداد واحد للشركة، فالقاعدة المكتوبة لشركة واحدة تُضبط في موضع واحد بدل أن تُنسخ. وحداتي قائمة ضمن هذا البناء، سياقاتٍ جديدة أو توسعةً لسياقات قائمة، وتُسلَّم التغييرات مع اختباراتها.",
           "يقرأ حساب درجات التقييم إعدادًا بدل قواعد مكتوبة في الشيفرة: المقياس، ووزن كل قسم، وهل تُجمع الأسئلة معًا أم تُحسب لكل قسم. وقبل أن تنتقل أي شركة إليه كتبتُ اختبارات تطابق تُثبت أن إعدادًا على هيئة القواعد القديمة يعطي الدرجات نفسها التي كانت تعطيها الحاسبة القديمة. وإن لم يوجد إعداد يعمل المسار القديم دون تغيير. تجري الدورات على نصفين في السنة، وتنبّه تنبيهات التوزيع لكل قطاع إلى أي انحراف في توزيع الدرجات قبل أن تعتمد الموارد البشرية الدورة.",
-          "تتزامن الوحدات وحالاتها وعقودها في الاتجاهين مع Odoo وفق قواعد دفع وسحب صريحة لكل حقل. وتُبثّ تغيّرات الحالة عبر Reverb فتتحدّث كل شاشة مفتوحة فورًا. وتمرّ العقود الممسوحة على مزوّدَي OCR، ويختار فحص توافق كل قيمة بالتحقق من صحتها، ويحسم أمرٌ برمجي الحالات العالقة.",
+          "أزامن الوحدات وحالاتها وعقودها في الاتجاهين مع Odoo وفق قواعد دفع وسحب صريحة لكل حقل. وأبثّ تغيّرات الحالة عبر Reverb فتتحدّث كل شاشة مفتوحة فورًا. وتمرّ العقود الممسوحة على مزوّدَي OCR، ويختار فحص توافق كتبتُه كل قيمة بالتحقق من صحتها، ويحسم أمرٌ برمجي الحالات العالقة.",
         ],
         diagram: "address-sync",
         diagramCaption: "واجهة برمجية واحدة تخدم ثلاث شركات، ويتفرع منها التزامن مع Odoo والـ OCR والتحديثات الحية.",
@@ -156,7 +179,7 @@ export const projects: Project[] = [
         },
       ],
       results: [
-        { value: "132", label: "سياقًا محددًا في واجهة خلفية واحدة" },
+        { value: "132", label: "سياقًا محددًا في الواجهة الخلفية للفريق" },
         { value: "3", label: "شركات على قاعدة شيفرة واحدة" },
         { value: "2", label: "مزوّدا OCR يُقارَن أحدهما بالآخر في كل عقد ممسوح" },
       ],
@@ -172,6 +195,8 @@ export const projects: Project[] = [
     period: "نوفمبر 2025 — 2026",
     stack: ["Laravel 12", "PostgreSQL", "Octane", "Next.js 15", "React 19", "Flutter", "Shopify"],
     image: { src: "/rahwan.webp", alt: "لوحة تحكم Rahwan للتوصيل", fit: "center top" },
+    frameLabel: "Rahwan · shipment tracking",
+    mustNever: "يفقد قرشًا واحدًا من المبالغ المحصّلة عند الاستلام.",
     venture: "Giantrex",
     article: {
       title: "Cash on delivery is a ledger problem",
@@ -216,7 +241,6 @@ export const projects: Project[] = [
         },
       ],
       results: [
-        { value: "EGP 2M+", label: "قيمة طلبات وُصّلت عبر المنصة" },
         { value: "4", label: "منتجات على نواة واحدة: لوحة التحكم، وتطبيق المندوبين، وتطبيق Shopify، وصفحة التتبّع" },
         { value: "4", label: "نقاط مسح QR لكل طرد، إضافة إلى رمز لمرة واحدة للعميل" },
         { value: "180 يومًا", label: "قبل محو البيانات الشخصية للعميل، مع الاحتفاظ بالسجلات المالية" },
@@ -234,6 +258,8 @@ export const projects: Project[] = [
     stack: ["Shopify", "Shopify Flow", "Liquid", "Python", "JavaScript", "WooCommerce", "Stripe", "DHL"],
     link: { href: "https://delecato.de/", label: "delecato.de" },
     image: { src: "/delecato.webp", alt: "متجر Delecato", fit: "center top" },
+    frameLabel: "delecato.de",
+    mustNever: "يُخطئ في دفعة مستحقة أو سعر أو رصيد مخزون.",
     caseStudy: {
       failure:
         "أن يُعرض على العميل سعر لا يجيزه القانون الألماني، أو ألا يمكن مطابقة دفعة مستحقات مع الطلبات التي وراءها، أو ألا يمكن شحن طرد. كل واحدة منها صغيرة، وكل واحدة تقع على صاحب المتجر الذي يديره وحده ويُسأل أمام مصلحة الضرائب. والثابت هنا: كل فاتورة تتطابق حتى السنت، وكل سعر في المتجر سعر يجيزه القانون.",
@@ -420,40 +446,33 @@ export const projects: Project[] = [
 
 export const howIWork = {
   kicker: "طريقة عملي",
-  heading: "المواصفة، ثم الخطة، ثم الاختبار أولًا، ثم المراجعة",
-  body: [
-    "أكتب المواصفة قبل أي شيفرة: ما الذي يجب ألا يفعله النظام أبدًا، وما الذي يعتمد عليه، وكيف يبدو حين يكتمل. ثم أقسّمها إلى خطة من مهام صغيرة، لكل مهمة الاختبار الذي سيثبتها.",
-    "mo3gza إضافة كتبتها لـ Claude Code لتدير هذه الحلقة. تذهب كل مهمة إلى وكيل جديد يكتب الاختبار الفاشل أولًا ثم الشيفرة. ويجب أن يُجيز العملَ مراجعٌ يُختار من بين 21 مراجعًا بحسب ما يمسّه التغيير، قبل أن تبدأ المهمة التالية.",
-    "الوكلاء يكتبون الشيفرة، وأنا أملك المواصفة والخطة وبوابة المراجعة، ولا يُدمج شيء حتى تنجح الاختبارات وأقرأ المراجعة بنفسي.",
+  heading: "طريقة عملي",
+  sub: "الحلقة نفسها في كل عمل، فلا يصل شيء إلى الإنتاج بالثقة وحدها.",
+  steps: [
+    { name: "المواصفة", body: "ما الذي يجب ألا يفعله النظام أبدًا، وما الذي يعتمد عليه، وكيف يبدو حين يكتمل." },
+    { name: "الخطة", body: "تقسيم العمل إلى مهام صغيرة، لكل مهمة الاختبار الذي سيثبتها." },
+    { name: "الاختبار أولًا", body: "يُكتب الاختبار الفاشل قبل الشيفرة التي تجعله ينجح." },
+    { name: "المراجعة", body: "لا يُدمج شيء حتى تنجح الاختبارات وأقرأ التغيير بنفسي." },
   ],
-  link: { href: "https://github.com/derbalajr/mo3gza", label: "github.com/derbalajr/mo3gza" },
+  link: {
+    href: "https://github.com/derbalajr/mo3gza",
+    label: "mo3gza، إضافة Claude Code التي أدير بها هذه الحلقة",
+  },
 };
 
-export const workWithMe = {
-  kicker: "اعمل معي",
-  heading: "طريقتان للعمل معي",
-  role: {
-    heading: "لوظيفة",
-    body: "أنا متاح لأدوار هندسية عليا: بدوام كامل أو بعقد، عن بُعد أو مع الانتقال.",
-    cv: { text: "تنزيل السيرة الذاتية", link: "/Omar_Derbala_CV.pdf", hrefLang: "en" },
-    linkedin: { text: "LinkedIn", link: "https://www.linkedin.com/in/derbalajr/" },
-    pathHeading: "المسيرة",
-    skillsHeading: "الأدوات",
-  },
-  project: {
-    heading: "لمشروع",
-    body: "لمنتج يُبنى من أوله إلى آخره، تعاقد مع Giantrex، الاستوديو الذي أعمل فيه مديرًا تقنيًا. ولعمل محدد النطاق يُدفع على مراحل، تعاقد معي على Upwork.",
-    giantrex: {
-      href: "https://giantrex.net/",
-      label: "giantrex.net",
-      tagline: "برمجيات وذكاء اصطناعي ومحاكاة الواقع الممتد.",
-      practices: [
-        { name: "البرمجيات والذكاء الاصطناعي والأتمتة", detail: "منصات وتطبيقات ووكلاء ذكاء اصطناعي وأتمتة" },
-        { name: "الواقع الممتد والمحاكاة والتدريب", detail: "برامج تدريب ومحاكاة وبيئات غامرة" },
-      ],
-    },
-    upwork: { href: "https://www.upwork.com/freelancers/derbalajr", label: "Upwork — Top Rated، نسبة نجاح 100%" },
-  },
+export const experience = {
+  heading: "الخبرة",
+  sub: "التفاصيل الكاملة في السيرة الذاتية.",
+};
+
+export const talk = {
+  heading: "لنتحدث",
+  body: "متاح لأدوار هندسية عليا في الواجهة الخلفية وfull-stack، عن بُعد أو مع الانتقال. المنتجات تُبنى عبر Giantrex، والأعمال محددة النطاق على مراحل عبر Upwork.",
+  email: { text: "derbalajr@gmail.com", link: "mailto:derbalajr@gmail.com" },
+  cv: { text: "تنزيل السيرة الذاتية", link: "/Omar_Derbala_CV.pdf", hrefLang: "en" },
+  linkedin: { text: "LinkedIn", link: "https://www.linkedin.com/in/derbalajr/" },
+  upwork: { text: "Upwork", link: "https://www.upwork.com/freelancers/derbalajr" },
+  giantrexLink: "https://giantrex.net/",
 };
 
 export const roles: Role[] = [
@@ -465,6 +484,7 @@ export const roles: Role[] = [
     url: "https://giantrex.net/",
     description:
       "شريك ومدير تقني في Giantrex، استوديو يبني البرمجيات وأنظمة الذكاء الاصطناعي ومحاكاة الواقع الممتد. وبصفتي المدير التقني أحدد التوجه التقني وأصمم معمارية كل منتج برمجي تطلقه الشركة — Akaza Travel وRahwan وتطبيق Rahwan Shipping على Shopify App Store.",
+    summary: "استوديو منتجات، شريك",
     stack: [
       "Laravel",
       "PostgreSQL",
@@ -481,7 +501,8 @@ export const roles: Role[] = [
     title: "مهندس برمجيات أول",
     company: "The Address Investments",
     description:
-      "مهندس أساسي في نظام ERP/CRM متعدد المستأجرين يستخدمه أكثر من 6,000 موظف. أتولى نطاقات العملاء المحتملين والصفقات والوحدات والموارد البشرية والتعلّم وسلاسل الإمداد والحجوزات، على الواجهة الخلفية بـ Laravel والواجهة الأمامية بـ Next.js.",
+      "مهندس أساسي في نظام ERP/CRM متعدد المستأجرين الخاص بالمجموعة، ويستخدمه أكثر من 6,000 موظف. أتولى نطاقات العملاء المحتملين والصفقات والوحدات والموارد البشرية والتعلّم وسلاسل الإمداد والحجوزات، على الواجهة الخلفية بـ Laravel والواجهة الأمامية بـ Next.js.",
+    summary: "مهندس أساسي في نظام ERP/CRM الخاص بالمجموعة",
     stack: [
       "Laravel",
       "PHP",
@@ -499,6 +520,7 @@ export const roles: Role[] = [
     company: "Upwork — Top Rated، نسبة نجاح 100%",
     description:
       "عقود مختارة في أنظمة ERP وSaaS والتجارة الإلكترونية: AuraKore (فبراير 2026 – حتى الآن)، وTSR Ventures / Welhof (سبتمبر 2024 – مارس 2025)، وLeadmedia (2022 – 2024).",
+    summary: "Top Rated، نسبة نجاح 100%",
     stack: ["Laravel", "PHP", "Yii", "PostgreSQL", "MySQL", "GCP"],
   },
   {
@@ -508,6 +530,7 @@ export const roles: Role[] = [
     company: "ACME IES",
     description:
       "الواجهة الخلفية لمشروعات التحول الرقمي الحكومي في مصر — مصلحة الجمارك، والأرشيف الوطني، ومنصة الصوامع الوطنية — إضافة إلى سوق Exponile الإلكتروني.",
+    summary: "مصلحة الجمارك المصرية ومنصات حكومية أخرى",
     stack: ["Laravel", "PHP", "MySQL", "Node.js", "Next.js"],
   },
   {
@@ -516,6 +539,7 @@ export const roles: Role[] = [
     title: "بكالوريوس علوم الحاسب — شهادة مزدوجة",
     company: "الجامعة العربية المفتوحة · The Open University (المملكة المتحدة)",
     description: "تخرجت بمرتبة الشرف الثانية.",
+    summary: "شهادة مزدوجة · الجامعة العربية المفتوحة وThe Open University (المملكة المتحدة)",
     stack: [],
   },
 ];
@@ -597,6 +621,7 @@ export const testimonials: Testimonial[] = [
     initials: "BH",
     name: "Bilal Hassan",
     title: "الرئيس التنفيذي لـ Delecato",
+    featured: true,
   },
   {
     quote:
@@ -604,6 +629,7 @@ export const testimonials: Testimonial[] = [
     initials: "JP",
     name: "Jean Pierre",
     title: "المدير التقني في Leadmedia",
+    featured: true,
   },
   {
     quote:
@@ -611,6 +637,7 @@ export const testimonials: Testimonial[] = [
     initials: "CO",
     name: "Cheick Ouedraogo",
     title: "الرئيس التنفيذي لـ AuraKore",
+    featured: true,
   },
 ];
 

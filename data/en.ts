@@ -25,12 +25,14 @@ export const nav = {
 };
 
 export const hero = {
-  headline: "Systems that can't fail.",
-  proofLine:
-    "Payments that never charge twice. Books that balance to the piastre. Queues that keep running when the network doesn't.",
+  claim: "Can’t fail.",
+  srHeadline: "Omar Derbala. Systems that can’t fail.",
+  name: "Omar Derbala",
+  intro:
+    ", senior software engineer. I build the payments, ledgers and queues a business can’t afford to get wrong.",
   cta: {
-    primary: { text: "Hiring? CV & case studies", link: "#work-with-me-role" },
-    secondary: { text: "Have a project? Start one", link: "#work-with-me-project" },
+    primary: { text: "See the work", link: "#work" },
+    secondary: { text: "Download CV", link: "/Omar_Derbala_CV.pdf", hrefLang: "en" },
   },
   portrait: {
     src: "/omar-derbala-headshot.webp",
@@ -41,18 +43,24 @@ export const hero = {
 };
 
 export const proof: ProofItem[] = [
-  { value: "6,000+", label: "ERP users at The Address" },
-  { value: "2,828", label: "tests on Akaza's money path" },
-  { value: "EGP 2M+", label: "in orders delivered through Rahwan" },
+  { value: "6,000+", label: "employees on the ERP I help build at The Address" },
+  { value: "2,828", label: "tests on Akaza’s money path" },
   { value: "Top Rated", label: "100% Job Success on Upwork" },
 ];
 
 export const systems = {
   kicker: "Systems",
-  heading: "Systems I built, and whether they hold today",
+  heading: "The work",
   leadHeading: "Case studies",
   supportingHeading: "Also holding",
   craftHeading: "Craft",
+  sub: "Four systems, the one thing each must never get wrong, and whether it still holds today.",
+  mustNeverLabel: "Must never:",
+  myPartLabel: "My part:",
+  teamTag: "Team project",
+  readCase: "Read the case study",
+  builtWith: "Built with",
+  alsoBuilt: "Also built",
 };
 
 // Order matters: lead, then supporting, then craft. data/ar.ts lists the same
@@ -69,6 +77,8 @@ export const projects: Project[] = [
     stack: ["Laravel 12", "PostgreSQL", "Redis", "Octane", "Next.js 16", "React 19", "Stripe", "Hotelbeds"],
     link: { href: "https://akazatravel.com/", label: "akazatravel.com" },
     image: { src: "/akaza.webp", alt: "Akaza Travel booking site", fit: "center top" },
+    frameLabel: "akazatravel.com",
+    mustNever: "charge for a room the supplier didn’t confirm.",
     venture: "Giantrex",
     caseStudy: {
       failure:
@@ -118,14 +128,27 @@ export const projects: Project[] = [
     slug: "the-address-erp",
     tier: "lead",
     status: "holding",
-    name: "Multi-tenant ERP/CRM at The Address Investments",
+    name: "The Address Investments",
     oneLine: "One codebase running HR, sales and unit inventory for three real-estate companies.",
     role: "Senior Software Engineer",
     period: "Jan 2025 — Present",
     stack: ["Laravel 12", "PHP 8.4", "PostgreSQL", "Redis", "Octane", "Reverb", "Next.js 16", "React 19", "Odoo"],
-    // No public URL and no screenshots: the case study is the link.
+    // No public URL: the case study is the link. The screenshot is blurred.
     link: { href: "/work/the-address-erp", label: "Case study" },
+    image: {
+      src: "/the_address.webp",
+      alt: "The Address CRM overview dashboard, figures and names blurred",
+      fit: "center top",
+    },
+    frameLabel: "The Address · CRM",
+    team: {
+      part: "core engineer on the group’s ERP/CRM. I own seven of its modules end to end: leads, deals, units, HR, learning, supply chain and reservations, backend and front end.",
+    },
     caseStudy: {
+      myPart: [
+        "The ERP/CRM is built by a team at The Address. I’m one of its core engineers and own seven modules end to end: leads, deals, units, HR, learning, supply chain and reservations, across the Laravel backend and the Next.js front end.",
+        "This page covers problems inside my modules: appraisal scoring, the Odoo unit sync, live unit status and contract scanning.",
+      ],
       failure:
         "A unit gets sold twice, or an employee's appraisal score changes when scoring moves from the old process to the new one. Both are records people act on: a unit's status decides who can sign a contract, and a score decides pay and promotion. The system has to stay correct while three companies, thousands of employees and an external ERP all write to it.",
       constraints: [
@@ -136,9 +159,9 @@ export const projects: Project[] = [
       ],
       howItHolds: {
         body: [
-          "The backend is split into 132 bounded contexts: units, deals, leads, HR, appraisal and more. Differences between the companies sit behind one company setting, so a rule written for one company is gated in one place instead of copied. Most of my work went in as new contexts or extensions of existing ones, and every change ships with tests.",
+          "The team’s backend is split into 132 bounded contexts: units, deals, leads, HR, appraisal and more. Differences between the companies sit behind one company setting, so a rule written for one company is gated in one place instead of copied. My modules live in that structure as new contexts or extensions of existing ones, and changes ship with tests.",
           "Appraisal scoring reads a setting instead of hard-coded rules: the scale, the weight of each section, and whether questions are pooled or scored per section. Before any company moved onto it, I wrote parity tests proving that a setting shaped like the old rules scores exactly as the old calculator did. With no setting present, the old code path runs unchanged. Cycles run in two halves a year, and distribution alerts per sector flag a skewed spread of scores before HR confirms a cycle.",
-          "Units, statuses and contracts sync both ways with Odoo, under explicit push and pull rules per field. Status changes are broadcast over Reverb, so every open screen updates live. Scanned contracts go through two OCR providers, a consensus check picks each value by validation, and a command resolves the cases that get stuck.",
+          "I sync units, statuses and contracts both ways with Odoo, under explicit push and pull rules per field. I broadcast status changes over Reverb, so every open screen updates live. Scanned contracts go through two OCR providers, a consensus check I wrote picks each value by validation, and a command resolves the cases that get stuck.",
         ],
         diagram: "address-sync",
         diagramCaption: "One API serves three companies; the Odoo sync, OCR and live updates hang off the same core.",
@@ -158,7 +181,7 @@ export const projects: Project[] = [
         },
       ],
       results: [
-        { value: "132", label: "bounded contexts in one backend" },
+        { value: "132", label: "bounded contexts in the team’s backend" },
         { value: "3", label: "companies on one codebase" },
         { value: "2", label: "OCR providers checked against each other on every scanned contract" },
       ],
@@ -174,6 +197,8 @@ export const projects: Project[] = [
     period: "Nov 2025 — 2026",
     stack: ["Laravel 12", "PostgreSQL", "Octane", "Next.js 15", "React 19", "Flutter", "Shopify"],
     image: { src: "/rahwan.webp", alt: "Rahwan delivery dashboard", fit: "center top" },
+    frameLabel: "Rahwan · shipment tracking",
+    mustNever: "lose a piastre of cash on delivery.",
     venture: "Giantrex",
     article: {
       title: "Cash on delivery is a ledger problem",
@@ -218,7 +243,6 @@ export const projects: Project[] = [
         },
       ],
       results: [
-        { value: "EGP 2M+", label: "in orders delivered through the platform" },
         { value: "4", label: "products on one core: dashboard, courier app, Shopify app, tracking page" },
         { value: "4", label: "QR checkpoints per parcel, plus a customer one-time code" },
         { value: "180 days", label: "before customer personal data is overwritten; financial records are kept" },
@@ -236,6 +260,8 @@ export const projects: Project[] = [
     stack: ["Shopify", "Shopify Flow", "Liquid", "Python", "JavaScript", "WooCommerce", "Stripe", "DHL"],
     link: { href: "https://delecato.de/", label: "delecato.de" },
     image: { src: "/delecato.webp", alt: "Delecato storefront", fit: "center top" },
+    frameLabel: "delecato.de",
+    mustNever: "get a payout, a price or a stock count wrong.",
     caseStudy: {
       failure:
         "A customer is shown a price German law does not allow, a payout cannot be matched to the orders behind it, or a parcel cannot be shipped. Each one is small, and each one lands on the owner, who runs the shop alone and answers to the tax office. The invariant: every invoice reconciles to the cent, and every price on the shop is one the law allows.",
@@ -422,40 +448,33 @@ export const projects: Project[] = [
 
 export const howIWork = {
   kicker: "How I work",
-  heading: "Spec, plan, test first, review",
-  body: [
-    "I write the spec before any code: what the system must never do, what it depends on, and what finished looks like. Then I cut it into a plan of small tasks, each with the test that will prove it.",
-    "mo3gza is the Claude Code plugin I wrote to run that loop. Each task goes to a fresh agent that writes the failing test first and then the code. A reviewer, picked from 21 by what the change touches, has to pass the work before the next task starts.",
-    "The agents do the typing. I own the spec, the plan and the review gate, and nothing merges until the tests pass and I have read the review.",
+  heading: "How I work",
+  sub: "The same loop on every job, so nothing reaches production on trust.",
+  steps: [
+    { name: "Spec", body: "What the system must never do, what it depends on, what done looks like." },
+    { name: "Plan", body: "Cut into small tasks, each with the test that will prove it." },
+    { name: "Test first", body: "The failing test is written before the code that makes it pass." },
+    { name: "Review", body: "Nothing merges until the tests pass and I have read the change." },
   ],
-  link: { href: "https://github.com/derbalajr/mo3gza", label: "github.com/derbalajr/mo3gza" },
+  link: {
+    href: "https://github.com/derbalajr/mo3gza",
+    label: "mo3gza, the Claude Code plugin I run this loop with",
+  },
 };
 
-export const workWithMe = {
-  kicker: "Work with me",
-  heading: "Two ways to work with me",
-  role: {
-    heading: "For a role",
-    body: "I'm open to senior roles: full-time or contract, remote or relocating.",
-    cv: { text: "Download CV", link: "/Omar_Derbala_CV.pdf", hrefLang: "en" },
-    linkedin: { text: "LinkedIn", link: "https://www.linkedin.com/in/derbalajr/" },
-    pathHeading: "Path",
-    skillsHeading: "Stack",
-  },
-  project: {
-    heading: "For a project",
-    body: "For a product built end to end, hire Giantrex, the studio where I'm CTO. For a scoped piece of work paid by milestone, hire me on Upwork.",
-    giantrex: {
-      href: "https://giantrex.net/",
-      label: "giantrex.net",
-      tagline: "Software, AI and XR simulations.",
-      practices: [
-        { name: "Software, AI & automation", detail: "Platforms, apps, AI agents and automation" },
-        { name: "XR, simulation & training", detail: "Training programs, simulations and immersive environments" },
-      ],
-    },
-    upwork: { href: "https://www.upwork.com/freelancers/derbalajr", label: "Upwork — Top Rated, 100% Job Success" },
-  },
+export const experience = {
+  heading: "Experience",
+  sub: "The full detail is in the CV.",
+};
+
+export const talk = {
+  heading: "Let’s talk",
+  body: "Open to senior backend and full-stack roles, remote or relocating. Product builds run through Giantrex, and scoped work by milestone on Upwork.",
+  email: { text: "derbalajr@gmail.com", link: "mailto:derbalajr@gmail.com" },
+  cv: { text: "Download CV", link: "/Omar_Derbala_CV.pdf", hrefLang: "en" },
+  linkedin: { text: "LinkedIn", link: "https://www.linkedin.com/in/derbalajr/" },
+  upwork: { text: "Upwork", link: "https://www.upwork.com/freelancers/derbalajr" },
+  giantrexLink: "https://giantrex.net/",
 };
 
 export const roles: Role[] = [
@@ -467,6 +486,7 @@ export const roles: Role[] = [
     url: "https://giantrex.net/",
     description:
       "Partner and CTO at Giantrex, a studio building software, AI and XR simulations. I set the technical direction and architect every software product it ships — Akaza Travel, Rahwan and the Rahwan Shipping app on the Shopify App Store.",
+    summary: "product studio, partner",
     stack: [
       "Laravel",
       "PostgreSQL",
@@ -483,7 +503,8 @@ export const roles: Role[] = [
     title: "Senior Software Engineer",
     company: "The Address Investments",
     description:
-      "Core engineer on a multi-tenant ERP/CRM used by 6,000+ employees. Own the leads, deals, units, HR, learning, supply chain and reservations domains across the Laravel backend and the Next.js front end.",
+      "Core engineer on the group’s multi-tenant ERP/CRM, used by 6,000+ employees. I own the leads, deals, units, HR, learning, supply chain and reservations domains across the Laravel backend and the Next.js front end.",
+    summary: "core engineer on the group’s ERP/CRM",
     stack: [
       "Laravel",
       "PHP",
@@ -501,6 +522,7 @@ export const roles: Role[] = [
     company: "Upwork — Top Rated, 100% Job Success",
     description:
       "Selected contracts across ERP, SaaS and e-commerce. AuraKore (Feb 2026 – Present), TSR Ventures / Welhof (Sep 2024 – Mar 2025), Leadmedia (2022 – 2024).",
+    summary: "Top Rated, 100% Job Success",
     stack: ["Laravel", "PHP", "Yii", "PostgreSQL", "MySQL", "GCP"],
   },
   {
@@ -510,6 +532,7 @@ export const roles: Role[] = [
     company: "ACME IES",
     description:
       "Backend for Egyptian government digital transformation — the Customs Authority, the National Archives and the National Silos platform — plus the Exponile marketplace.",
+    summary: "Egyptian Customs Authority and other government platforms",
     stack: ["Laravel", "PHP", "MySQL", "Node.js", "Next.js"],
   },
   {
@@ -518,6 +541,7 @@ export const roles: Role[] = [
     title: "B.Sc. Computer Science — Dual Degree",
     company: "Arab Open University · The Open University (UK)",
     description: "Graduated with second-class honours.",
+    summary: "Dual degree · Arab Open University and The Open University (UK)",
     stack: [],
   },
 ];
@@ -600,6 +624,7 @@ export const testimonials: Testimonial[] = [
     initials: "BH",
     name: "Bilal Hassan",
     title: "CEO at Delecato",
+    featured: true,
   },
   {
     quote:
@@ -607,6 +632,7 @@ export const testimonials: Testimonial[] = [
     initials: "JP",
     name: "Jean Pierre",
     title: "CTO at Leadmedia",
+    featured: true,
   },
   {
     quote:
@@ -614,6 +640,7 @@ export const testimonials: Testimonial[] = [
     initials: "CO",
     name: "Cheick Ouedraogo",
     title: "CEO at AuraKore",
+    featured: true,
   },
 ];
 

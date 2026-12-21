@@ -10,3 +10,9 @@ it("allStrings walks nested values", () => {
 it("BANNED catches a known-bad string (positive control)", () => {
   expect(BANNED.some((r) => r.test("see mytai.app"))).toBe(true);
 });
+
+it("BANNED catches revenue and co-founder claims (positive controls)", () => {
+  for (const s of ["EGP 2M+", "co-founded Giantrex", "Co-Founder"]) {
+    expect(BANNED.some((r) => r.test(s))).toBe(true);
+  }
+});

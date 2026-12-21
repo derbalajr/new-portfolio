@@ -30,13 +30,7 @@ export default function Home({ locale }: { locale: Locale }) {
         <ProofStrip proof={c.proof} />
         <Systems locale={locale} systems={c.systems} ui={c.ui} />
         <HowIWork howIWork={c.howIWork} newTab={newTab} />
-        <WorkWithMe
-          workWithMe={c.workWithMe}
-          roles={c.roles}
-          skills={c.skills}
-          portrait={c.hero.portrait}
-          newTab={newTab}
-        />
+        <WorkWithMe talk={c.talk} portrait={c.hero.portrait} newTab={newTab} />
         <References section={c.testimonialsSection} testimonials={c.testimonials} />
       </main>
       <Footer contact={c.contact} footer={c.footer} newTab={newTab} />

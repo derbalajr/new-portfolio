@@ -6,6 +6,10 @@ export const BANNED: RegExp[] = [
   /\bstg\./i,
   /grafana\.addressinv\.com/i,
   /ocr\.mytai\.app/i,
+  // Revenue claims and a title Omar does not hold.
+  /2M\+/,
+  /co-founded/i,
+  /co-founder/i,
   // Retired copy: nothing on the site is labelled this way any more.
   /Live product/,
 ];

@@ -1,7 +1,7 @@
 import { Fragment } from "react";
 
 // A Latin word or number run, with the punctuation that belongs inside it
-// ("Laravel 12", "EGP 2M+", "13 of 19", "§13b").
+// ("Laravel 12", "13 of 19", "§13b").
 const RUN = /[A-Za-z0-9][A-Za-z0-9 .,+%:/·-]*/g;
 
 /**

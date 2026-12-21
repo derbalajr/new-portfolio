@@ -28,9 +28,9 @@ export function HowIWork({
           <DoubledRule className="mt-6 w-24" />
         </div>
         <div className="flex flex-col gap-5">
-          {howIWork.body.map((para) => (
-            <p key={para} className="max-w-[60ch] text-lg leading-relaxed text-mute">
-              {para}
+          {howIWork.steps.map((step) => (
+            <p key={step.name} className="max-w-[60ch] text-lg leading-relaxed text-mute">
+              <strong className="text-field">{step.name}.</strong> {step.body}
             </p>
           ))}
           <TextLink href={howIWork.link.href} newTab={newTab} hrefLang="en">

@@ -80,7 +80,7 @@ describe("Home (en)", () => {
     const role = document.getElementById("work-with-me-role")!;
     const cv = within(role).getByRole("link", { name: /Download CV/ });
     expect(cv).toHaveAttribute("hrefLang", "en");
-    expect(cv).toHaveAttribute("href", getContent("en").workWithMe.role.cv.link);
+    expect(cv).toHaveAttribute("href", getContent("en").talk.cv.link);
     const how = document.getElementById("how-i-work")!;
     expect(
       within(how).getByRole("link", { name: /github\.com\/derbalajr\/mo3gza/ }),

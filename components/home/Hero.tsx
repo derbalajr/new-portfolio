@@ -11,11 +11,11 @@ export function Hero({ hero }: { hero: Content["hero"] }) {
           id="hero-heading"
           className="max-w-[14ch] font-display text-[clamp(40px,9vw,120px)] font-extrabold leading-[0.92] tracking-[-0.02em] font-expanded"
         >
-          {hero.headline}
+          {hero.claim}
         </h1>
         <DoubledRule animate className="mt-6 w-[min(360px,60%)] md:mt-8" />
         <p className="mt-8 max-w-[56ch] text-lg leading-relaxed text-mute md:text-xl">
-          {hero.proofLine}
+          {hero.intro}
         </p>
         <div className="mt-10 grid max-w-[640px] gap-3 sm:grid-cols-2">
           <ButtonLink href={hero.cta.primary.link} variant="signal">

@@ -37,7 +37,7 @@ describe("llms.txt", () => {
       expect(text).toContain(`${SITE_URL}/work/${p.slug}`);
     }
     expect(text).toContain("The Address Investments");
-    expect(text).toContain(`${SITE_URL}${en.workWithMe.role.cv.link}`);
+    expect(text).toContain(`${SITE_URL}${en.talk.cv.link}`);
   });
 
   it("has no banned strings and no email or WhatsApp links", async () => {

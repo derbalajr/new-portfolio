@@ -113,7 +113,7 @@ function Card({
 export async function homeOg(): Promise<ImageResponse> {
   const c = getContent("en");
   return new ImageResponse(
-    <Card kicker="Omar Derbala · derbalajr.com" headline={c.hero.headline} line={c.meta.ogTitle} />,
+    <Card kicker="Omar Derbala · derbalajr.com" headline={c.hero.srHeadline.replace(/^Omar Derbala\.\s*/, "")} line={c.meta.ogTitle} />,
     { ...OG_SIZE, fonts: await fonts() },
   );
 }
@@ -135,7 +135,7 @@ export async function caseStudyOg(slug: string): Promise<ImageResponse> {
 /** Alt text for the home card. The card is English in both locales, so is this. */
 export function homeOgAlt() {
   const c = getContent("en");
-  return `${c.hero.headline} ${c.meta.ogTitle}`;
+  return `${c.hero.srHeadline} ${c.meta.ogTitle}`;
 }
 
 /** Alt text for a case-study card, in English like the card itself. */

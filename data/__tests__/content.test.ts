@@ -120,3 +120,43 @@ describe("selectors", () => {
     expect(getCaseStudy("en", "nope")).toBeUndefined();
   });
 });
+
+describe.each(mods)("%s poster content model", (_, mod) => {
+  it("proof has three items", () => {
+    expect(mod.proof).toHaveLength(3);
+  });
+
+  it("the Address is a team project; the other leads state a must-never", () => {
+    const addr = mod.projects.find((p) => p.slug === "the-address-erp")!;
+    expect(addr.team?.part).toBeTruthy();
+    expect(addr.caseStudy!.myPart?.length).toBeGreaterThan(0);
+    expect(addr.mustNever).toBeUndefined();
+    for (const slug of ["akaza-travel", "rahwan", "delecato"]) {
+      const p = mod.projects.find((p) => p.slug === slug)!;
+      expect(p.mustNever).toBeTruthy();
+      expect(p.team).toBeUndefined();
+      expect(p.caseStudy!.myPart).toBeUndefined();
+    }
+  });
+
+  it("exactly three featured testimonials: Bilal, Jean, Cheick", () => {
+    const names = mod.testimonials.filter((t) => t.featured).map((t) => t.name);
+    expect(names).toEqual(["Bilal Hassan", "Jean Pierre", "Cheick Ouedraogo"]);
+  });
+
+  it("every role has a summary", () => {
+    for (const r of mod.roles) expect(r.summary.trim()).not.toBe("");
+  });
+
+  it("how I work has four steps", () => {
+    expect(mod.howIWork.steps).toHaveLength(4);
+  });
+});
+
+it("EN and AR have the same top-level exports", () => {
+  expect(Object.keys(ar).sort()).toEqual(Object.keys(en).sort());
+});
+
+it("no workWithMe content remains", () => {
+  expect("workWithMe" in en).toBe(false);
+});
