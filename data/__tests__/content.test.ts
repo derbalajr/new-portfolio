@@ -40,9 +40,8 @@ describe.each(mods)("%s projects", (_, mod) => {
     for (const p of mod.projects) expect(p.link?.href).not.toBe("#");
   });
 
-  it("the internal system is private", () => {
-    const priv = mod.projects.filter((p) => p.private).map((p) => p.slug);
-    expect(priv).toEqual(["akaza-education"]);
+  it("no project is marked private now that AKAZA Education is public", () => {
+    expect(mod.projects.filter((p) => p.private).map((p) => p.slug)).toEqual([]);
   });
 
   it("Giantrex-built projects carry the venture explicitly", () => {
