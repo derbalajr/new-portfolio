@@ -241,6 +241,68 @@ for (const path of ["/", "/ar"]) {
   });
 }
 
+// Every screen shape, both languages: the claim and the intro never cover the
+// face, nothing scrolls sideways, and on landscape screens 560px tall or more
+// the whole hero (buttons included) fits the first screen. Tagged @mobile so it
+// runs once; each case sets its own viewport.
+const SHAPES: [number, number][] = [
+  [390, 844], [768, 1024], [667, 375], [932, 430], [1000, 560], [1024, 768],
+  [1280, 600], [1280, 720], [1440, 900], [1920, 1080], [2560, 1440],
+];
+for (const path of ["/", "/ar"]) {
+  for (const [width, height] of SHAPES) {
+    test(`${path}: the hero fits ${width}×${height} without covering the face @mobile`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.goto(path);
+      await page.evaluate(() => document.fonts.ready);
+      const m = await page.evaluate(() => {
+        const frame = document.querySelector("[data-testid='hero-portrait-frame']")!;
+        const img = frame.querySelector("img")!;
+        const fr = frame.getBoundingClientRect();
+        // The face's box in the photo (1200×1607): 26–75% across, 9–62% down,
+        // mapped through object-fit: cover and the object position.
+        const s = Math.max(fr.width / 1200, fr.height / 1607);
+        const dw = 1200 * s, dh = 1607 * s;
+        const [px, py] = getComputedStyle(img).objectPosition.split(" ").map((v) => parseFloat(v) / 100);
+        const ox = fr.left + (fr.width - dw) * px, oy = fr.top + (fr.height - dh) * py;
+        // Only the part inside the frame shows.
+        const face = {
+          l: Math.max(ox + 0.26 * dw, fr.left),
+          r: Math.min(ox + 0.75 * dw, fr.right),
+          t: Math.max(oy + 0.09 * dh, fr.top),
+          b: Math.min(oy + 0.62 * dh, fr.bottom),
+        };
+        const hits = (r: DOMRect) =>
+          Math.min(r.right, face.r) - Math.max(r.left, face.l) > 2 &&
+          Math.min(r.bottom, face.b) - Math.max(r.top, face.t) > 2;
+        const glyphs = Array.from(document.querySelectorAll("#hero-heading .poster-line > span")).flatMap((el) => {
+          const range = document.createRange();
+          range.selectNodeContents(el);
+          return Array.from(range.getClientRects());
+        });
+        const hero = document.getElementById("top")!;
+        const intro = Array.from(hero.querySelectorAll("p, a")).map((el) => el.getBoundingClientRect());
+        return {
+          claimOverFace: glyphs.filter(hits).length,
+          introOverFace: intro.filter(hits).length,
+          overflow: document.documentElement.scrollWidth - innerWidth,
+          heroHeight: hero.getBoundingClientRect().height,
+          ctaBottom: Math.max(...Array.from(hero.querySelectorAll("a")).map((a) => a.getBoundingClientRect().bottom)),
+        };
+      });
+      // Glyph boxes are the em box, wider than the ink: a 2px touch is allowed.
+      expect(m.claimOverFace).toBe(0);
+      expect(m.introOverFace).toBe(0);
+      expect(m.overflow).toBeLessThanOrEqual(0);
+      if (width / height >= 1.2 && height >= 560) {
+        expect(m.heroHeight).toBeLessThanOrEqual(height + 1);
+        expect(m.ctaBottom).toBeLessThanOrEqual(height);
+      }
+    });
+  }
+}
+
 // The Writing section, from the committed snapshot (WRITING_SOURCE=snapshot
 // in playwright.config.ts).
 const WRITING = [

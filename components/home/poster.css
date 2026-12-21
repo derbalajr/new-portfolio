@@ -28,13 +28,84 @@ html[lang="ar"] .poster-hero {
   font-family: var(--font-kufi), "Kufi Arabic Size Fallback", var(--font-display),
     system-ui, sans-serif;
 }
-/* Kufi letters run wider than expanded Archivo's: one size down on phones
-   so "للفشل" and its full stop share a line. */
-@media (max-width: 760px) {
-  html[lang="ar"] .poster-hero {
-    font-size: 21vw;
+/* Hero geometry. The claim is as big as it can be while it (a) fits the
+   width it has and (b) leaves room for the intro and buttons on the first
+   screen. --claim-w is the widest line, dot included, in em; --claim-h the
+   two lines' layout height in em (measured; Kufi's lines are taller). */
+.poster-hero-section {
+  --hero-pad: clamp(18px, 4vw, 56px);
+  --claim-w: 3.25;
+  --claim-h: 1.8;
+}
+html[lang="ar"] .poster-hero-section {
+  --claim-w: 3.72;
+  --claim-h: 2.36;
+}
+/* Portrait screens: full width, and short enough that the portrait keeps
+   about 30% of the screen and the nav, intro and buttons about 330px. */
+.poster-hero {
+  font-size: clamp(
+    48px,
+    min(
+      (min(100vw, 1440px) - 2 * var(--hero-pad)) / var(--claim-w),
+      (70svh - 330px) / var(--claim-h)
+    ),
+    330px
+  );
+}
+/* Landscape screens: the side layout. The portrait is drawn at its own
+   ratio (1200×1607), so its face always spans the same share of its box:
+   75% of the width from the start side of the box is clear of the face. The
+   claim stops 40px before that (24px gap plus room for a classic scrollbar,
+   which 100vw includes, on whichever side the browser draws it). Both the claim and the portrait keep to the same
+   1440px frame as the rest of the page on very wide screens. */
+/* Selectors are scoped under the section so they beat the Tailwind utilities
+   on the same elements whatever order the stylesheets load in. */
+@media (min-aspect-ratio: 6/5) and (min-width: 560px) {
+  section.poster-hero-section {
+    --portrait-h: min(92svh, 1000px);
+    --portrait-w: calc(var(--portrait-h) * 1200 / 1607);
+    --portrait-end: max(clamp(0px, 5vw, 90px), (100vw - 1440px) / 2);
+    --text-start: max(var(--hero-pad), (100vw - 1440px) / 2 + var(--hero-pad));
+    padding-top: clamp(76px, 11svh, 96px);
+  }
+  .poster-hero-section .poster-hero-portrait {
+    position: absolute;
+    bottom: 0;
+    inset-inline-end: var(--portrait-end);
+    width: var(--portrait-w);
+    height: var(--portrait-h);
+    min-height: 0;
+    flex: none;
+  }
+  .poster-hero-section .poster-hero-frame {
+    aspect-ratio: auto;
+    width: 100%;
+  }
+  .poster-hero {
+    font-size: clamp(
+      48px,
+      min(
+        (100vw - var(--text-start) - var(--portrait-end) - 0.75 * var(--portrait-w) - 40px) /
+          var(--claim-w),
+        (100svh - 300px) / var(--claim-h)
+      ),
+      330px
+    );
   }
 }
+/* Short landscape screens (phones on their side): the face reaches down to
+   the intro, so the whole text block keeps to the start side of it. */
+@media (min-aspect-ratio: 6/5) and (min-width: 560px) and (max-height: 500px) {
+  .poster-hero-section .poster-hero-text {
+    margin-inline: 0;
+    max-width: calc(100vw - var(--portrait-end) - 0.75 * var(--portrait-w) - 16px);
+  }
+  .poster-hero-section .poster-hero-text p {
+    font-size: 16px;
+  }
+}
+
 /* The hero lines clip their slide-in at the line box; Arabic dots and tails
    reach past a 1.12 line, so the clip box grows without moving the lines. */
 html[lang="ar"] .poster-line {

@@ -374,6 +374,7 @@ export const projects: Project[] = [
     role: "المهندس الوحيد · Giantrex",
     period: "نوفمبر 2026 — حتى الآن",
     stack: ["Shopify", "Liquid"],
+    link: { href: "https://klangwelt-tas.de", label: "klangwelt-tas.de" },
     venture: "Giantrex",
   },
   {
@@ -419,9 +420,9 @@ export const howIWork = {
 
 export const writing = {
   heading: "مقالات",
-  sub: "ملاحظات من بناء البرمجيات، منشورة على مدونة Giantrex.",
-  /** أول جزء من سطر بيانات كل مقال. */
-  source: "مدونة Giantrex",
+  sub: "ملاحظات من بناء البرمجيات، منشورة على مدونة Giantrex وعلى DEV.",
+  /** First part of each article's meta line, by where it is published. */
+  sources: { giantrex: "مدونة Giantrex", devto: "DEV" },
 };
 
 export const experience = {

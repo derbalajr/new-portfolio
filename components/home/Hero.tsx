@@ -4,10 +4,13 @@ import { DISPLAY, PosterButton } from "./parts";
 
 /**
  * Full-height poster: the claim set in two giant lines with a signal full
- * stop, the masked portrait, then the intro and the two ways in. On wide
- * screens the portrait sits behind the claim; up to 760px it is a block of
- * its own above the claim that takes whatever height the screen has left, so
- * the first screen has no empty band and no text over the face.
+ * stop, the masked portrait, then the intro and the two ways in.
+ * Landscape screens (poster.css, "side layout"): the portrait stands at the
+ * end side at its own proportions and the claim starts at the other, sized
+ * to stop short of the face and to keep the whole hero on one screen.
+ * Portrait screens: the portrait is a block of its own above the claim that
+ * takes whatever height is left, so there is no empty band and no text over
+ * the face. The claim's size rules live in poster.css (.poster-hero).
  * The accessible h1 is the full headline; the visual lines are hidden from
  * assistive tech.
  */
@@ -23,11 +26,11 @@ export function Hero({ hero }: { hero: Content["hero"] }) {
     <section
       id="top"
       aria-labelledby="hero-heading"
-      className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden pb-[clamp(28px,5vw,64px)] pt-[76px] min-[761px]:pt-[96px]"
+      className="poster-hero-section relative flex min-h-[100svh] flex-col justify-end overflow-hidden pb-[clamp(28px,5vw,64px)] pt-[76px]"
     >
       <div
         data-testid="hero-portrait"
-        className="pointer-events-none relative min-h-[240px] w-full flex-1 min-[761px]:absolute min-[761px]:bottom-0 min-[761px]:end-[clamp(0px,5vw,90px)] min-[761px]:h-[92%] min-[761px]:w-[min(48%,620px)] min-[761px]:flex-none"
+        className="poster-hero-portrait pointer-events-none relative min-h-[160px] w-full flex-1"
       >
         {/* Phones: a portrait-shaped frame, centred, as tall as the space
             left. A full-width frame turned short screens into a strip from
@@ -37,25 +40,24 @@ export function Hero({ hero }: { hero: Content["hero"] }) {
         <div className="absolute inset-0 flex justify-center">
           <div
             data-testid="hero-portrait-frame"
-            className="relative aspect-[9/10] h-full max-w-full min-[761px]:aspect-auto min-[761px]:w-full"
+            className="poster-hero-frame relative aspect-[9/10] h-full max-w-full"
           >
             <Image
               src={hero.portrait.src}
               alt={hero.portrait.alt}
               fill
-              sizes="(max-width: 760px) 90vw, 620px"
+              sizes="(min-aspect-ratio: 6/5) and (min-width: 560px) min(69vh, 750px), 90vw"
               loading="eager"
               fetchPriority="high"
-              className="poster-portrait object-cover object-[50%_6%] min-[761px]:object-[50%_12%]"
+              className="poster-portrait object-cover object-[50%_6%]"
             />
           </div>
         </div>
       </div>
-      {/* Not full width: as in the mockup, the block centres and shrinks to its content. */}
-      <div className="relative mx-auto w-full max-w-[1440px] px-[clamp(18px,4vw,56px)] min-[761px]:w-auto">
+      <div className="poster-hero-text relative mx-auto w-full max-w-[1440px] px-[var(--hero-pad)]">
         <h1
           id="hero-heading"
-          className={`${DISPLAY} poster-hero relative m-0 text-[clamp(88px,18.5vw,330px)] max-[760px]:text-[25vw]`}
+          className={`${DISPLAY} poster-hero relative m-0`}
         >
           <span className="sr-only">{hero.srHeadline}</span>
           <span aria-hidden="true" className="block">

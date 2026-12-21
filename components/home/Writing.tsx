@@ -7,10 +7,10 @@ import { FOCUS, RV, SectionHead, WRAP } from "./parts";
 const IMG_W = 1200;
 const IMG_H = 630;
 
-/** "Giantrex" as its own bidi island, so it keeps its place in Arabic runs. */
+/** "Giantrex" and "DEV" as bidi islands, so they keep their place in Arabic runs. */
 function isolateBrand(text: string) {
-  return text.split(/(Giantrex)/).map((part, i) =>
-    part === "Giantrex" ? <bdi key={i}>{part}</bdi> : part,
+  return text.split(/\b(Giantrex|DEV)\b/).map((part, i) =>
+    part === "Giantrex" || part === "DEV" ? <bdi key={i}>{part}</bdi> : part,
   );
 }
 
@@ -29,7 +29,7 @@ function ArticleRow({
   // A post with no translation keeps its English text on /ar: mark it so
   // screen readers switch voice and the line reads left to right.
   const foreign = article.lang !== locale ? { lang: article.lang, dir: "ltr" as const } : {};
-  const [source, minutes, month] = metaLine(locale, article.readingTime, article.publishedAt);
+  const [source, minutes, month] = metaLine(locale, article.source, article.readingTime, article.publishedAt);
 
   return (
     <li className={`${RV} border-b border-[#262626]`}>
@@ -85,7 +85,7 @@ function ArticleRow({
   );
 }
 
-/** Omar's articles on the Giantrex blog. Not rendered when there are none. */
+/** Omar's articles on the Giantrex blog and DEV. Not rendered when there are none. */
 export function Writing({
   locale,
   writing,

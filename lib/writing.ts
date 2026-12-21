@@ -8,6 +8,7 @@
 import { getContent, type Locale } from "@/data";
 import { BANNED } from "@/data/banned";
 import snapshot from "@/data/writing-snapshot.json";
+import { externalArticles } from "@/data/writing-external";
 
 export const API = "https://api.giantrex.net/v2/posts";
 export const DIVISIONS = ["software", "gamedev"] as const;
@@ -49,7 +50,11 @@ export type Article = {
   /** The language the title and excerpt are written in. */
   lang: Locale;
   url: string;
+  /** Where it is published: the meta line names it. */
+  source: ArticleSource;
 };
+
+export type ArticleSource = "giantrex" | "devto";
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null;
 const str = (v: unknown) => (typeof v === "string" ? v.trim() : "");
@@ -95,6 +100,7 @@ function toArticle(item: unknown, locale: Locale): Article | null {
     readingTime: Number.isFinite(minutes) && minutes >= 1 ? Math.round(minutes) : 1,
     image: safeImage(image),
     lang,
+    source: "giantrex",
     url: `https://giantrex.net/${lang === "ar" ? "ar/" : ""}${division}/blog/${slug}`,
   };
 }
@@ -162,18 +168,34 @@ export async function fetchRawPosts(locale: Locale, fetchFn: Fetch = fetch): Pro
 
 const fromSnapshot = (locale: Locale) => parsePosts(snapshot[locale] as unknown[], locale);
 
+/** The hand-added articles from other sites, as Articles (always English). */
+const external = (): Article[] =>
+  externalArticles
+    .filter((a) => !BANNED.some((re) => re.test(a.title) || re.test(a.excerpt)))
+    .map((a) => ({ ...a, image: null, lang: "en" as const }));
+
+/** Giantrex posts plus the external ones (a cross-post shows once, as the Giantrex one), newest first, at most six. */
+const mergeExternal = (giantrex: Article[]): Article[] =>
+  [...giantrex, ...external().filter((x) => !giantrex.some((g) => g.slug === x.slug))]
+    .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt))
+    .slice(0, MAX_ARTICLES);
+
 /**
- * The articles for a locale. Reads the API unless WRITING_SOURCE=snapshot
- * (e2e, offline builds); falls back to the snapshot on any failure.
+ * The articles for a locale: the Giantrex posts plus the hand-added external
+ * ones. Reads the API unless WRITING_SOURCE=snapshot (e2e, offline builds);
+ * falls back to the snapshot on any failure. `external: false` reads the
+ * Giantrex posts alone (tests of the API path).
  */
 export async function getArticles(
   locale: Locale,
   {
     fetch: fetchFn = fetch,
     source = process.env.WRITING_SOURCE === "snapshot" ? "snapshot" : "api",
-  }: { fetch?: Fetch; source?: "api" | "snapshot" } = {},
+    external = true,
+  }: { fetch?: Fetch; source?: "api" | "snapshot"; external?: boolean } = {},
 ): Promise<Article[]> {
-  if (source === "snapshot") return fromSnapshot(locale);
+  const withExternal = external ? mergeExternal : (list: Article[]) => list;
+  if (source === "snapshot") return withExternal(fromSnapshot(locale));
   try {
     const raw = await fetchRawPosts(locale, fetchFn);
     const articles = parsePosts(raw, locale);
@@ -182,16 +204,22 @@ export async function getArticles(
       // The API answered but its shape drifted: say so rather than hide the section quietly.
       console.warn(`[writing] the API returned ${mine} post(s) by Omar but none could be read`);
     }
-    return articles;
+    return withExternal(articles);
   } catch (err) {
     console.warn(`[writing] Giantrex API unavailable, using the snapshot: ${String(err)}`);
-    return fromSnapshot(locale);
+    return withExternal(fromSnapshot(locale));
   }
 }
 
 /** "Giantrex blog · 6 min read · Dec 2026", as its three parts. */
-export function metaLine(locale: Locale, minutes: number, iso: string): [string, string, string] {
+export function metaLine(
+  locale: Locale,
+  source: ArticleSource,
+  minutes: number,
+  iso: string,
+): [string, string, string] {
   const date = new Date(iso);
+  const where = getContent(locale).writing.sources[source];
   if (locale === "ar") {
     // The Arabic pages write numbers in Western digits ("فبراير 2026").
     const month = new Intl.DateTimeFormat("ar-EG-u-nu-latn", {
@@ -208,12 +236,12 @@ export function metaLine(locale: Locale, minutes: number, iso: string): [string,
           : rule === "few"
             ? `${minutes} دقائق قراءة`
             : `${minutes} دقيقة قراءة`;
-    return [getContent("ar").writing.source, read, month];
+    return [where, read, month];
   }
   const month = new Intl.DateTimeFormat("en-US", {
     month: "short",
     year: "numeric",
     timeZone: "UTC",
   }).format(date);
-  return [getContent("en").writing.source, `${minutes} min read`, month];
+  return [where, `${minutes} min read`, month];
 }

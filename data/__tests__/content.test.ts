@@ -158,3 +158,13 @@ it("EN and AR have the same top-level exports", () => {
 it("no workWithMe content remains", () => {
   expect("workWithMe" in en).toBe(false);
 });
+
+describe("external articles", () => {
+  it("have valid dates and https URLs", async () => {
+    const { externalArticles } = await import("@/data/writing-external");
+    for (const a of externalArticles) {
+      expect(Number.isNaN(Date.parse(a.publishedAt))).toBe(false);
+      expect(a.url).toMatch(/^https:\/\//);
+    }
+  });
+});

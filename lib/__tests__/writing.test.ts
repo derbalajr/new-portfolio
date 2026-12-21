@@ -39,7 +39,7 @@ describe("getArticles", () => {
     const fetch = stubFetch({
       "software:en": page([post(), post({ id: 5, slug: "do-you-need-an-app", author: { id: 1, name: "M" } })]),
     });
-    const list = await getArticles("en", { fetch, source: "api" });
+    const list = await getArticles("en", { fetch, source: "api", external: false });
     expect(list).toHaveLength(1);
     expect(list[0]).toMatchObject({
       slug: "chatbot-losing-customers",
@@ -57,7 +57,7 @@ describe("getArticles", () => {
     const fetch = stubFetch({
       "software:ar": page([post({ title: "الشات بوت في شركتك", excerpt: "رسالة واحدة" })]),
     });
-    const [a] = await getArticles("ar", { fetch, source: "api" });
+    const [a] = await getArticles("ar", { fetch, source: "api", external: false });
     expect(a.title).toBe("الشات بوت في شركتك");
     expect(a.lang).toBe("ar");
     expect(a.url).toBe("https://giantrex.net/ar/software/blog/chatbot-losing-customers");
@@ -72,7 +72,7 @@ describe("getArticles", () => {
         post({ id: 7, slug: "no-ar", translated_locales: ["en"], published_at: "2026-12-01T00:00:00Z" }),
       ]),
     });
-    const list = await getArticles("ar", { fetch, source: "api" });
+    const list = await getArticles("ar", { fetch, source: "api", external: false });
     expect(list.map((a) => a.lang)).toEqual(["en", "en"]);
     expect(list[0].url).toBe("https://giantrex.net/software/blog/chatbot-losing-customers");
     expect(list[1].url).toBe("https://giantrex.net/software/blog/no-ar");
@@ -86,7 +86,7 @@ describe("getArticles", () => {
       if (u.includes("division=software")) return Response.json(page([post()], second));
       return Response.json(page([]));
     }) as unknown as typeof globalThis.fetch;
-    const list = await getArticles("en", { fetch, source: "api" });
+    const list = await getArticles("en", { fetch, source: "api", external: false });
     expect(list.map((a) => a.slug)).toEqual(["chatbot-losing-customers", "older"]);
   });
 
@@ -94,7 +94,7 @@ describe("getArticles", () => {
     const many = Array.from({ length: 8 }, (_, i) =>
       post({ id: i, slug: `p-${i}`, published_at: `2026-0${i + 1}-01T00:00:00Z` }),
     );
-    const list = await getArticles("en", { fetch: stubFetch({ "software:en": page(many) }), source: "api" });
+    const list = await getArticles("en", { fetch: stubFetch({ "software:en": page(many) }), source: "api", external: false });
     expect(list.map((a) => a.slug)).toEqual(["p-7", "p-6", "p-5", "p-4", "p-3", "p-2"]);
   });
 
@@ -106,7 +106,7 @@ describe("getArticles", () => {
         post({ id: 3, slug: "elsewhere", featured_image: "https://evil.example/a.png" }),
       ]),
     });
-    const list = await getArticles("en", { fetch, source: "api" });
+    const list = await getArticles("en", { fetch, source: "api", external: false });
     expect(list.map((a) => a.slug)).toEqual(["elsewhere"]);
     expect(list[0].image).toBeNull();
   });
@@ -127,7 +127,7 @@ describe("getArticles", () => {
   it("warns when the API returned posts but none could be read", async () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     const fetch = stubFetch({ "software:en": page([{ ...post(), published_at: undefined }]) });
-    await getArticles("en", { fetch, source: "api" });
+    await getArticles("en", { fetch, source: "api", external: false });
     expect(warn).toHaveBeenCalledWith(expect.stringContaining("none could be read"));
     warn.mockRestore();
   });
@@ -137,7 +137,7 @@ describe("getArticles", () => {
     const fetch = stubFetch({
       "software:en": page([post(), post({ id: 2, slug: "bad", excerpt: "As a co-founder I..." })]),
     });
-    const list = await getArticles("en", { fetch, source: "api" });
+    const list = await getArticles("en", { fetch, source: "api", external: false });
     expect(list.map((a) => a.slug)).toEqual(["chatbot-losing-customers"]);
     expect(warn).toHaveBeenCalled();
     warn.mockRestore();
@@ -146,7 +146,7 @@ describe("getArticles", () => {
   it("falls back to the snapshot when the API fails", async () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     const fetch: typeof globalThis.fetch = vi.fn(async () => new Response("down", { status: 503 })) as unknown as typeof globalThis.fetch;
-    const list = await getArticles("en", { fetch, source: "api" });
+    const list = await getArticles("en", { fetch, source: "api", external: false });
     expect(list.map((a) => a.slug)).toEqual(parsePosts(snapshot.en as unknown[], "en").map((a) => a.slug));
     expect(list.length).toBeGreaterThan(0);
     warn.mockRestore();
@@ -157,7 +157,7 @@ describe("getArticles", () => {
     const fetch: typeof globalThis.fetch = vi.fn(async () => {
       throw new Error("timeout");
     }) as unknown as typeof globalThis.fetch;
-    const list = await getArticles("ar", { fetch, source: "api" });
+    const list = await getArticles("ar", { fetch, source: "api", external: false });
     expect(list[0].url).toMatch(/^https:\/\/giantrex\.net\/ar\//);
     warn.mockRestore();
   });
@@ -165,13 +165,14 @@ describe("getArticles", () => {
   it("falls back to the snapshot when the payload is malformed", async () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     const fetch: typeof globalThis.fetch = vi.fn(async () => Response.json({ posts: "nope" })) as unknown as typeof globalThis.fetch;
-    const list = await getArticles("en", { fetch, source: "api" });
+    const list = await getArticles("en", { fetch, source: "api", external: false });
     expect(list.length).toBeGreaterThan(0);
     warn.mockRestore();
   });
 
-  it("returns an empty list when Omar has no posts", async () => {
-    expect(await getArticles("en", { fetch: stubFetch({}), source: "api" })).toEqual([]);
+  it("returns only the DEV article when Omar has no Giantrex posts", async () => {
+    const list = await getArticles("en", { fetch: stubFetch({}), source: "api" });
+    expect(list.map((a) => a.source)).toEqual(["devto"]);
   });
 
   it("reads the snapshot without fetching when told to", async () => {
@@ -180,17 +181,57 @@ describe("getArticles", () => {
     expect(fetch).not.toHaveBeenCalled();
     expect(list[0].slug).toBe("chatbot-losing-customers");
   });
+
+  it("adds Omar's DEV article, in date order, in English on both locales", async () => {
+    for (const locale of ["en", "ar"] as const) {
+      const list = await getArticles(locale, { source: "snapshot" });
+      const dev = list.find((a) => a.source === "devto");
+      expect(dev).toMatchObject({
+        url: "https://dev.to/derbalajr/cash-on-delivery-is-a-ledger-problem-3oec",
+        title: "Cash on delivery is a ledger problem",
+        lang: "en",
+        image: null,
+        readingTime: 5,
+      });
+      const dates = list.map((a) => Date.parse(a.publishedAt));
+      expect(dates).toEqual([...dates].sort((a, b) => b - a));
+    }
+  });
+
+  it("keeps the DEV article when the Giantrex API is down", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const fetch = vi.fn(async () => new Response("", { status: 503 })) as unknown as typeof globalThis.fetch;
+    const list = await getArticles("en", { fetch, source: "api" });
+    expect(list.map((a) => a.slug)).toEqual(
+      expect.arrayContaining(["chatbot-losing-customers", "cash-on-delivery-is-a-ledger-problem"]),
+    );
+    warn.mockRestore();
+  });
+
+  it("shows a cross-posted article once, as the Giantrex post", async () => {
+    const fetch = stubFetch({
+      "software:en": page([post({ slug: "cash-on-delivery-is-a-ledger-problem" })]),
+    });
+    const list = await getArticles("en", { fetch, source: "api" });
+    expect(list.filter((a) => a.slug === "cash-on-delivery-is-a-ledger-problem").map((a) => a.source)).toEqual([
+      "giantrex",
+    ]);
+  });
 });
 
 describe("metaLine", () => {
   const date = "2026-12-17T14:42:00.000000Z";
   it("reads source, minutes and month in English", () => {
-    expect(metaLine("en", 6, date)).toEqual(["Giantrex blog", "6 min read", "Dec 2026"]);
+    expect(metaLine("en", "giantrex", 6, date)).toEqual(["Giantrex blog", "6 min read", "Dec 2026"]);
   });
   it("reads them in Arabic with the site's Western digits", () => {
-    expect(metaLine("ar", 6, date)).toEqual(["مدونة Giantrex", "6 دقائق قراءة", "ديسمبر 2026"]);
-    expect(metaLine("ar", 1, date)[1]).toBe("دقيقة قراءة");
-    expect(metaLine("ar", 2, date)[1]).toBe("دقيقتا قراءة");
-    expect(metaLine("ar", 12, date)[1]).toBe("12 دقيقة قراءة");
+    expect(metaLine("ar", "giantrex", 6, date)).toEqual(["مدونة Giantrex", "6 دقائق قراءة", "ديسمبر 2026"]);
+    expect(metaLine("ar", "giantrex", 1, date)[1]).toBe("دقيقة قراءة");
+    expect(metaLine("ar", "giantrex", 2, date)[1]).toBe("دقيقتا قراءة");
+    expect(metaLine("ar", "giantrex", 12, date)[1]).toBe("12 دقيقة قراءة");
+  });
+  it("names DEV for DEV articles", () => {
+    expect(metaLine("en", "devto", 5, date)[0]).toBe("DEV");
+    expect(metaLine("ar", "devto", 5, date)[0]).toBe("DEV");
   });
 });
