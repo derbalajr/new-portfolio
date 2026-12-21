@@ -16,3 +16,25 @@ it("BANNED catches revenue and co-founder claims (positive controls)", () => {
     expect(BANNED.some((r) => r.test(s))).toBe(true);
   }
 });
+
+it("BANNED catches co-founder spelling variants and Arabic forms (positive controls)", () => {
+  for (const s of [
+    "cofounder",
+    "co founder",
+    "co-founder",
+    "co-founded",
+    "Co-Founding team",
+    "founding partner",
+    "شريك مؤسس",
+    "شريكًا مؤسسًا",
+    "شارك في تأسيس Giantrex",
+  ]) {
+    expect(BANNED.some((r) => r.test(s)), s).toBe(true);
+  }
+});
+
+it("BANNED leaves legitimate words alone (negative controls)", () => {
+  for (const s of ["حلول للمؤسسات", "مؤسسة", "the founder of the shop", "confounded", "Partner"]) {
+    expect(BANNED.some((r) => r.test(s)), s).toBe(false);
+  }
+});

@@ -1,24 +1,24 @@
 import Image from "next/image";
 
-/** Every project screenshot is captured at this size. */
-export const SHOT = { width: 1600, height: 914 } as const;
-
 /**
  * A screenshot in a plain browser window: three dots and a label in the bar.
- * The image is always shown whole (width 100%, height auto, fixed aspect
- * ratio), never cropped with object-fit. The bar stays left-to-right in both
+ * The image is always shown whole (width 100%, height auto from the
+ * image's own pixel size), never cropped with object-fit. The bar stays left-to-right in both
  * languages, like a real window.
  */
 export function BrowserFrame({
   label,
   image,
   sizes = "(min-width: 1440px) 1328px, calc(100vw - 36px)",
+  priority = false,
   className = "",
 }: {
   /** Browser-bar text, e.g. "akazatravel.com". */
   label: string;
-  image: { src: string; alt: string };
+  image: { src: string; alt: string; width: number; height: number };
   sizes?: string;
+  /** Load eagerly at high priority: for a frame in the first viewport. */
+  priority?: boolean;
   className?: string;
 }) {
   return (
@@ -43,10 +43,11 @@ export function BrowserFrame({
       <Image
         src={image.src}
         alt={image.alt}
-        width={SHOT.width}
-        height={SHOT.height}
+        width={image.width}
+        height={image.height}
         sizes={sizes}
-        className="block aspect-[1600/914] h-auto w-full"
+        {...(priority ? { loading: "eager" as const, fetchPriority: "high" as const } : {})}
+        className="block h-auto w-full"
       />
     </div>
   );

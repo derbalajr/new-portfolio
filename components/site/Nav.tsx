@@ -1,9 +1,13 @@
 import type { Content } from "@/data";
 import { Mark } from "@/components/brand/Mark";
 import { FOCUS, WRAP } from "@/components/home/parts";
+import { NavScrollState } from "./NavScrollState";
 
 /**
- * Fixed header that inverts whatever it sits on (mix-blend-mode: difference):
+ * Fixed header. Over the hero it inverts whatever it sits on
+ * (mix-blend-mode: difference); once the page scrolls past the hero it turns
+ * into a translucent ground bar with a backdrop blur (NavScrollState +
+ * .poster-nav in poster.css).
  * mark and name, section links, language switch, "Let’s talk". Below 821px
  * the section links drop out; the language switch and the button stay.
  */
@@ -20,7 +24,11 @@ export function Nav({
 }) {
   const link = `inline-flex min-h-[44px] items-center no-underline decoration-2 underline-offset-[6px] hover:underline ${FOCUS}`;
   return (
-    <header className="fixed inset-x-0 top-0 z-20 text-white mix-blend-difference ps-[env(safe-area-inset-left)] pe-[env(safe-area-inset-right)]">
+    <header
+      id="site-header"
+      className="poster-nav fixed inset-x-0 top-0 z-20 text-white mix-blend-difference ps-[env(safe-area-inset-left)] pe-[env(safe-area-inset-right)]"
+    >
+      <NavScrollState targetId="site-header" />
       <div className={`${WRAP} flex h-[76px] items-center gap-4 min-[821px]:gap-7`}>
         <a
           href={home}

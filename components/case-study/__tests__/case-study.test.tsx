@@ -180,3 +180,35 @@ describe("Diagram", () => {
     expect(arSvg).not.toBe(enSvg);
   });
 });
+
+describe("final review fixes", () => {
+  it("starts with a skip link to <main id=main>, localized", () => {
+    for (const [locale, label] of [
+      ["en", "Skip to content"],
+      ["ar", "تخطَّ إلى المحتوى"],
+    ] as const) {
+      const { container, unmount } = render(<CaseStudyPage locale={locale} slug="akaza-travel" />);
+      const first = container.querySelector("a, button")!;
+      expect(first).toHaveAttribute("href", "#main");
+      expect(first).toHaveTextContent(label);
+      expect(document.getElementById("main")?.tagName).toBe("MAIN");
+      unmount();
+    }
+  });
+
+  it("mirrors the back arrow in RTL (dir-flip)", () => {
+    render(<CaseStudyPage locale="ar" slug="rahwan" />);
+    const back = screen.getByRole("link", { name: ar.ui.caseStudy.home });
+    expect(back.querySelector('[aria-hidden="true"]')).toHaveClass("dir-flip");
+  });
+
+  it("loads the first-viewport screenshot eagerly at its real size", () => {
+    render(<CaseStudyPage locale="en" slug="the-address-erp" />);
+    const img = screen.getByRole("img", { name: /CRM overview dashboard/ });
+    expect(img).toHaveAttribute("loading", "eager");
+    expect(img).toHaveAttribute("fetchpriority", "high");
+    expect(img).toHaveAttribute("width", "1600");
+    expect(img).toHaveAttribute("height", "913");
+    expect(img.className).not.toMatch(/aspect-/);
+  });
+});

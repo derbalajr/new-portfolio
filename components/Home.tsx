@@ -9,23 +9,15 @@ import { Experience } from "./home/Experience";
 import { References } from "./home/References";
 import { Talk } from "./home/Talk";
 import { Reveal } from "./home/Reveal";
-import { FOCUS } from "./home/parts";
+import { SkipLink } from "./site/SkipLink";
 import "./home/poster.css";
-
-// Lives here rather than in data/ for now; move it to ui copy with the next content pass.
-const SKIP: Record<Locale, string> = { en: "Skip to content", ar: "تخطَّ إلى المحتوى" };
 
 export default function Home({ locale }: { locale: Locale }) {
   const c = getContent(locale);
   const newTab = c.ui.newTab;
   return (
     <div className="poster text-[17px] leading-[1.55]">
-      <a
-        href="#main"
-        className={`sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:inline-flex focus:min-h-[44px] focus:items-center focus:bg-ground focus:px-5 focus:font-mono focus:text-sm focus:text-field ${FOCUS}`}
-      >
-        {SKIP[locale]}
-      </a>
+      <SkipLink locale={locale} />
       <Nav
         items={c.nav.items}
         cta={c.nav.cta}

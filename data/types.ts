@@ -31,8 +31,8 @@ export type Project = {
   period: string;
   stack: string[];
   link?: { href: string; label: string };
-  /** `fit` is the CSS object-position for the screenshot. */
-  image?: { src: string; alt: string; fit: string };
+  /** The screenshot, with its real pixel size (shown whole, never cropped). */
+  image?: { src: string; alt: string; width: number; height: number };
   /** A write-up about the project, linked from its card. */
   article?: { title: string; url: string };
   caseStudy?: CaseStudy;

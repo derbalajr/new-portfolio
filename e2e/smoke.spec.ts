@@ -165,3 +165,65 @@ test("the old CV file name redirects to the new PDF", async ({ request }) => {
   expect(pdf.status()).toBe(200);
   expect(pdf.headers()["content-type"]).toContain("application/pdf");
 });
+
+// WCAG 1.4.10 Reflow: nothing scrolls sideways at 320 CSS px, giant heads included.
+for (const path of ["/", "/ar", "/work/akaza-travel", "/ar/work/rahwan"]) {
+  test(`${path}: reflows at 320px without sideways scroll`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.goto(path);
+    await page.evaluate(() => document.fonts.ready);
+    const { scroll, wide } = await page.evaluate(() => ({
+      scroll: document.documentElement.scrollWidth,
+      wide: Array.from(document.querySelectorAll("h1, h2, h3, ul"))
+        .filter((el) => {
+          const r = el.getBoundingClientRect();
+          return r.width > 0 && (r.right > 321 || r.left < -1 || el.scrollWidth > el.clientWidth + 1);
+        })
+        .map((el) => el.textContent?.slice(0, 30)),
+    }));
+    expect(wide).toEqual([]);
+    expect(scroll).toBeLessThanOrEqual(320);
+  });
+}
+
+// WCAG 2.5.8 Target Size (Minimum): every Giantrex credit is at least 24px tall.
+for (const path of ["/", "/ar", "/work/akaza-travel"]) {
+  test(`${path}: Giantrex credits are at least 24px tall`, async ({ page }) => {
+    await page.goto(path);
+    const heights = await page
+      .locator("a.gx-credit")
+      .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().height));
+    expect(heights.length).toBeGreaterThan(0);
+    for (const h of heights) expect(h).toBeGreaterThanOrEqual(24);
+  });
+}
+
+test("the header blends over the hero and turns into a solid bar past it", async ({ page }) => {
+  await page.goto("/");
+  const header = page.locator("#site-header");
+  await expect(header).not.toHaveAttribute("data-scrolled");
+  expect(await header.evaluate((el) => getComputedStyle(el).mixBlendMode)).toBe("difference");
+  await page.evaluate(() => window.scrollTo(0, document.getElementById("top")!.offsetHeight + 200));
+  await expect(header).toHaveAttribute("data-scrolled", "");
+  const s = await header.evaluate((el) => {
+    const cs = getComputedStyle(el);
+    return { blend: cs.mixBlendMode, bg: cs.backgroundColor };
+  });
+  expect(s.blend).toBe("normal");
+  expect(s.bg).not.toBe("rgba(0, 0, 0, 0)");
+});
+
+for (const path of ["/", "/ar"]) {
+  test(`${path}: mobile hero puts the portrait above the headline, all in one screen @mobile`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(path);
+    const portrait = await page.getByTestId("hero-portrait").boundingBox();
+    // The first visual line's own box (the AR clip box overhangs it on purpose).
+    const h1 = await page.locator("#hero-heading .poster-line > span").first().boundingBox();
+    const cta = await page.locator("#top a[href='#work']").boundingBox();
+    // No text over the face, no empty band above the headline, CTAs in the fold.
+    expect(h1!.y).toBeGreaterThanOrEqual(portrait!.y + portrait!.height - 1);
+    expect(portrait!.y).toBeLessThanOrEqual(80);
+    expect(cta!.y + cta!.height).toBeLessThanOrEqual(844);
+  });
+}

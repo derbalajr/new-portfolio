@@ -76,8 +76,14 @@ describe("Home (en)", () => {
     render(<Home locale="en" />);
     for (const card of screen.getAllByTestId("lead-card")) {
       const img = card.querySelector("img:not(.gx-credit-mark)")!;
-      expect(img).toHaveClass("w-full", "h-auto", "aspect-[1600/914]");
-      expect(img.className).not.toMatch(/object-cover/);
+      expect(img).toHaveClass("w-full", "h-auto");
+      expect(img.className).not.toMatch(/object-cover|aspect-/);
+      // The real pixel size from the data, not one forced ratio.
+      const p = c.projects.find((x) => x.slug === card.dataset.slug)!;
+      expect(img).toHaveAttribute("width", String(p.image!.width));
+      expect(img).toHaveAttribute("height", String(p.image!.height));
+      // Home frames stay lazy; only the case-study hero frame is eager.
+      expect(img).toHaveAttribute("loading", "lazy");
     }
   });
 
@@ -197,6 +203,21 @@ describe("Home (ar)", () => {
       expect(bdi, p.slug).not.toBeNull();
       expect(bdi.textContent).toContain(p.name);
       expect(bdi.textContent).not.toContain("/");
+    }
+  });
+
+  it("keeps Latin names whole and glues each slash to the name before it", () => {
+    render(<Home locale="ar" />);
+    const items = getContent("ar").projects.filter((p) => p.tier !== "lead");
+    for (const p of items) {
+      const unit = screen.getByTestId(`project-${p.slug}`).querySelector('[data-testid="name-run-unit"]')!;
+      const latin = !/[\u0600-\u06ff]/.test(p.name);
+      expect(unit.classList.contains("inline-block"), p.slug).toBe(latin);
+    }
+    for (const sep of screen.getAllByTestId("name-run-sep")) {
+      // Inside the name's unit, after a no-break space: no line starts with "/".
+      expect(sep.textContent).toBe("\u00a0/");
+      expect(sep.parentElement?.dataset.testid).toBe("name-run-unit");
     }
   });
 

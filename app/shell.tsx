@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import {
   Archivo,
   JetBrains_Mono,
-  Noto_Kufi_Arabic,
   IBM_Plex_Sans_Arabic,
 } from "next/font/google";
 import { getContent, dir, SITE_URL, type Locale } from "@/data";
@@ -30,24 +29,18 @@ const mono = JetBrains_Mono({
   display: "swap",
 });
 
-// Arabic pages lead their font stacks with these (see the --ff-* variables
-// in app/globals.css). Arabic subset only, so Latin text falls through to the
-// Latin faces, and no adjusted fallback: that fallback is Arial with no
-// unicode-range, which would catch the Latin text first. Not preloaded, since
-// English pages never use them.
+// Arabic pages: IBM Plex Sans Arabic for text (open counters that hold up at
+// 13px, the same engineered tone as the mono); the heading face, Noto Kufi
+// Arabic, is declared in app/(ar)/layout.tsx so that only Arabic pages load
+// and preload it. Plex is not preloaded: both root layouts share this module,
+// and English pages only use it for the one word "العربية". No next/font
+// adjusted fallback: that is Arial with no unicode-range, which would catch
+// the Latin text first (and next/font 16 still appends it to the --font-*
+// variable), so the Arabic stacks in app/globals.css use the bare family
+// names set below, followed by size-adjusted Arabic-only fallbacks.
 //
-// Noto Kufi Arabic for headings: the squared Kufi construction matches the
-// expanded Latin display. IBM Plex Sans Arabic for text: open counters that
-// hold up at 13px, and the same engineered tone as the mono.
-const displayAr = Noto_Kufi_Arabic({
-  subsets: ["arabic"],
-  weight: ["600", "800"],
-  variable: "--font-display-ar",
-  display: "swap",
-  preload: false,
-  adjustFontFallback: false,
-});
-
+// Weights are the ones the CSS asks for on Arabic pages: 400 (body), 500
+// (nav, font-medium), 600 (font-semibold) and 700 (font-bold).
 const sansAr = IBM_Plex_Sans_Arabic({
   subsets: ["arabic"],
   weight: ["400", "500", "600", "700"],
@@ -56,6 +49,10 @@ const sansAr = IBM_Plex_Sans_Arabic({
   preload: false,
   adjustFontFallback: false,
 });
+
+/** A next/font family without the Arial fallback next/font appends to it. */
+export const bareFamily = (f: { style: { fontFamily: string } }) =>
+  f.style.fontFamily.split(",")[0].trim();
 
 export function buildMetadata(locale: Locale): Metadata {
   const m = getContent(locale).meta;
@@ -271,9 +268,15 @@ const profilePageSchema = {
 
 export function RootShell({
   locale,
+  fontClassName = "",
+  fontVars = {},
   children,
 }: Readonly<{
   locale: Locale;
+  /** Extra next/font variable classes from the layout (the Arabic heading face). */
+  fontClassName?: string;
+  /** Extra CSS custom properties from the layout (bare font family names). */
+  fontVars?: Record<string, string>;
   children: React.ReactNode;
 }>) {
   const c = getContent(locale);
@@ -345,7 +348,14 @@ export function RootShell({
     <html
       lang={locale}
       dir={dir[locale]}
-      className={`${display.variable} ${mono.variable} ${displayAr.variable} ${sansAr.variable}`}
+      className={`${display.variable} ${mono.variable} ${sansAr.variable} ${fontClassName}`.trim()}
+      style={
+        {
+          "--font-latin": bareFamily(display),
+          "--font-plex": bareFamily(sansAr),
+          ...fontVars,
+        } as React.CSSProperties
+      }
     >
       <head>
         {/* Google shows the favicon beside results and wants a multiple of

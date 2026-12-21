@@ -111,34 +111,49 @@ function ProjectBlock({
   );
 }
 
+/** Names with no Arabic letters: kept whole on one line where they fit. */
+const LATIN_ONLY = /^[^\u0600-\u06ff]+$/;
+
 /** A run of names split by slashes; linked where the project has a public URL. */
 function NameRun({ projects, newTab }: { projects: Project[]; newTab: string }) {
   return (
     <ul className="poster-x m-0 list-none p-0 text-[clamp(28px,4.2vw,64px)] !leading-[1.08] tracking-[-0.02em] text-[#666661]">
       {projects.map((p, i) => (
         <li key={p.slug} data-testid={`project-${p.slug}`} className="inline">
-          {/* Each name is its own bidi island, so on /ar Latin names keep
-              their order and the slashes stay between them. */}
-          <bdi data-testid="name-run-item">
-            {p.link && isExternal(p.link.href) ? (
-              <a
-                href={p.link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`no-underline transition-colors hover:text-field ${FOCUS}`}
-              >
-                {p.name}
-                <span className="sr-only"> {newTab}</span>
-              </a>
-            ) : (
-              p.name
-            )}
-          </bdi>
-          {i < projects.length - 1 ? (
-            <span aria-hidden="true" className="text-[#2e2e2c]">
-              {" / "}
-            </span>
-          ) : null}
+          {/* One unit per name: the name, then its slash glued on with a
+              no-break space, so no line starts with "/". A Latin-only name is
+              an inline-block, so it moves to the next line whole rather than
+              splitting ("Blue / Banana…"); only a name longer than the whole
+              line would wrap, inside its own box, never past the edge. */}
+          <span
+            data-testid="name-run-unit"
+            className={LATIN_ONLY.test(p.name) ? "inline-block max-w-full" : undefined}
+          >
+            {/* Each name is its own bidi island, so on /ar Latin names keep
+                their order and the slashes stay between them. */}
+            <bdi data-testid="name-run-item">
+              {p.link && isExternal(p.link.href) ? (
+                <a
+                  href={p.link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`no-underline transition-colors hover:text-field ${FOCUS}`}
+                >
+                  {p.name}
+                  <span className="sr-only"> {newTab}</span>
+                </a>
+              ) : (
+                p.name
+              )}
+            </bdi>
+            {i < projects.length - 1 ? (
+              <span aria-hidden="true" data-testid="name-run-sep" className="text-[#2e2e2c]">
+                {"\u00a0/"}
+              </span>
+            ) : null}
+          </span>
+          {/* The break between names. */}
+          {i < projects.length - 1 ? " " : null}
         </li>
       ))}
     </ul>

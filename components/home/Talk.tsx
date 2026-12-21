@@ -14,7 +14,7 @@ export function Talk({ talk, newTab }: { talk: Content["talk"]; newTab: string }
       <div className={WRAP}>
         <h2
           id="contact-heading"
-          className={`${DISPLAY} ${RV} m-0 mt-[clamp(56px,7vw,100px)] text-[clamp(90px,19vw,340px)]`}
+          className={`${DISPLAY} ${RV} m-0 mt-[clamp(56px,7vw,100px)] text-[clamp(90px,19vw,340px)] max-[359px]:text-[22vw]`}
         >
           {talk.heading}
           <span className="text-signal">.</span>

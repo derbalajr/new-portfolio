@@ -66,7 +66,7 @@ export function SectionHead({
 }) {
   return (
     <div className="flex flex-wrap items-end justify-between gap-6 pb-[clamp(36px,4vw,56px)] pt-[clamp(96px,12vw,180px)]">
-      <h2 id={id} className={`${DISPLAY} ${RV} m-0 text-[clamp(52px,9vw,150px)]`}>
+      <h2 id={id} className={`${DISPLAY} ${RV} m-0 text-[clamp(38px,12.4vw,52px)] min-[578px]:text-[clamp(52px,9vw,150px)]`}>
         {title}
       </h2>
       {sub ? <p className={`${RV} m-0 max-w-[24em] text-[17px] ${subClassName}`}>{sub}</p> : null}

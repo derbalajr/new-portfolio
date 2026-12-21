@@ -7,6 +7,8 @@
   --gx-2: #e73d1c;
   display: inline-flex;
   align-items: center;
+  /* WCAG 2.5.8: a 24px-tall target. Centred, so the look is unchanged. */
+  min-height: 24px;
   gap: 6px;
   font-size: 12px;
   line-height: 1;

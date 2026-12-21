@@ -24,11 +24,11 @@ export const nav = {
 };
 
 export const hero = {
-  claim: "لا يفشل.",
-  srHeadline: "عمر دربالة. أنظمة لا تفشل.",
+  claim: "لا مجال للفشل.",
+  srHeadline: "عمر دربالة. أنظمة لا مجال فيها للفشل.",
   name: "عمر دربالة",
   intro:
-    "، مهندس برمجيات أول. أبني المدفوعات والدفاتر والطوابير التي لا تملك أي شركة أن تخطئ فيها.",
+    "، مهندس برمجيات أول. أبني المدفوعات ودفاتر الحسابات والطوابير التي لا تحتمل أي شركة أن تخطئ فيها.",
   cta: {
     primary: { text: "شاهد الأعمال", link: "#work" },
     secondary: { text: "تنزيل السيرة الذاتية", link: "/Omar_Derbala_CV.pdf", hrefLang: "en" },
@@ -74,7 +74,7 @@ export const projects: Project[] = [
     period: "فبراير 2026 — حتى الآن",
     stack: ["Laravel 12", "PostgreSQL", "Redis", "Octane", "Next.js 16", "React 19", "Stripe", "Hotelbeds"],
     link: { href: "https://akazatravel.com/", label: "akazatravel.com" },
-    image: { src: "/akaza.webp", alt: "موقع الحجز Akaza Travel", fit: "center top" },
+    image: { src: "/akaza.webp", alt: "موقع الحجز Akaza Travel", width: 1600, height: 914 },
     frameLabel: "akazatravel.com",
     mustNever: "يخصم ثمن غرفة لم يؤكدها المورّد.",
     venture: "Giantrex",
@@ -135,7 +135,8 @@ export const projects: Project[] = [
     image: {
       src: "/the_address.webp",
       alt: "لوحة النظرة العامة في نظام CRM لدى The Address، مع إخفاء الأرقام والأسماء",
-      fit: "center top",
+      width: 1600,
+      height: 913,
     },
     frameLabel: "The Address · CRM",
     team: {
@@ -193,7 +194,7 @@ export const projects: Project[] = [
     role: "المدير التقني والمهندس الوحيد للواجهة الخلفية · Giantrex",
     period: "نوفمبر 2025 — 2026",
     stack: ["Laravel 12", "PostgreSQL", "Octane", "Next.js 15", "React 19", "Flutter", "Shopify"],
-    image: { src: "/rahwan.webp", alt: "لوحة تحكم Rahwan للتوصيل", fit: "center top" },
+    image: { src: "/rahwan.webp", alt: "لوحة تحكم Rahwan للتوصيل", width: 1600, height: 914 },
     frameLabel: "Rahwan · shipment tracking",
     mustNever: "يفقد قرشًا واحدًا من المبالغ المحصّلة عند الاستلام.",
     venture: "Giantrex",
@@ -250,13 +251,13 @@ export const projects: Project[] = [
     slug: "delecato",
     tier: "lead",
     status: "holding",
-    name: "الأنظمة الخلفية لـ Delecato",
+    name: "الأنظمة الخلفية لمتجر Delecato",
     oneLine: "الهندسة خلف متجر أغذية ألماني: المدفوعات وقانون الأسعار والمخزون.",
     role: "المهندس الوحيد · عمل حر",
     period: "2025 — حتى الآن",
     stack: ["Shopify", "Shopify Flow", "Liquid", "Python", "JavaScript", "WooCommerce", "Stripe", "DHL"],
     link: { href: "https://delecato.de/", label: "delecato.de" },
-    image: { src: "/delecato.webp", alt: "متجر Delecato", fit: "center top" },
+    image: { src: "/delecato.webp", alt: "متجر Delecato", width: 1600, height: 914 },
     frameLabel: "delecato.de",
     mustNever: "يُخطئ في دفعة مستحقة أو سعر أو رصيد مخزون.",
     caseStudy: {
@@ -405,7 +406,7 @@ export const projects: Project[] = [
     period: "أكتوبر 2026 — حتى الآن",
     stack: ["React Router 8", "TypeScript", "Cloudflare Workers", "D1", "Drizzle", "R2"],
     link: { href: "https://refaqeg.com/ar", label: "refaqeg.com" },
-    image: { src: "/refaq.webp", alt: "متجر REFAQ", fit: "center top" },
+    image: { src: "/refaq.webp", alt: "متجر REFAQ", width: 1600, height: 913 },
   },
   {
     slug: "klangwelt",
@@ -427,7 +428,7 @@ export const projects: Project[] = [
     role: "مهندس واجهة خلفية · TSR Ventures",
     period: "سبتمبر 2024 — مارس 2025",
     stack: ["PHP", "Yii", "MySQL", "Linux"],
-    image: { src: "/welhof.webp", alt: "متجر Welhof", fit: "center top" },
+    image: { src: "/welhof.webp", alt: "متجر Welhof", width: 1600, height: 2336 },
   },
   {
     slug: "egyptian-customs",
@@ -439,7 +440,7 @@ export const projects: Project[] = [
     period: "2024 — 2025",
     stack: ["Laravel", "PHP", "MySQL", "Next.js", "GitLab CI"],
     link: { href: "https://customs.gov.eg/", label: "customs.gov.eg" },
-    image: { src: "/customs.webp", alt: "موقع مصلحة الجمارك المصرية", fit: "center top" },
+    image: { src: "/customs.webp", alt: "موقع مصلحة الجمارك المصرية", width: 1600, height: 914 },
   },
 ];
 
@@ -467,7 +468,7 @@ export const experience = {
 /** ملخص السيرة الذاتية (السيرة بالإنجليزية فقط، ويبقى الشكل مطابقًا). */
 export const cv = {
   summary:
-    "مهندس برمجيات أول. أبني المدفوعات وسجلات الحسابات وطوابير العمل التي لا تتحمل الشركة أن تخطئ فيها. الشريك والمدير التقني في Giantrex، ومهندس أساسي في نظام ERP/CRM متعدد الشركات يستخدمه أكثر من 6,000 موظف، وTop Rated بنسبة نجاح 100% على Upwork. متاح لأدوار الواجهة الخلفية وFull Stack، عن بُعد أو بالانتقال.",
+    "مهندس برمجيات أول. أبني المدفوعات ودفاتر الحسابات وطوابير العمل التي لا تحتمل أي شركة أن تخطئ فيها. الشريك والمدير التقني في Giantrex، ومهندس أساسي في نظام ERP/CRM متعدد الشركات يستخدمه أكثر من 6,000 موظف، وTop Rated بنسبة نجاح 100% على Upwork. متاح لأدوار الواجهة الخلفية وFull Stack، عن بُعد أو بالانتقال.",
 };
 
 export const talk = {

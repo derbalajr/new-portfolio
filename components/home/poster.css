@@ -12,8 +12,48 @@
   letter-spacing: -0.025em;
   line-height: 0.86;
 }
-html[lang="ar"] .poster-x {
-  font-stretch: normal;
+/* Arabic pages: the Arabic glyphs come from the Arabic display face, which
+   has no width axis, so the stretch only widens the Latin runs (project
+   names), which render in Archivo as on the English page (see the
+   --ff-display stack in app/globals.css). Kufi's tall marks need more room
+   than the Latin 0.86, but not the 1.3 set for Arabic headings in general. */
+html[lang="ar"] :is(h1, h2, h3).poster-x {
+  line-height: 1.12 !important;
+}
+/* The Arabic claim has no Latin in it, so its stack starts with the Arabic
+   face. With Archivo first, Archivo would set the line metrics once it
+   loads and the hero would jump (CLS); this way the size-adjusted fallback
+   and Kufi share one set of metrics. */
+html[lang="ar"] .poster-hero {
+  font-family: var(--font-kufi), "Kufi Arabic Size Fallback", var(--font-display),
+    system-ui, sans-serif;
+}
+/* Kufi letters run wider than expanded Archivo's: one size down on phones
+   so "للفشل" and its full stop share a line. */
+@media (max-width: 760px) {
+  html[lang="ar"] .poster-hero {
+    font-size: 21vw;
+  }
+}
+/* The hero lines clip their slide-in at the line box; Arabic dots and tails
+   reach past a 1.12 line, so the clip box grows without moving the lines. */
+html[lang="ar"] .poster-line {
+  padding-block: 0.12em 0.3em;
+  margin-block: -0.12em -0.3em;
+}
+
+/* Fixed header: a difference blend over the hero, a readable bar after it. */
+.poster-nav {
+  transition:
+    background-color 0.3s,
+    box-shadow 0.3s;
+}
+.poster-nav[data-scrolled] {
+  mix-blend-mode: normal;
+  background-color: rgb(10 10 10 / 0.78);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow: 0 1px 0 #262626;
 }
 
 /* Hero headline: each line slides up out of its own mask. */

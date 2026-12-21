@@ -4,22 +4,67 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Size-adjusted local fallbacks for the Arabic webfonts, so the swap to
+   the webfont barely moves the layout (CLS). next/font's own adjusted
+   fallback is Arial with no unicode-range, which would also catch the Latin
+   text, so these are declared here, limited to Arabic code points.
+   size-adjust: rendered width of an Arabic sample line in Chromium, webfont
+   over local Arial (Noto Kufi Arabic 800; IBM Plex Sans Arabic 400 and
+   bold). The overrides are the webfont's ascent/descent divided by
+   size-adjust, which scales them. */
+@font-face {
+  font-family: "Kufi Arabic Size Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Arial");
+  font-weight: 100 900;
+  size-adjust: 163.7%;
+  ascent-override: 78.3%;
+  descent-override: 37.6%;
+  line-gap-override: 0%;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: "Plex Arabic Size Fallback";
+  src: local("Arial"), local("ArialMT");
+  font-weight: 100 550;
+  size-adjust: 122.9%;
+  ascent-override: 88.3%;
+  descent-override: 33.8%;
+  line-gap-override: 0%;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: "Plex Arabic Size Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: 551 900;
+  size-adjust: 127.8%;
+  ascent-override: 84.9%;
+  descent-override: 32.5%;
+  line-gap-override: 0%;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
 @layer base {
   /* next/font follows each Latin face with a metric-matched Arial fallback,
-     and Arial has Arabic glyphs — so in a Latin-first stack Arabic text never
-     reaches the Arabic face. Arabic pages therefore lead with the Arabic
-     face. Its files cover only Arabic code points, so Latin words in an
-     Arabic sentence still fall through to Archivo. */
+     and Arial has Arabic glyphs — so a stack that starts with
+     var(--font-display) never reaches the Arabic face. Arabic pages
+     therefore start with --font-latin: Archivo alone, without its fallback;
+     --font-kufi and --font-plex are likewise the bare Arabic families (all
+     set on <html> by app/shell.tsx and app/(ar)/layout.tsx). Archivo's files cover only Latin code
+     points, so Latin runs (project names, Laravel, 6,000+) render in Archivo
+     as on the English page, and Arabic text falls through to the Arabic face,
+     its size-adjusted fallback, then the rest. */
   html {
     --ff-display: var(--font-display), system-ui, sans-serif;
     --ff-sans: var(--font-display), system-ui, sans-serif;
     --ff-mono: var(--font-mono), monospace;
   }
   html[lang="ar"] {
-    --ff-display: var(--font-display-ar), var(--font-display), system-ui,
-      sans-serif;
-    --ff-sans: var(--font-sans-ar), var(--font-display), system-ui, sans-serif;
-    --ff-mono: var(--font-sans-ar), var(--font-mono), monospace;
+    --ff-display: var(--font-latin), var(--font-kufi), "Kufi Arabic Size Fallback",
+      var(--font-display), system-ui, sans-serif;
+    --ff-sans: var(--font-latin), var(--font-plex), "Plex Arabic Size Fallback",
+      var(--font-display), system-ui, sans-serif;
+    --ff-mono: var(--font-plex), "Plex Arabic Size Fallback", var(--font-mono),
+      monospace;
   }
 
   html {

@@ -75,7 +75,7 @@ export const projects: Project[] = [
     period: "Feb 2026 — Present",
     stack: ["Laravel 12", "PostgreSQL", "Redis", "Octane", "Next.js 16", "React 19", "Stripe", "Hotelbeds"],
     link: { href: "https://akazatravel.com/", label: "akazatravel.com" },
-    image: { src: "/akaza.webp", alt: "Akaza Travel booking site", fit: "center top" },
+    image: { src: "/akaza.webp", alt: "Akaza Travel booking site", width: 1600, height: 914 },
     frameLabel: "akazatravel.com",
     mustNever: "charge for a room the supplier didn’t confirm.",
     venture: "Giantrex",
@@ -137,7 +137,8 @@ export const projects: Project[] = [
     image: {
       src: "/the_address.webp",
       alt: "The Address CRM overview dashboard, figures and names blurred",
-      fit: "center top",
+      width: 1600,
+      height: 913,
     },
     frameLabel: "The Address · CRM",
     team: {
@@ -195,7 +196,7 @@ export const projects: Project[] = [
     role: "CTO & Sole Backend Engineer · Giantrex",
     period: "Nov 2025 — 2026",
     stack: ["Laravel 12", "PostgreSQL", "Octane", "Next.js 15", "React 19", "Flutter", "Shopify"],
-    image: { src: "/rahwan.webp", alt: "Rahwan delivery dashboard", fit: "center top" },
+    image: { src: "/rahwan.webp", alt: "Rahwan delivery dashboard", width: 1600, height: 914 },
     frameLabel: "Rahwan · shipment tracking",
     mustNever: "lose a piastre of cash on delivery.",
     venture: "Giantrex",
@@ -258,7 +259,7 @@ export const projects: Project[] = [
     period: "2025 — Present",
     stack: ["Shopify", "Shopify Flow", "Liquid", "Python", "JavaScript", "WooCommerce", "Stripe", "DHL"],
     link: { href: "https://delecato.de/", label: "delecato.de" },
-    image: { src: "/delecato.webp", alt: "Delecato storefront", fit: "center top" },
+    image: { src: "/delecato.webp", alt: "Delecato storefront", width: 1600, height: 914 },
     frameLabel: "delecato.de",
     mustNever: "get a payout, a price or a stock count wrong.",
     caseStudy: {
@@ -407,7 +408,7 @@ export const projects: Project[] = [
     period: "Oct 2026 — Present",
     stack: ["React Router 8", "TypeScript", "Cloudflare Workers", "D1", "Drizzle", "R2"],
     link: { href: "https://refaqeg.com/en", label: "refaqeg.com" },
-    image: { src: "/refaq.webp", alt: "REFAQ shop", fit: "center top" },
+    image: { src: "/refaq.webp", alt: "REFAQ shop", width: 1600, height: 913 },
   },
   {
     slug: "klangwelt",
@@ -429,7 +430,7 @@ export const projects: Project[] = [
     role: "Backend Engineer · TSR Ventures",
     period: "Sep 2024 — Mar 2025",
     stack: ["PHP", "Yii", "MySQL", "Linux"],
-    image: { src: "/welhof.webp", alt: "Welhof shop", fit: "center top" },
+    image: { src: "/welhof.webp", alt: "Welhof shop", width: 1600, height: 2336 },
   },
   {
     slug: "egyptian-customs",
@@ -441,7 +442,7 @@ export const projects: Project[] = [
     period: "2024 — 2025",
     stack: ["Laravel", "PHP", "MySQL", "Next.js", "GitLab CI"],
     link: { href: "https://customs.gov.eg/", label: "customs.gov.eg" },
-    image: { src: "/customs.webp", alt: "Egyptian Customs Authority site", fit: "center top" },
+    image: { src: "/customs.webp", alt: "Egyptian Customs Authority site", width: 1600, height: 914 },
   },
 ];
 

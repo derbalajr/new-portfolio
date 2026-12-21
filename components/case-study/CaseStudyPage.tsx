@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { GiantrexCredit } from "@/components/brand/GiantrexCredit";
 import { Nav } from "@/components/site/Nav";
+import { SkipLink } from "@/components/site/SkipLink";
 import { BrowserFrame } from "@/components/ui/BrowserFrame";
 import { FOCUS } from "@/components/home/parts";
 import "@/components/home/poster.css";
@@ -60,16 +61,17 @@ export function CaseStudyPage({ locale, slug }: { locale: Locale; slug: string }
 
   return (
     <div className="poster min-h-screen bg-ground text-[17px] leading-[1.55] text-field">
+      <SkipLink locale={locale} />
       <Nav items={navItems} cta={navCta} ui={navUi} home={home} />
 
-      <main className="mx-auto w-full max-w-5xl px-[clamp(18px,4vw,56px)] pb-24 pt-[76px]">
+      <main id="main" className="mx-auto w-full max-w-5xl px-[clamp(18px,4vw,56px)] pb-24 pt-[76px]">
         <article>
           <div className="border-b border-line pb-10 pt-[clamp(32px,5vw,64px)]">
             <a
               href={home}
               className={`inline-flex min-h-[44px] items-center text-sm text-[#9a9a94] no-underline hover:text-field ${FOCUS}`}
             >
-              <span aria-hidden="true" className="poster-arrow me-2">←</span>
+              <span aria-hidden="true" className="dir-flip poster-arrow me-2">←</span>
               {l.home}
             </a>
             <div className="mt-4 flex flex-wrap items-center gap-x-[18px] gap-y-2.5 text-[15px] text-[#c9c9c3]">
@@ -94,6 +96,7 @@ export function CaseStudyPage({ locale, slug }: { locale: Locale; slug: string }
                 label={p.frameLabel ?? p.name}
                 image={p.image}
                 sizes="(min-width: 1024px) 960px, calc(100vw - 36px)"
+                priority
                 className="mt-10"
               />
             ) : null}
