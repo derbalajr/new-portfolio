@@ -40,6 +40,10 @@
   .od-credit:focus { outline: none; }
   .od-credit:focus-visible { outline: 2px solid var(--od-signal); outline-offset: 4px; }
 
+  /* "Crafted by" never breaks; Arabic script reads a size up. */
+  .od-credit > span:first-child { white-space: nowrap; }
+  [dir='rtl'] .od-credit { font-size: 13px; }
+
   /* The OD mark: its two lines, the doubled stroke of the brand. */
   .od-credit-mark { flex: none; overflow: visible; }
   .od-credit-mark .od-credit-inner,
