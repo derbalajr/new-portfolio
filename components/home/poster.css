@@ -1,0 +1,226 @@
+/* Home page, poster direction. Layout and type live in Tailwind classes on
+   the components; this file holds what Tailwind can't say cleanly: the
+   display face, the hero's load motion, the portrait mask, scroll reveal and
+   the hover choreography. Source: docs/superpowers/specs/2026-12-21-poster-mockup. */
+
+/* Display type: expanded Archivo. Arabic headings use the Arabic display
+   face (via --ff-display) at its normal width. */
+.poster-x {
+  font-family: var(--ff-display);
+  font-stretch: 125%;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 0.86;
+}
+/* Arabic pages: the Arabic glyphs come from the Arabic display face, which
+   has no width axis, so the stretch only widens the Latin runs (project
+   names), which render in Archivo as on the English page (see the
+   --ff-display stack in app/globals.css). Kufi's tall marks need more room
+   than the Latin 0.86, but not the 1.3 set for Arabic headings in general. */
+html[lang="ar"] :is(h1, h2, h3).poster-x {
+  line-height: 1.12 !important;
+}
+/* The Arabic claim has no Latin in it, so its stack starts with the Arabic
+   face. With Archivo first, Archivo would set the line metrics once it
+   loads and the hero would jump (CLS); this way the size-adjusted fallback
+   and Kufi share one set of metrics. */
+html[lang="ar"] .poster-hero {
+  font-family: var(--font-kufi), "Kufi Arabic Size Fallback", var(--font-display),
+    system-ui, sans-serif;
+}
+/* Kufi letters run wider than expanded Archivo's: one size down on phones
+   so "للفشل" and its full stop share a line. */
+@media (max-width: 760px) {
+  html[lang="ar"] .poster-hero {
+    font-size: 21vw;
+  }
+}
+/* The hero lines clip their slide-in at the line box; Arabic dots and tails
+   reach past a 1.12 line, so the clip box grows without moving the lines. */
+html[lang="ar"] .poster-line {
+  padding-block: 0.12em 0.3em;
+  margin-block: -0.12em -0.3em;
+}
+
+/* Fixed header: a difference blend over the hero, a readable bar after it. */
+.poster-nav {
+  transition:
+    background-color 0.3s,
+    box-shadow 0.3s;
+}
+.poster-nav[data-scrolled] {
+  mix-blend-mode: normal;
+  background-color: rgb(10 10 10 / 0.78);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow: 0 1px 0 #262626;
+}
+
+/* Hero headline: each line slides up out of its own mask. */
+.poster-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.04em;
+}
+.poster-line > span {
+  display: block;
+  animation: poster-up 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.poster-line + .poster-line > span {
+  animation-delay: 0.12s;
+}
+@keyframes poster-up {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+/* The signal full stop: a square that blinks three times, then holds. */
+.poster-dot {
+  display: inline-block;
+  width: 0.2em;
+  height: 0.2em;
+  background: #ffc81e;
+  margin-inline-start: 0.04em;
+  animation: poster-blink 1.1s 1.2s steps(1) 3;
+}
+@keyframes poster-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Portrait: grayscale, hard contrast, faded out at the edges. */
+.poster-portrait {
+  filter: grayscale(1) contrast(1.35) brightness(0.8);
+  -webkit-mask-image: radial-gradient(ellipse 70% 75% at 52% 40%, #000 52%, transparent 80%);
+  mask-image: radial-gradient(ellipse 70% 75% at 52% 40%, #000 52%, transparent 80%);
+}
+
+/* Scroll reveal. Content is visible by default; only once Reveal.tsx has
+   marked the document (JS ran, motion allowed) do unrevealed blocks start
+   hidden and fade up when they enter the viewport. */
+html.poster-js .poster-rv {
+  transition:
+    opacity 0.9s,
+    transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+html.poster-js .poster-rv:not(.is-in) {
+  opacity: 0;
+  transform: translateY(32px);
+}
+
+/* Project block hover: the frame lifts, the arrow moves along the reading
+   direction. */
+.poster-case .poster-frame {
+  transition:
+    transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.3s;
+}
+.poster-case:hover .poster-frame {
+  transform: translateY(-6px);
+  border-color: #4a4a4a;
+}
+.poster-go-arrow {
+  display: inline-block;
+  transition: transform 0.3s;
+}
+.poster-case:hover .poster-go-arrow,
+.poster-go:focus-visible .poster-go-arrow {
+  transform: translateX(8px);
+}
+[dir="rtl"] .poster-go-arrow {
+  transform: scaleX(-1);
+}
+[dir="rtl"] .poster-case:hover .poster-go-arrow,
+[dir="rtl"] .poster-go:focus-visible .poster-go-arrow {
+  transform: translateX(-8px) scaleX(-1);
+}
+
+.poster-btn {
+  transition:
+    transform 0.2s,
+    background-color 0.2s,
+    color 0.2s;
+}
+.poster-btn:hover {
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .poster,
+  .poster *,
+  .poster *::before,
+  .poster *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .poster-case:hover .poster-frame,
+  .poster-btn:hover {
+    transform: none;
+  }
+  html.poster-js .poster-rv:not(.is-in) {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Archivo's Latin subset has no →, so the browser would fall back to the
+   metric-adjusted Arial and draw a thin arrow. The system face's arrow
+   matches the mockup's weight. */
+.poster-arrow {
+  font-family: system-ui, sans-serif;
+}
+
+/* Writing rows: the article image sits in grayscale like the portrait and
+   takes its colour on hover or keyboard focus; the title gets the signal
+   underline and the arrow nudges along its own diagonal. */
+.poster-post-img {
+  filter: grayscale(1) contrast(1.1);
+  transition: filter 0.5s;
+}
+.poster-post:hover .poster-post-img,
+.poster-post:focus-visible .poster-post-img {
+  filter: none;
+}
+.poster-post-title {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.12em;
+  transition: text-decoration-color 0.3s;
+}
+.poster-post:hover .poster-post-title,
+.poster-post:focus-visible .poster-post-title {
+  text-decoration-color: #ffc81e;
+}
+.poster-post-arrow {
+  display: inline-block;
+  transition: transform 0.3s;
+}
+.poster-post:hover .poster-post-arrow,
+.poster-post:focus-visible .poster-post-arrow {
+  transform: translate(3px, -3px);
+}
+[dir="rtl"] .poster-post:hover .poster-post-arrow,
+[dir="rtl"] .poster-post:focus-visible .poster-post-arrow {
+  transform: translate(-3px, -3px) scaleX(-1);
+}
+
+/* Linked names in the Built with Giantrex / Also built runs: brighter than
+   the unlinked grey, a signal ↗ after the name, and a signal underline on
+   hover or keyboard focus, so they read as links at rest. */
+.poster-name-link {
+  text-decoration: underline;
+  text-decoration-color: #3a3a38;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.12em;
+  transition:
+    color 0.2s,
+    text-decoration-color 0.2s;
+}
+.poster-name-link:hover,
+.poster-name-link:focus-visible {
+  color: #f4f4f1;
+  text-decoration-color: #ffc81e;
+}

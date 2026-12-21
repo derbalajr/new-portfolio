@@ -1,27 +1,25 @@
 import { getContent, type Locale } from "@/data";
+import { Mark } from "./brand/Mark";
+import { ButtonLink } from "./ui/ButtonLink";
+import { DoubledRule } from "./ui/DoubledRule";
 
 export default function NotFound({ locale }: { locale: Locale }) {
   const c = getContent(locale);
   const t = c.ui.notFound;
 
   return (
-    <main className="relative flex min-h-[100svh] items-center bg-bg px-5 md:px-10">
+    <main className="flex min-h-[100svh] items-center bg-ground px-5 text-field md:px-10">
       <div className="mx-auto w-full max-w-[1400px]">
-        <div className="font-mono text-xs uppercase tracking-[0.16em] text-accent-soft">
-          404
-        </div>
-        <h1 className="mt-4 font-display text-[clamp(32px,8vw,64px)] font-bold leading-[1.04] tracking-[-0.04em] text-txt">
+        <Mark size={96} tone="field" />
+        <p className="mt-10 font-mono text-xs uppercase tracking-[0.16em] text-mute">404</p>
+        <h1 className="mt-4 max-w-[20ch] font-display text-[clamp(32px,7vw,72px)] font-extrabold leading-[1.02] font-expanded">
           {t.title}
         </h1>
-        <p className="mt-5 max-w-[520px] text-[16.5px] leading-[1.65] text-dim">
-          {t.body}
-        </p>
-        <a
-          href={locale === "ar" ? "/ar" : "/"}
-          className="mt-8 inline-flex min-h-[48px] items-center rounded-[14px] bg-accent px-[26px] text-[15px] font-semibold text-white transition hover:bg-accent-soft"
-        >
+        <DoubledRule className="mt-6 w-24" />
+        <p className="mt-6 max-w-[52ch] text-lg leading-relaxed text-mute">{t.body}</p>
+        <ButtonLink href={locale === "ar" ? "/ar" : "/"} variant="outline" className="mt-8">
           {t.cta}
-        </a>
+        </ButtonLink>
       </div>
     </main>
   );

@@ -2,452 +2,449 @@
 // that the two stay the same shape.
 
 import { SITE_URL } from "./site";
-import type { NavItem, Stat, Project, SkillGroup, Role, Testimonial } from "./types";
+import type {
+  NavItem,
+  ProofItem,
+  Project,
+  SkillGroup,
+  Role,
+  Status,
+  Testimonial,
+} from "./types";
 
-export const navItems: NavItem[] = [
-  { name: "Giantrex", link: "#giantrex" },
-  { name: "Work", link: "#work" },
-  { name: "Stack", link: "#stack" },
-  { name: "Experience", link: "#path" },
-  { name: "References", link: "#words" },
+const navItems: NavItem[] = [
+  { name: "The work", link: "#work" },
+  { name: "How I work", link: "#how-i-work" },
+  { name: "References", link: "#references" },
 ];
 
-export const heroData = {
-  badge: "Omar Derbala · CTO & Partner at Giantrex",
-  headline: ["I build the", "systems companies"],
-  headlineAccent: "run on.",
-  tagline:
-    "CTO and partner at Giantrex, and a senior software engineer. I design and build the platforms businesses run on, from the data model to the interface, in whatever stack the problem calls for.",
-  proof: ["★ Top Rated on Upwork", "100% Job Success", "4+ yrs in production"],
+export const nav = {
+  items: navItems,
+  cta: { text: "Let’s talk", link: "#contact" },
+};
+
+export const hero = {
+  claim: "Can’t fail.",
+  srHeadline: "Omar Derbala. Systems that can’t fail.",
+  name: "Omar Derbala",
+  intro:
+    ", senior software engineer. I build the payments, ledgers and queues a business can’t afford to get wrong.",
+  cta: {
+    primary: { text: "See the work", link: "#work" },
+    secondary: { text: "Download CV", link: "/Omar_Derbala_CV.pdf", hrefLang: "en" },
+  },
   portrait: {
     src: "/omar-derbala-headshot.webp",
     width: 1200,
     height: 1607,
-    alt: "Omar Derbala, CTO and partner at Giantrex",
-    caption: "Omar Derbala",
-    status: "online",
-  },
-  cta: {
-    primary: { text: "View projects", link: "#work" },
-    secondary: {
-      text: "Download CV",
-      hrefLang: "en",
-      link: "/Omar_Derbala_Senior_Software_Engineer.pdf",
-    },
+    alt: "Omar Derbala",
   },
 };
 
-export const ticker: string[] = [
-  "Laravel",
-  "PostgreSQL",
-  "Next.js",
-  "React",
-  "TypeScript",
-  "Redis",
-  "Octane",
-  "Docker",
-  "Shopify",
-  "Stripe",
-  "Flutter",
-  "Node.js",
-  "GraphQL",
-  "DDD",
+export const proof: ProofItem[] = [
+  { value: "6,000+", label: "people work in the ERP I help build" },
+  { value: "To the cent", label: "494 of 495 Delecato invoices match Shopify’s tax total" },
+  { value: "Top Rated", label: "100% Job Success on Upwork" },
 ];
 
-export const about = {
-  kicker: "01 / About",
-  lead: "Four years building systems that businesses actually depend on — ERPs, CRMs, booking platforms, marketplaces.",
-  body: [
-    "I’m a partner and the CTO at Giantrex. It builds software, AI and XR simulations, and I own the architecture of every software product it ships. Alongside it I'm a senior engineer on a multi-tenant ERP/CRM used by 6,000+ employees, working across the backend and the front end rather than throwing an API over the wall, and I take selected Upwork contracts.",
-    "The work I'm proudest of tends to be the unglamorous kind: money arithmetic that can't drift, supplier integrations that hold up when the supplier changes something, sync between two systems that disagree about the truth.",
-  ],
+export const systems = {
+  kicker: "Systems",
+  heading: "The work",
+  leadHeading: "Case studies",
+  supportingHeading: "Also holding",
+  craftHeading: "Craft",
+  sub: "Four systems, the one thing each must never get wrong, and whether it still holds today.",
+  mustNeverLabel: "Must never:",
+  myPartLabel: "My part:",
+  teamTag: "Team project",
+  readCase: "Read the case study",
+  builtWith: "Built with",
+  alsoBuilt: "Also built",
 };
 
-export const stats: Stat[] = [
-  { value: "4+", display: "4+", label: "Years in production" },
-  { value: "6000+", display: "6,000+", label: "Daily users served" },
-  { value: "3", display: "3", label: "National gov. systems" },
-  { value: "100%", display: "100%", label: "Upwork job success" },
-];
-
-// The products it has shipped are not listed here: the section reads them off
-// `projects` by their `venture` field, so a new card shows up in both places.
-export const giantrex = {
-  kicker: "02 / Venture",
-  role: "CTO & Partner",
-  logo: {
-    src: "/giantrex-lockup.png",
-    width: 837,
-    height: 129,
-  },
-  // The company's own line, from giantrex.net.
-  tagline: "Software, AI and XR simulations.",
-  body: "Giantrex builds software that has to hold up in production: booking engines, logistics platforms, commerce integrations. As partner and CTO I set the technical direction, pick the stack and design the architecture of every software product, then write the hardest parts myself.",
-  practicesHeading: "What we build",
-  shippedHeading: "Shipped under Giantrex",
-  visit: "Visit",
-  practices: [
-    {
-      name: "Software, AI & automation",
-      detail: "Platforms, apps, AI agents and automation",
-    },
-    {
-      name: "XR, simulation & training",
-      detail: "Training programs, simulations and immersive environments",
-    },
-  ],
-  link: { href: "https://giantrex.net/", label: "giantrex.net" },
-};
-
-export const work = {
-  kicker: "03 / Selected work",
-  heading: "Systems in production",
-  blurb: "Nine platforms across enterprise, government, travel, logistics and commerce.",
-};
-
+// Order matters: lead, then supporting, then craft. data/ar.ts lists the same
+// slugs in the same order.
 export const projects: Project[] = [
   {
-    num: "01",
+    slug: "akaza-travel",
+    tier: "lead",
+    status: "holding",
     name: "Akaza Travel",
-    subject: "Hotel, tour & transfer booking",
+    oneLine: "Hotel, tour and transfer booking behind one basket.",
     role: "CTO & Principal Engineer · Giantrex",
     period: "Feb 2026 — Present",
-    description:
-      "Three bookable products behind one basket: hotels through the Hotelbeds bedbank, guided tours with their own availability calendar, blackout dates and per-guest-type pricing, and airport transfers priced by route and vehicle class. Rates and cancellation terms are captured at the moment of booking, so a later supplier change can't alter a confirmed reservation. Payments run through Stripe and PayPal behind one gateway interface, with exact integer arithmetic on every multi-currency amount. Around that sits a promo engine with targeted campaigns, generated codes, eligibility rules and redemption reporting, plus customer records with leads and notes, templated notifications, PDF vouchers and revenue reporting — the whole platform in English, German and French.",
-    impact: [
-      "Hotels, tours & transfers",
-      "Hotelbeds bedbank",
-      "Stripe + PayPal",
-      "EN / DE / FR",
-    ],
-    stack: [
-      "Laravel 12",
-      "PostgreSQL",
-      "Redis",
-      "Octane",
-      "Next.js 16",
-      "React 19",
-      "Three.js",
-      "Stripe",
-      "Hotelbeds",
-    ],
-    link: "https://akazatravel.com/",
-    linkLabel: "akazatravel.com",
-    image: "/akaza.webp",
-    fit: "center top",
-    plateTitle: "Akaza Travel",
-    shot: "Live product",
-    span: 2,
-    ratio: "21/9",
+    stack: ["Laravel 12", "PostgreSQL", "Redis", "Octane", "Next.js 16", "React 19", "Stripe", "Hotelbeds"],
+    link: { href: "https://akazatravel.com/", label: "akazatravel.com" },
+    image: { src: "/akaza.webp", alt: "Akaza Travel booking site", width: 1600, height: 914 },
+    frameLabel: "akazatravel.com",
+    mustNever: "charge for a room the supplier didn’t confirm.",
     venture: "Giantrex",
+    caseStudy: {
+      failure:
+        "A customer must never be charged for a booking the supplier did not confirm, and must never be booked twice. The supplier's book call cannot be retried safely, and after a timeout its outcome can be unknown. Retry, and I may double-book. Capture the payment too early, and I charge for a room that does not exist.",
+      constraints: [
+        "The supplier's book call must never be retried. The only handle for finding a booking again is the client reference we send with it.",
+        "Rate keys expire, so every rate is re-checked before payment, and it can still die before the booking is made.",
+        "Stripe allows one capture per payment, so a mixed basket cannot be captured item by item.",
+        "Every customer-facing string, emails and vouchers included, exists in English, German and French.",
+      ],
+      howItHolds: {
+        body: [
+          "Payment is two-phase. Stripe first authorises the amount without capturing it. Then the booking is made with the supplier. Only then is the authorisation captured, or cancelled if the booking failed. Idempotency keys are deterministic and saved before the payment call goes out.",
+          "If the supplier's answer is unknown, I do not call book again. A reconcile job looks the booking up by its client reference and settles from what the supplier actually holds. A sweeper runs every minute and expires anything left unpaid after 15 minutes, cancelling the authorisation and releasing tour seats.",
+          "The basket puts hotel, transfer, tour and VIP items into one order and one payment. Items are fulfilled one at a time, and settlement waits until every item is final. Then it makes one capture for the confirmed items only. A failed item is left out of the capture, so the customer is never charged for it and no refund is needed.",
+          "To spread supplier risk I built a multi-supplier manager: a registry with encrypted credentials, parallel search across suppliers, comparison and de-duplication of results, and a circuit breaker with a cooldown and a half-open probe. It is built and ready behind a flag. The cutover has not been switched on, so customers are still served by the original Hotelbeds path. The new path is designed for Hotelbeds' mutual-TLS hosts, with a separate client certificate per environment.",
+        ],
+        diagram: "akaza-saga",
+        diagramCaption:
+          "Authorise, book with the supplier, then capture or cancel. Unknown outcomes are reconciled by client reference; unpaid orders are swept after 15 minutes.",
+      },
+      hardParts: [
+        {
+          problem:
+            "Switching on the new supplier path would have sold some rates below Hotelbeds' contractual minimum selling price. The old path applied that floor; the new one had none.",
+          fix: "I found it by reading the two pricing paths side by side before the flag goes on, added the floor to the new path, and covered it with tests.",
+        },
+        {
+          problem:
+            "The public hotel search would have shown per-supplier errors and response times to customers, because it reused the operators' response format.",
+          fix: "I split the response by audience. Customers get result counts and a partial-results flag; operators keep the full detail.",
+        },
+        {
+          problem: "A supplier that tripped the circuit breaker stayed switched off until someone reset it by hand.",
+          fix: "I added a cooldown and a half-open probe, so the breaker tests the supplier again and a short outage recovers on its own.",
+        },
+      ],
+      results: [
+        { value: "1,894 → 2,828", label: "passing backend tests across the multi-supplier work, none failing" },
+        { value: "4", label: "service types in one payment: hotel, transfer, tour, VIP" },
+        { value: "15 min", label: "before an unpaid order expires and its authorisation is cancelled" },
+        { value: "3", label: "languages: English, German, French" },
+      ],
+    },
   },
   {
-    num: "02",
+    slug: "the-address-erp",
+    tier: "lead",
+    status: "holding",
+    name: "The Address Investments",
+    oneLine: "One codebase running HR, sales and unit inventory for three real-estate companies.",
+    role: "Senior Software Engineer",
+    period: "Jan 2025 — Present",
+    stack: ["Laravel 12", "PHP 8.4", "PostgreSQL", "Redis", "Octane", "Reverb", "Next.js 16", "React 19", "Odoo"],
+    // No public URL: the case study is the link. The screenshot is blurred.
+    link: { href: "/work/the-address-erp", label: "Case study" },
+    image: {
+      src: "/the_address.webp",
+      alt: "The Address CRM overview dashboard, figures and names blurred",
+      width: 1600,
+      height: 913,
+    },
+    frameLabel: "The Address · CRM",
+    team: {
+      part: "core engineer on the group’s ERP/CRM. I own seven of its modules end to end: leads, deals, units, HR, learning, supply chain and reservations, backend and front end.",
+    },
+    caseStudy: {
+      myPart: [
+        "The ERP/CRM is built by a team at The Address. I’m one of its core engineers and own seven modules end to end: leads, deals, units, HR, learning, supply chain and reservations, across the Laravel backend and the Next.js front end.",
+        "This page covers problems inside my modules: appraisal scoring, the Odoo unit sync, live unit status and contract scanning.",
+      ],
+      failure:
+        "A unit gets sold twice, or an employee's appraisal score changes when scoring moves from the old process to the new one. Both are records people act on: a unit's status decides who can sign a contract, and a score decides pay and promotion. The system has to stay correct while three companies, thousands of employees and an external ERP all write to it.",
+      constraints: [
+        "Three companies share one codebase, but each has its own rules, data and settings.",
+        "Units, their status and their contracts also live in Odoo, so two systems change the same records.",
+        "Appraisal results from the previous process must not change when scoring moves to a configurable engine.",
+        "Contract documents arrive as scans, so a field read by one OCR provider cannot be trusted on its own.",
+      ],
+      howItHolds: {
+        body: [
+          "The team’s backend is split into 132 bounded contexts: units, deals, leads, HR, appraisal and more. Differences between the companies sit behind one company setting, so a rule written for one company is gated in one place instead of copied. My modules live in that structure as new contexts or extensions of existing ones, and changes ship with tests.",
+          "Appraisal scoring reads a setting instead of hard-coded rules: the scale, the weight of each section, and whether questions are pooled or scored per section. Before any company moved onto it, I wrote parity tests proving that a setting shaped like the old rules scores exactly as the old calculator did. With no setting present, the old code path runs unchanged. Cycles run in two halves a year, and distribution alerts per sector flag a skewed spread of scores before HR confirms a cycle.",
+          "I sync units, statuses and contracts both ways with Odoo, under explicit push and pull rules per field. I broadcast status changes over Reverb, so every open screen updates live. Scanned contracts go through two OCR providers, a consensus check I wrote picks each value by validation, and a command resolves the cases that get stuck.",
+        ],
+        diagram: "address-sync",
+        diagramCaption: "One API serves three companies; the Odoo sync, OCR and live updates hang off the same core.",
+      },
+      hardParts: [
+        {
+          problem: "Replacing the appraisal calculator without moving anyone's score.",
+          fix: "Scoring reads a settings object. Tests prove that a setting shaped like the old rules gives the old calculator's output, and the old path still runs when no setting exists.",
+        },
+        {
+          problem: "Odoo and the CRM both edit unit and contract data.",
+          fix: "Explicit push and pull rules for each field, defaults for empty flags, and archived units ignored on pull, with a test on each rule.",
+        },
+        {
+          problem: "A single OCR reading of a scanned contract can be wrong.",
+          fix: "Consensus mode loads the results of both providers and selects each value by validation, with a command for the cases that get stuck.",
+        },
+      ],
+      results: [
+        { value: "132", label: "bounded contexts in the team’s backend" },
+        { value: "3", label: "companies on one codebase" },
+        { value: "2", label: "OCR providers checked against each other on every scanned contract" },
+      ],
+    },
+  },
+  {
+    slug: "rahwan",
+    tier: "lead",
+    status: "offline",
     name: "Rahwan",
-    subject: "Delivery & inventory platform",
+    oneLine: "Last-mile delivery with cash on delivery reconciled to a ledger.",
     role: "CTO & Sole Backend Engineer · Giantrex",
-    period: "Nov 2025 — Present",
-    description:
-      "A multi-sided logistics platform for Egyptian merchants, serving vendors, delivery agents, warehouse staff and customers. Parcels move vendor to warehouse to customer across an eleven-state lifecycle, with QR-verified custody at every handover and OTP confirmation on delivery. Underneath it, a credit/debit ledger reconciles cash-on-delivery collections, shipping fees and order subtotals into vendor wallets, settled as payouts or collections. I built the backend, the admin and customer portal, the Flutter app for vendors and agents, and a Shopify app, now published on the Shopify App Store, that pulls merchant orders straight in.",
-    impact: [
-      "Vendor, agent, warehouse & customer",
-      "Cash-on-delivery reconciliation",
-      "Web, admin, mobile, Shopify",
-    ],
-    stack: [
-      "Laravel 12",
-      "PostgreSQL",
-      "Octane",
-      "Next.js 15",
-      "React 19",
-      "Flutter",
-      "Shopify",
-      "Leaflet",
-    ],
+    period: "Nov 2025 — 2026",
+    stack: ["Laravel 12", "PostgreSQL", "Octane", "Next.js 15", "React 19", "Flutter", "Shopify"],
+    image: { src: "/rahwan.webp", alt: "Rahwan delivery dashboard", width: 1600, height: 914 },
+    frameLabel: "Rahwan · shipment tracking",
+    mustNever: "lose a piastre of cash on delivery.",
+    venture: "Giantrex",
     article: {
       title: "Cash on delivery is a ledger problem",
       url: "https://dev.to/derbalajr/cash-on-delivery-is-a-ledger-problem-3oec",
     },
-    link: "https://rahwan.co/",
-    linkLabel: "rahwan.co",
-    image: "/rahwan.webp",
-    fit: "center top",
-    plateTitle: "Rahwan",
-    shot: "Live product",
-    span: 1,
-    ratio: "16/10",
-    venture: "Giantrex",
-  },
-  {
-    num: "03",
-    name: "Rahwan Shipping",
-    subject: "Shopify app for last-mile delivery",
-    role: "CTO & Sole Engineer · Giantrex",
-    period: "2026 — Present",
-    description:
-      "A Shopify app that turns a local courier into a shipping option at checkout. Live rates come from the Carrier Service API, orders forward to the courier automatically, and as the parcel moves the app writes fulfillments and delivery events back to Shopify, so the order reads Fulfilled and the customer gets tracking. Built with least-privilege scopes, all three GDPR compliance webhooks, a webhook-health monitor that warns merchants if orders stop arriving, and a retry worker with backoff.",
-    impact: [
-      "Published on the Shopify App Store",
-      "Live rates through the Carrier Service API",
-      "Fulfillment write-back and tracking",
-    ],
-    stack: [
-      "React Router 7 (Remix)",
-      "Prisma",
-      "PostgreSQL",
-      "Polaris",
-      "App Bridge",
-      "Shopify Admin API",
-      "Laravel",
-    ],
-    link: "https://apps.shopify.com/rahwan",
-    linkLabel: "apps.shopify.com/rahwan",
-    image: "/rahwan-shopify.webp",
-    fit: "center top",
-    plateTitle: "Rahwan Shipping",
-    shot: "Shopify App Store",
-    span: 1,
-    ratio: "16/10",
-    venture: "Giantrex",
-  },
-  {
-    num: "04",
-    name: "REFAQ",
-    subject: "Bilingual shop for a marble design house",
-    role: "Sole Engineer",
-    period: "Oct 2026 — Present",
-    description:
-      "Showroom and shop for a Cairo house that carves furniture and objects in natural stone, in English and Arabic with a full right-to-left layout. Each piece comes in sizes and stones, and every combination carries its own price, stock and lead time. Visitors build an order and submit it as guests: the server reprices every line, saves the order once however often the button is pressed, issues a reference number and hands it to WhatsApp for the team to confirm. Behind it sits an admin for products, variants, stones and images, an order inbox with CSV export, printable QR tags for expo pieces, email alerts and daily summaries, and invite-only admin accounts. It runs on Cloudflare Workers, D1 and R2 for close to nothing a month, and shipped in time for the La Marchée design fair.",
-    impact: [
-      "English / Arabic, full RTL",
-      "Per-variant pricing & stock",
-      "QR tags for expo pieces",
-      "Cloudflare Workers + D1",
-    ],
-    stack: [
-      "React Router 8",
-      "TypeScript",
-      "Cloudflare Workers",
-      "D1",
-      "Drizzle",
-      "R2",
-      "Better Auth",
-      "Tailwind CSS",
-      "Playwright",
-    ],
-    link: "https://refaqeg.com/en",
-    linkLabel: "refaqeg.com",
-    image: "/refaq.webp",
-    fit: "center top",
-    plateTitle: "Carved for a lifetime",
-    shot: "refaqeg.com — live",
-    span: 1,
-    ratio: "16/10",
-  },
-  {
-    num: "05",
-    name: "The Address Investments",
-    subject: "Multi-tenant ERP/CRM",
-    role: "Senior Software Engineer",
-    period: "Jan 2025 — Present",
-    description:
-      "Enterprise ERP/CRM used by 6,000+ employees across two business units, covering sales, HR, finance, learning and supply chain. I own the leads, deals, units, HR, learning, supply chain and reservations domains, across both the Laravel backend and the Next.js front end.",
-    impact: [
-      "6,000+ daily users",
-      "Two-tenant architecture",
-      "Odoo v19 two-way sync",
-    ],
-    stack: [
-      "Laravel 12",
-      "PHP 8.4",
-      "PostgreSQL",
-      "Redis",
-      "Octane",
-      "Next.js 16",
-      "React 19",
-      "TypeScript",
-    ],
-    image: "/the_address.webp",
-    fit: "center top",
-    plateTitle: "The Address Investments",
-    shot: "Live product",
-    span: 1,
-    ratio: "16/10",
-  },
-  {
-    num: "06",
-    name: "Egyptian Customs Authority",
-    subject: "National customs modernisation",
-    role: "Full Stack Engineer · ACME IES",
-    period: "2024 — 2025",
-    description:
-      "National initiative to modernise Egypt's customs operations. Microservices backend and registration APIs for brokers, agents and stakeholders, behind multi-factor authentication.",
-    impact: ["National deployment", "Microservices", "Multi-factor auth"],
-    stack: ["Laravel", "PHP", "MySQL", "Next.js", "GitLab CI"],
-    link: "https://customs.gov.eg/",
-    linkLabel: "customs.gov.eg",
-    image: "/customs.webp",
-    fit: "center top",
-    plateTitle: "Customs, digitised",
-    shot: "customs.gov.eg — live",
-    span: 1,
-    ratio: "16/10",
-  },
-  {
-    num: "07",
-    name: "Egyptian Government Digital Transformation",
-    subject: "National Archives & National Silos",
-    role: "Full Stack Engineer · ACME IES",
-    period: "2022 — 2024",
-    description:
-      "Two national systems. The National Archives platform digitises Egypt's public records, with role-based access and a custom permission model. The National Silos platform governs grain logistics on IBM Cloud Paks, with Node.js services reading weighbridge scales at silos nationwide.",
-    impact: [
-      "Two national systems",
-      "Role-based access control",
-      "IBM Cloud Paks",
-    ],
-    stack: ["Laravel", "PHP", "Node.js", "MySQL", "IBM Cloud Paks"],
-    fit: "center top",
-    plate: {
-      entries: [
+    caseStudy: {
+      failure:
+        "A parcel is marked delivered when it never reached the customer, or the cash a courier collected disappears somewhere between the customer's hand and the merchant's payout. In cash-on-delivery logistics the money is the product, so a missing pound or a delivery nobody can prove is the failure.",
+      constraints: [
+        "Most customers pay cash on delivery, so every pound a courier collects has to be owed, handed in and paid out on the record.",
+        "A delivery has to be provable: someone other than the courier must be able to say the parcel reached the right person.",
+        "Orders arrive from a dashboard, a spreadsheet upload or a Shopify store, and all three have to end up in one system.",
+        "Staff, couriers and merchants work in Arabic and English, right-to-left layouts included.",
+        "Shopify sets data-protection requirements before an app may handle customer names, phone numbers and addresses.",
+      ],
+      howItHolds: {
+        body: [
+          "Four products share one Laravel core: the merchant and operations dashboard, the courier and hub app for iOS and Android, the Shopify app, and a public tracking page. Each parcel carries a QR label scanned at four handoffs: pickup from the merchant, arrival at the hub, pickup from the hub, and delivery to the customer. The last step also needs a one-time code sent to the customer. Each scan moves the order to its next status, and every order keeps a timeline of its handoffs.",
+          "Money runs through wallets. Merchants, couriers and Rahwan itself each have one. On delivery the merchant is credited the product price, the courier owes the cash collected, and the shipping fee is booked as Rahwan's revenue. Couriers hand cash in against collections and merchants are paid in settlements, so each pound is a ledger entry rather than a number someone remembers.",
+          "Customer data is guarded in the data layer. Delivery addresses are encrypted at rest. Every response that contains customer data writes a row to a read-audit log from the point where the response is built, so a new endpoint is audited without anyone having to remember. Personal data is overwritten 180 days after an order reaches a final state, while the financial rows stay for reconciliation.",
+          "The Shopify app, Rahwan Shipping, forwards new orders to the backend, offers live rates at checkout where the merchant's plan allows it, and polls delivery status every 60 seconds to write fulfilments back to Shopify.",
+        ],
+        diagram: "rahwan-custody",
+        diagramCaption:
+          "One order's path from the merchant to the ledger: four QR handoffs and a customer code, then wallets, collections and settlements.",
+      },
+      hardParts: [
         {
-          name: "National Archives",
-          detail: "Public records · role-based access",
+          problem:
+            "Customer name, phone and email are searched by partial match: customer lookup, order search, and matching an incoming WhatsApp message to a customer. Application-level encryption is not deterministic, so encrypting those fields would have broken search.",
+          fix: "I encrypted the delivery address, which is never searched, left name, phone and email unencrypted, and said so plainly in the data-protection document instead of claiming full coverage.",
         },
         {
-          name: "National Silos",
-          detail: "Grain logistics · IBM Cloud Paks",
+          problem:
+            "The Shopify app's tests mock the Admin API, so a GraphQL query Shopify would reject still passed them, and bugs reached production that way.",
+          fix: "A CI step now validates every GraphQL document against Shopify's real schema on each push. Its first run found two bugs, including a wrong input type on fulfilment creation, and I fixed both.",
+        },
+        {
+          problem:
+            "Running the Shopify development server against a store that production also serves revokes production's token. Webhooks kept arriving, so the app looked healthy while every outbound call failed.",
+          fix: "Reinstalling the app issues a fresh token. I wrote the trap into the operations guide and moved development to a separate store.",
         },
       ],
-      note: "No public screenshot — internal systems",
+      results: [
+        { value: "4", label: "products on one core: dashboard, courier app, Shopify app, tracking page" },
+        { value: "4", label: "QR checkpoints per parcel, plus a customer one-time code" },
+        { value: "180 days", label: "before customer personal data is overwritten; financial records are kept" },
+      ],
     },
-    span: 1,
-    ratio: "16/10",
   },
   {
-    num: "08",
+    slug: "delecato",
+    tier: "lead",
+    status: "holding",
+    name: "Delecato back office",
+    oneLine: "The engineering behind a German food shop: payouts, price law, stock.",
+    role: "Sole Engineer · Freelance",
+    period: "2025 — Present",
+    stack: ["Shopify", "Shopify Flow", "Liquid", "Python", "JavaScript", "WooCommerce", "Stripe", "DHL"],
+    link: { href: "https://delecato.de/", label: "delecato.de" },
+    image: { src: "/delecato.webp", alt: "Delecato storefront", width: 1600, height: 914 },
+    frameLabel: "delecato.de",
+    mustNever: "get a payout, a price or a stock count wrong.",
+    caseStudy: {
+      failure:
+        "A customer is shown a price German law does not allow, a payout cannot be matched to the orders behind it, or a parcel cannot be shipped. Each one is small, and each one lands on the owner, who runs the shop alone and answers to the tax office. The invariant: every invoice reconciles to the cent, and every price on the shop is one the law allows.",
+      constraints: [
+        "Payout invoices have to reconcile to the cent. The shop moved from WooCommerce and Stripe to Shopify in early 2026, so a year of payouts sits across two systems and 257 migrated orders.",
+        "German price law (PAngV) applies to every price shown: a unit price beside the total, and no reduction that was never real.",
+        "Food is taxed at 7%, other goods at 19%, shipping follows the goods, and Stripe dispute fees fall under reverse charge (§13b UStG). One invoice can carry several rates.",
+        "Stock is counted in one size and sold in several: a 500 g bag and a 250 g bag draw from the same shelf.",
+        "DHL takes at most 31.5 kg per label, and Shopify's DHL app puts a whole order on one label.",
+      ],
+      howItHolds: {
+        body: [
+          "Everything that touches money is a script that reads Shopify and refuses to write when its own checks fail. The payout generator takes the tax rate from each order line, falling back to 7% for food and 19% for shipping only where no tax line exists. It writes a summary and an invoice per payout, with credit notes for refunds and dispute fees shown as reverse charge. A separate script re-checks every invoice against Shopify's own tax total.",
+          "Prices are guarded the same way. The unit-price script reads the net content from each variant, multiplies out multipacks, and stops if any variant is unresolved or its title and variant disagree. It never uses shipping weight. Every bulk change writes a backup file first and can be undone.",
+          "Shared stock uses Shopify bundles: the smallest size is the stock unit and larger sizes are bundles of it. The rollout previews to a spreadsheet, refuses to apply if the shop changed since the preview, and checks prices afterwards. For parcels I built a Shopify Flow workflow, tested on a staging store, that splits a heavy order into parcels of at most 30 kg, under DHL's 31.5 kg limit; if a rule fails nothing changes and the order is tagged for a person.",
+        ],
+        diagram: "delecato-payout",
+        diagramCaption:
+          "Shopify and the old WooCommerce/Stripe data feed scripts that check, preview and keep an undo file before they write: payouts, prices, stock and parcels.",
+      },
+      hardParts: [
+        {
+          problem:
+            "Migrated orders disagreed with Stripe and with each other. Some stored line prices gross and some net, the API reported discounts twice, migrated orders carried the import date, and a few orders were missing from Shopify altogether.",
+          fix: "I rebuilt each payout from the order data, used each order's own tax flag, subtracted only the remainder of the discount, rebuilt the missing orders from the old invoice PDFs, and compared totals with Shopify's subtotal until the difference was zero.",
+        },
+        {
+          problem:
+            "Strike-through prices. German law ties a claimed reduction to the lowest price of the previous 30 days. I checked 75 days of orders: none of the 97 struck-through variants had ever sold at the struck price.",
+          fix: "I removed the strike-through prices and their percentage badges, left the selling prices alone, and kept a backup of the old values.",
+        },
+        {
+          problem:
+            "Shopify resets a bundle's price to the sum of its parts when sizes are linked, and its REST API loses the link between the component lines of one sold bag.",
+          fix: "The rollout always sends the flag that stops the recalculation and verifies prices against its backup, and invoices are built from GraphQL line groups. A Flow workflow lets the owner link a new product's sizes himself by adding a tag.",
+        },
+      ],
+      results: [
+        { value: "494 of 495", label: "orders whose invoice VAT matches Shopify's tax total to the cent; the one exception was edited afterwards" },
+        { value: "18", label: "legacy Stripe and WooCommerce payouts rebuilt from 257 migrated orders" },
+        { value: "176", label: "variants given a legal unit price, across 112 products" },
+        { value: "97", label: "strike-through prices removed after none was found charged" },
+        { value: "13 of 19", label: "legal audit findings fixed and verified live (Sep 2026)" },
+        { value: "17", label: "product groups on shared stock" },
+      ],
+    },
+  },
+  {
+    slug: "giantrex-erp",
+    tier: "supporting",
+    status: "holding",
+    name: "Giantrex ERP",
+    oneLine: "Double-entry, multi-currency finance with Egyptian e-invoicing.",
+    role: "CTO · Giantrex, with one co-engineer",
+    period: "Jan 2026 — Present",
+    stack: ["Laravel", "PostgreSQL", "Next.js"],
+    link: { href: "https://erp.giantrex.net/", label: "erp.giantrex.net" },
+    venture: "Giantrex",
+  },
+  {
+    slug: "akaza-education",
+    tier: "supporting",
+    status: "holding",
+    name: "AKAZA Education",
+    oneLine: "Language-school booking that holds a seat while the learner pays.",
+    role: "CTO · Giantrex",
+    period: "2026",
+    stack: ["Laravel", "PostgreSQL", "Next.js", "Stripe"],
+    private: true,
+    venture: "Giantrex",
+  },
+  {
+    slug: "blue-banana",
+    tier: "supporting",
+    status: "in-progress",
+    name: "Blue Banana Media Network",
+    oneLine: "Three Gulf news brands on one codebase, in Arabic and English.",
+    role: "Sole Engineer · Giantrex",
+    period: "Nov 2026 — Present",
+    stack: ["Laravel", "Filament"],
+    venture: "Giantrex",
+  },
+  {
+    slug: "tiba",
+    tier: "craft",
+    status: "in-progress",
+    name: "Tiba International Trading",
+    oneLine: "A container's journey told by scrolling, in German, English and Arabic.",
+    role: "Sole Engineer",
+    period: "Oct 2026 — Present",
+    stack: ["Next.js", "Cloudflare"],
+    link: { href: "https://www.tibagrosshandel.com/en", label: "tibagrosshandel.com" },
+  },
+  {
+    slug: "refaq",
+    tier: "craft",
+    status: "holding",
+    name: "REFAQ",
+    oneLine: "Bilingual shop for a Cairo marble design house.",
+    role: "Sole Engineer",
+    period: "Oct 2026 — Present",
+    stack: ["React Router 8", "TypeScript", "Cloudflare Workers", "D1", "Drizzle", "R2"],
+    link: { href: "https://refaqeg.com/en", label: "refaqeg.com" },
+    image: { src: "/refaq.webp", alt: "REFAQ shop", width: 1600, height: 913 },
+  },
+  {
+    slug: "klangwelt",
+    tier: "craft",
+    status: "in-progress",
+    name: "Klangwelt Taş",
+    oneLine: "A Shopify theme that changes season by the calendar.",
+    role: "Sole Engineer · Giantrex",
+    period: "Nov 2026 — Present",
+    stack: ["Shopify", "Liquid"],
+    venture: "Giantrex",
+  },
+  {
+    slug: "welhof",
+    tier: "craft",
+    status: "handed-over",
     name: "Welhof",
-    subject: "Refurbished appliance e-commerce",
+    oneLine: "Backend for a Dutch refurbished-appliance shop.",
     role: "Backend Engineer · TSR Ventures",
     period: "Sep 2024 — Mar 2025",
-    description:
-      "Backend for a Dutch e-commerce platform selling refurbished home appliances. Product and category management, warehouse and inventory tracking, and the order and stock handling behind it.",
-    impact: [
-      "Netherlands market",
-      "Warehouse management",
-      "Inventory tracking",
-    ],
     stack: ["PHP", "Yii", "MySQL", "Linux"],
-    image: "/welhof.webp",
-    fit: "center top",
-    plateTitle: "Welhof",
-    shot: "Live product",
-    span: 1,
-    ratio: "16/10",
+    image: { src: "/welhof.webp", alt: "Welhof shop", width: 1600, height: 2336 },
   },
   {
-    num: "09",
-    name: "Delecato",
-    subject: "Premium food e-commerce",
-    role: "Full Stack Engineer",
-    period: "Feb — Apr 2025",
-    description:
-      "Online store for a Germany-based brand selling dates, nuts and dried fruits. Built the storefront, product structure and performance work, with Stripe payments and DPD shipping automation. Seven collections, a wishlist and quick-view flow, and a checkout carrying Klarna, PayPal and Apple Pay.",
-    impact: [
-      "Germany market",
-      "DE / EN / AR storefront",
-      "Stripe + Klarna checkout",
-      "DPD shipping automation",
-    ],
-    stack: ["Shopify", "Liquid", "JavaScript", "Stripe"],
-    link: "https://delecato.de/",
-    linkLabel: "delecato.de",
-    image: "/delecato.webp",
-    fit: "center top",
-    plateTitle: "Der Orient direkt vor deiner Tür",
-    shot: "delecato.de — live",
-    span: 1,
-    ratio: "16/10",
+    slug: "egyptian-customs",
+    tier: "craft",
+    status: "handed-over",
+    name: "Egyptian Customs Authority",
+    oneLine: "Registration APIs for national customs modernisation.",
+    role: "Full Stack Engineer · ACME IES",
+    period: "2024 — 2025",
+    stack: ["Laravel", "PHP", "MySQL", "Next.js", "GitLab CI"],
+    link: { href: "https://customs.gov.eg/", label: "customs.gov.eg" },
+    image: { src: "/customs.webp", alt: "Egyptian Customs Authority site", width: 1600, height: 914 },
   },
 ];
 
-export const skillsSection = {
-  kicker: "04 / Capabilities",
-  heading: "What I work with",
+export const howIWork = {
+  kicker: "How I work",
+  heading: "How I work",
+  sub: "The same loop on every job, so nothing reaches production on trust.",
+  steps: [
+    { name: "Spec", body: "What the system must never do, what it depends on, what done looks like." },
+    { name: "Plan", body: "Cut into small tasks, each with the test that will prove it." },
+    { name: "Test first", body: "The failing test is written before the code that makes it pass." },
+    { name: "Review", body: "Nothing merges until the tests pass and I have read the change." },
+  ],
+  link: {
+    href: "https://github.com/derbalajr/mo3gza",
+    label: "mo3gza, the Claude Code plugin I run this loop with",
+  },
 };
 
-export const skills: SkillGroup[] = [
-  {
-    title: "Backend",
-    num: "01",
-    span: 3,
-    items: [
-      "PHP",
-      "Laravel",
-      "Node.js",
-      "Yii",
-      "REST APIs",
-      "GraphQL",
-      "Octane",
-    ],
-  },
-  {
-    title: "Frontend",
-    num: "02",
-    span: 3,
-    items: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Flutter"],
-  },
-  {
-    title: "Data",
-    num: "03",
-    span: 2,
-    items: ["PostgreSQL", "MySQL", "Redis", "Typesense", "Laravel Scout"],
-  },
-  {
-    title: "Architecture",
-    num: "04",
-    span: 4,
-    items: [
-      "Domain-Driven Design",
-      "Clean Architecture",
-      "Multi-tenancy",
-      "Microservices",
-      "Event-driven design",
-    ],
-  },
-  {
-    title: "DevOps",
-    num: "05",
-    span: 3,
-    items: [
-      "Docker",
-      "GitHub Actions",
-      "Nginx",
-      "Linux",
-      "GCP Cloud Build",
-      "Laravel Forge",
-    ],
-  },
-  {
-    title: "Integrations",
-    num: "06",
-    span: 3,
-    items: [
-      "Shopify",
-      "Stripe",
-      "PayPal",
-      "Hotelbeds",
-      "Odoo",
-      "Meta Ads",
-      "Firebase",
-      "Twilio",
-    ],
-  },
-];
+export const writing = {
+  heading: "Writing",
+  sub: "Notes from building software, published on the Giantrex blog.",
+  /** First part of each article's meta line. */
+  source: "Giantrex blog",
+};
 
 export const experience = {
-  kicker: "05 / Trajectory",
-  heading: "Where the work happened",
+  heading: "Experience",
+  sub: "The full detail is in the CV.",
+};
+
+/** The CV's own opening paragraph (the CV is English only). */
+export const cv = {
+  summary:
+    "Senior software engineer. I build the payments, ledgers and queues a business can’t afford to get wrong. CTO and partner at Giantrex, core engineer on a multi-tenant ERP/CRM used by 6,000+ employees, and Top Rated with 100% Job Success on Upwork. Open to senior backend and full-stack roles, remote or relocating.",
+};
+
+export const talk = {
+  heading: "Let’s talk",
+  body: "Open to senior backend and full-stack roles, remote or relocating. Product builds run through Giantrex, and scoped work by milestone on Upwork.",
+  email: { text: "derbalajr@gmail.com", link: "mailto:derbalajr@gmail.com" },
+  cv: { text: "Download CV", link: "/Omar_Derbala_CV.pdf", hrefLang: "en" },
+  linkedin: { text: "LinkedIn", link: "https://www.linkedin.com/in/derbalajr/" },
+  upwork: { text: "Upwork", link: "https://www.upwork.com/freelancers/derbalajr" },
+  giantrexLink: "https://giantrex.net/",
 };
 
 export const roles: Role[] = [
@@ -459,6 +456,7 @@ export const roles: Role[] = [
     url: "https://giantrex.net/",
     description:
       "Partner and CTO at Giantrex, a studio building software, AI and XR simulations. I set the technical direction and architect every software product it ships — Akaza Travel, Rahwan and the Rahwan Shipping app on the Shopify App Store.",
+    summary: "product studio, partner",
     stack: [
       "Laravel",
       "PostgreSQL",
@@ -475,7 +473,8 @@ export const roles: Role[] = [
     title: "Senior Software Engineer",
     company: "The Address Investments",
     description:
-      "Core engineer on a multi-tenant ERP/CRM used by 6,000+ employees. Own the leads, deals, units, HR, learning, supply chain and reservations domains across the Laravel backend and the Next.js front end.",
+      "Core engineer on the group’s multi-tenant ERP/CRM, used by 6,000+ employees. I own the leads, deals, units, HR, learning, supply chain and reservations domains across the Laravel backend and the Next.js front end.",
+    summary: "core engineer on the group’s ERP/CRM",
     stack: [
       "Laravel",
       "PHP",
@@ -490,9 +489,10 @@ export const roles: Role[] = [
     period: "2022 — Present",
     type: "Freelance · Remote",
     title: "Freelance Software Engineer",
-    company: "Upwork — Top Rated, 100% Job Success",
+    company: "Upwork",
     description:
       "Selected contracts across ERP, SaaS and e-commerce. AuraKore (Feb 2026 – Present), TSR Ventures / Welhof (Sep 2024 – Mar 2025), Leadmedia (2022 – 2024).",
+    summary: "Top Rated, 100% Job Success",
     stack: ["Laravel", "PHP", "Yii", "PostgreSQL", "MySQL", "GCP"],
   },
   {
@@ -502,6 +502,7 @@ export const roles: Role[] = [
     company: "ACME IES",
     description:
       "Backend for Egyptian government digital transformation — the Customs Authority, the National Archives and the National Silos platform — plus the Exponile marketplace.",
+    summary: "Egyptian Customs Authority and other government platforms",
     stack: ["Laravel", "PHP", "MySQL", "Node.js", "Next.js"],
   },
   {
@@ -510,12 +511,70 @@ export const roles: Role[] = [
     title: "B.Sc. Computer Science — Dual Degree",
     company: "Arab Open University · The Open University (UK)",
     description: "Graduated with second-class honours.",
+    summary: "Dual degree",
     stack: [],
   },
 ];
 
+export const skills: SkillGroup[] = [
+  {
+    title: "Backend",
+    items: [
+      "PHP",
+      "Laravel",
+      "Node.js",
+      "Yii",
+      "REST APIs",
+      "GraphQL",
+      "Octane",
+    ],
+  },
+  {
+    title: "Frontend",
+    items: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Flutter"],
+  },
+  {
+    title: "Data",
+    items: ["PostgreSQL", "MySQL", "Redis", "Typesense", "Laravel Scout"],
+  },
+  {
+    title: "Architecture",
+    items: [
+      "Domain-Driven Design",
+      "Clean Architecture",
+      "Multi-tenancy",
+      "Microservices",
+      "Event-driven design",
+    ],
+  },
+  {
+    title: "DevOps",
+    items: [
+      "Docker",
+      "GitHub Actions",
+      "Nginx",
+      "Linux",
+      "GCP Cloud Build",
+      "Laravel Forge",
+    ],
+  },
+  {
+    title: "Integrations",
+    items: [
+      "Shopify",
+      "Stripe",
+      "PayPal",
+      "Hotelbeds",
+      "Odoo",
+      "Meta Ads",
+      "Firebase",
+      "Twilio",
+    ],
+  },
+];
+
 export const testimonialsSection = {
-  kicker: "06 / References",
+  kicker: "References",
   heading: "People I’ve built for",
   // Shown only where the quotes are translations.
   note: "",
@@ -535,6 +594,7 @@ export const testimonials: Testimonial[] = [
     initials: "BH",
     name: "Bilal Hassan",
     title: "CEO at Delecato",
+    featured: true,
   },
   {
     quote:
@@ -542,6 +602,7 @@ export const testimonials: Testimonial[] = [
     initials: "JP",
     name: "Jean Pierre",
     title: "CTO at Leadmedia",
+    featured: true,
   },
   {
     quote:
@@ -549,52 +610,48 @@ export const testimonials: Testimonial[] = [
     initials: "CO",
     name: "Cheick Ouedraogo",
     title: "CEO at AuraKore",
+    featured: true,
   },
 ];
 
 export const contact = {
-  kicker: "07 / Contact",
-  heading: ["Let's build the", "hard part together"],
-  blurb:
-    "Available for senior backend and full-stack roles, and for contract work on enterprise systems.",
+  kicker: "Contact",
+  heading: "Email is the fastest way to reach me",
   email: "derbalajr@gmail.com",
   emailLabel: "Email",
-  whatsappLabel: "WhatsApp",
-  whatsappCta: "WhatsApp me",
   // wa.me takes the number in international format with no plus, spaces or
-  // dashes. The number is never shown — the link reads as an action, not an
-  // address — but it is on the Person schema's telephone field in app/layout.tsx.
+  // dashes. The number is never shown; it is on the Person schema's telephone
+  // field in app/shell.tsx.
   whatsapp: "https://wa.me/201111293179",
+  whatsappLabel: "WhatsApp",
   socials: [
+    { name: "Email", url: "mailto:derbalajr@gmail.com" },
+    { name: "WhatsApp", url: "https://wa.me/201111293179" },
     { name: "GitHub", url: "https://github.com/derbalajr" },
-    { name: "GitLab", url: "https://gitlab.com/derbalajr" },
     { name: "LinkedIn", url: "https://www.linkedin.com/in/derbalajr/" },
     { name: "Upwork", url: "https://www.upwork.com/freelancers/derbalajr" },
-    { name: "DEV", url: "https://dev.to/derbalajr" },
+    { name: "dev.to", url: "https://dev.to/derbalajr" },
+    { name: "Giantrex", url: "https://giantrex.net/" },
   ],
-  upwork: {
-    kicker: "Upwork status",
-    score: "100%",
-    scoreLabel: "Job success score",
-    facts: [
-      "★ Top Rated since 2022",
-      "◷ Replies within 24 hours",
-      "◉ GMT+3 — overlaps EU & US-East",
-    ],
-  },
 };
 
 export const footer = {
   left: "© 2026 Omar Derbala — derbalajr.com",
-  venture: { label: "CTO & Partner, Giantrex", url: "https://giantrex.net/" },
   right: "Cairo, Egypt · GMT+3",
+};
+
+// Status labels stay in English in both locales.
+const status: Record<Status, string> = {
+  holding: "HOLDING",
+  "in-progress": "IN PROGRESS",
+  "handed-over": "HANDED OVER",
+  offline: "OFFLINE",
 };
 
 // Strings that live in component chrome rather than in a section.
 export const ui = {
   nav: {
     brand: "Omar Derbala",
-    talk: "Let’s talk",
     openMenu: "Open menu",
     closeMenu: "Close menu",
     siteMenu: "Site menu",
@@ -603,8 +660,21 @@ export const ui = {
     switchLang: "ar",
     switchHref: "/ar",
   },
-  readMore: "Read more",
-  showLess: "Show less",
+  status,
+  caseStudy: {
+    failure: "The failure it prevents",
+    constraints: "Constraints",
+    howItHolds: "How it holds",
+    hardParts: "The hard parts",
+    results: "Results",
+    stack: "Stack",
+    next: "Next case study",
+    previous: "Previous case study",
+    home: "Back to home",
+    role: "Role",
+    period: "Period",
+    links: "Links",
+  },
   readArticle: "Read the write-up",
   newTab: "(opens in new tab)",
   notFound: {
@@ -623,8 +693,6 @@ export const meta = {
   ogTitle: "Omar Derbala — CTO & Partner at Giantrex",
   ogDescription:
     "CTO and partner at Giantrex, and a senior software engineer. Enterprise ERP, CRM, booking and commerce platforms.",
-  ogImage: "/og.jpg",
-  ogAlt: "Omar Derbala — CTO & Partner, Giantrex · Software Engineer",
   twitterDescription:
     "I build the systems companies run on, from the data model to the interface.",
   siteName: "Omar Derbala — Portfolio",

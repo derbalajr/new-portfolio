@@ -1,44 +1,48 @@
-import Nav from "@/components/Nav";
-import Hero from "@/components/Hero";
-import Ticker from "@/components/Ticker";
-import About from "@/components/About";
-import Giantrex from "@/components/Giantrex";
-import Projects from "@/components/Projects";
-import Skills from "@/components/Skills";
-import Experience from "@/components/Experience";
-import Testimonials from "@/components/Testimonials";
-import Contact from "@/components/Contact";
-import Footer from "@/components/Footer";
-import MobileCta from "@/components/MobileCta";
 import { getContent, type Locale } from "@/data";
+import { Nav } from "./site/Nav";
+import { Footer } from "./site/Footer";
+import { Hero } from "./home/Hero";
+import { ProofStrip } from "./home/ProofStrip";
+import { Systems } from "./home/Systems";
+import { HowIWork } from "./home/HowIWork";
+import { Experience } from "./home/Experience";
+import { Writing } from "./home/Writing";
+import type { Article } from "@/lib/writing";
+import { References } from "./home/References";
+import { Talk } from "./home/Talk";
+import { Reveal } from "./home/Reveal";
+import { SkipLink } from "./site/SkipLink";
+import "./home/poster.css";
 
-export default function Home({ locale }: { locale: Locale }) {
+/** `articles`: Omar's Giantrex blog posts, fetched by the page (see lib/writing.ts). */
+export default function Home({ locale, articles = [] }: { locale: Locale; articles?: Article[] }) {
   const c = getContent(locale);
-
-  // Client components get only the slices they render, so the RSC payload
-  // doesn't carry the whole dictionary once per island.
+  const newTab = c.ui.newTab;
   return (
-    <div className="relative min-h-screen bg-bg">
-      <Nav items={c.navItems} ui={c.ui} contact={c.contact} />
-      <Hero hero={c.heroData} />
-      <Ticker items={c.ticker} />
-      {/* About, Giantrex, Work, Stack and Path share one padded container.
-          References and Contact sit outside it — they bleed to the viewport
-          edge. */}
-      <main className="relative z-[1] mx-auto max-w-[1400px] px-5 md:px-10">
-        <About about={c.about} stats={c.stats} />
-        <Giantrex giantrex={c.giantrex} projects={c.projects} ui={c.ui} />
-        <Projects work={c.work} projects={c.projects} ui={c.ui} />
-        <Skills section={c.skillsSection} skills={c.skills} />
-        <Experience section={c.experience} roles={c.roles} ui={c.ui} />
-      </main>
-      <Testimonials
-        section={c.testimonialsSection}
-        testimonials={c.testimonials}
+    <div className="poster text-[17px] leading-[1.55]">
+      <SkipLink locale={locale} />
+      <Nav
+        items={c.nav.items}
+        cta={c.nav.cta}
+        ui={c.ui.nav}
+        home={locale === "ar" ? "/ar" : "/"}
       />
-      <Contact contact={c.contact} />
-      <Footer footer={c.footer} ui={c.ui} />
-      <MobileCta contact={c.contact} />
+      <main id="main">
+        <Hero hero={c.hero} />
+        <ProofStrip proof={c.proof} />
+        <Systems locale={locale} systems={c.systems} ui={c.ui} giantrex={c.talk.giantrexLink} />
+        <HowIWork howIWork={c.howIWork} newTab={newTab} />
+        <Writing locale={locale} writing={c.writing} articles={articles} newTab={newTab} />
+        <Experience experience={c.experience} roles={c.roles} newTab={newTab} />
+        <References
+          locale={locale}
+          section={c.testimonialsSection}
+          testimonials={c.testimonials}
+        />
+        <Talk talk={c.talk} newTab={newTab} />
+      </main>
+      <Footer contact={c.contact} footer={c.footer} newTab={newTab} />
+      <Reveal />
     </div>
   );
 }

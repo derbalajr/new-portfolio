@@ -1,30 +1,24 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/data";
+import { caseStudySlugs } from "@/data/selectors";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = SITE_URL;
-  // Each language lists the other as an alternate, so search engines treat
-  // them as one page in two languages rather than duplicates.
-  const languages = {
-    en: baseUrl,
-    ar: `${baseUrl}/ar`,
-    "x-default": baseUrl,
+  const lastModified = new Date();
+  // Each page is listed once per language, and each copy names both as
+  // alternates, so search engines treat them as one page in two languages
+  // rather than duplicates.
+  const pair = (path: string, priority: number): MetadataRoute.Sitemap => {
+    const en = `${SITE_URL}${path}`;
+    const ar = `${SITE_URL}/ar${path}`;
+    const languages = { en, ar, "x-default": en };
+    return [
+      { url: en, lastModified, changeFrequency: "monthly", priority, alternates: { languages } },
+      { url: ar, lastModified, changeFrequency: "monthly", priority: priority - 0.1, alternates: { languages } },
+    ];
   };
 
   return [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 1,
-      alternates: { languages },
-    },
-    {
-      url: `${baseUrl}/ar`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.9,
-      alternates: { languages },
-    },
+    ...pair("", 1),
+    ...caseStudySlugs().flatMap((slug) => pair(`/work/${slug}`, 0.8)),
   ];
 }

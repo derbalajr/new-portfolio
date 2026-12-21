@@ -7,8 +7,10 @@ const nextConfig = {
   },
   images: {
     formats: ["image/webp", "image/avif"],
-    dangerouslyAllowSVG: true,
-    minimumCacheTTL: 60,
+    // Remote featured images have UUID names and never change.
+    minimumCacheTTL: 86400,
+    // Featured images of the Giantrex blog posts in the Writing section.
+    remotePatterns: [{ protocol: "https", hostname: "api.giantrex.net", pathname: "/storage/**" }],
   },
   compress: true,
   poweredByHeader: false,
@@ -22,7 +24,14 @@ const nextConfig = {
       { source: "/omar.webp", destination: "/omar-derbala-headshot.webp", permanent: true },
       { source: "/omar-derbala.webp", destination: "/omar-derbala-headshot.webp", permanent: true },
       { source: "/omar-derbala-portrait.webp", destination: "/omar-derbala-headshot.webp", permanent: true },
-      { source: "/og.webp", destination: "/og.jpg", permanent: true },
+      // /og.webp is not redirected: og.jpg is gone and the generated card's
+      // URL carries a build hash, so there is no stable target. It 404s.
+      // External profiles still link the old CV file name.
+      {
+        source: "/Omar_Derbala_Senior_Software_Engineer.pdf",
+        destination: "/Omar_Derbala_CV.pdf",
+        permanent: true,
+      },
     ];
   },
   async headers() {

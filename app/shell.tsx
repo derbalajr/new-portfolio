@@ -1,9 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import {
-  Space_Grotesk,
-  Manrope,
+  Archivo,
   JetBrains_Mono,
-  Alexandria,
   IBM_Plex_Sans_Arabic,
 } from "next/font/google";
 import { getContent, dir, SITE_URL, type Locale } from "@/data";
@@ -13,19 +11,14 @@ import "./globals.css";
 // app/(ar)/layout.tsx for /ar. Each needs its own <html lang dir>, which is
 // why this is two root layouts rather than one.
 
-// Weight 400 is omitted: every font-display usage in the codebase pairs with
-// font-medium, font-semibold or font-bold, so 400 was a file nobody rendered.
-const display = Space_Grotesk({
+// One variable Archivo serves both roles: headlines set it at font-stretch
+// 125% and 700-800, body copy at normal width 400-500. --font-display is the
+// only variable it exposes; --ff-sans in app/globals.css points at it too.
+const display = Archivo({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: "variable",
+  axes: ["wdth"],
   variable: "--font-display",
-  display: "swap",
-});
-
-const sans = Manrope({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-sans",
   display: "swap",
 });
 
@@ -36,24 +29,18 @@ const mono = JetBrains_Mono({
   display: "swap",
 });
 
-// Arabic pages lead their font stacks with these (see the --ff-* variables
-// in app/globals.css). Arabic subset only, so Latin text falls through to the
-// Latin faces, and no adjusted fallback: that fallback is Arial with no
-// unicode-range, which would catch the Latin text first. Not preloaded, since
-// English pages never use them.
+// Arabic pages: IBM Plex Sans Arabic for text (open counters that hold up at
+// 13px, the same engineered tone as the mono); the heading face, Noto Kufi
+// Arabic, is declared in app/(ar)/layout.tsx so that only Arabic pages load
+// and preload it. Plex is not preloaded: both root layouts share this module,
+// and English pages only use it for the one word "العربية". No next/font
+// adjusted fallback: that is Arial with no unicode-range, which would catch
+// the Latin text first (and next/font 16 still appends it to the --font-*
+// variable), so the Arabic stacks in app/globals.css use the bare family
+// names set below, followed by size-adjusted Arabic-only fallbacks.
 //
-// Alexandria for display: geometric like Space Grotesk, and drawn by an
-// Egyptian designer. IBM Plex Sans Arabic for text: open counters that hold
-// up at 13px, and the same engineered tone as the mono.
-const displayAr = Alexandria({
-  subsets: ["arabic"],
-  weight: ["500", "600", "700"],
-  variable: "--font-display-ar",
-  display: "swap",
-  preload: false,
-  adjustFontFallback: false,
-});
-
+// Weights are the ones the CSS asks for on Arabic pages: 400 (body), 500
+// (nav, font-medium), 600 (font-semibold) and 700 (font-bold).
 const sansAr = IBM_Plex_Sans_Arabic({
   subsets: ["arabic"],
   weight: ["400", "500", "600", "700"],
@@ -62,6 +49,10 @@ const sansAr = IBM_Plex_Sans_Arabic({
   preload: false,
   adjustFontFallback: false,
 });
+
+/** A next/font family without the Arial fallback next/font appends to it. */
+export const bareFamily = (f: { style: { fontFamily: string } }) =>
+  f.style.fontFamily.split(",")[0].trim();
 
 export function buildMetadata(locale: Locale): Metadata {
   const m = getContent(locale).meta;
@@ -128,21 +119,12 @@ export function buildMetadata(locale: Locale): Metadata {
       title: m.ogTitle,
       description: m.ogDescription,
       siteName: m.siteName,
-      images: [
-        {
-          url: m.ogImage,
-          width: 1200,
-          height: 630,
-          alt: m.ogAlt,
-          type: "image/jpeg",
-        },
-      ],
+      // The image itself comes from the opengraph-image.tsx file convention.
     },
     twitter: {
       card: "summary_large_image",
       title: m.ogTitle,
       description: m.twitterDescription,
-      images: [m.ogImage],
     },
     alternates: {
       canonical: m.url,
@@ -162,7 +144,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#05070c",
+  themeColor: "#0A0A0A",
 };
 
 // JSON-LD structured data
@@ -180,7 +162,7 @@ const personSchema = {
   image: `${SITE_URL}/omar-derbala-headshot.webp`,
   email: "derbalajr@gmail.com",
   telephone: "+201111293179",
-  jobTitle: ["CTO & Partner", "Senior Full Stack Engineer"],
+  jobTitle: ["CTO & Partner", "Senior Software Engineer"],
   hasOccupation: [
     {
       "@type": "Occupation",
@@ -243,13 +225,10 @@ const personSchema = {
     "Shopify",
     "Stripe",
   ],
-  sameAs: [
-    "https://www.linkedin.com/in/derbalajr/",
-    "https://github.com/derbalajr",
-    "https://gitlab.com/derbalajr",
-    "https://www.upwork.com/freelancers/derbalajr",
-    "https://dev.to/derbalajr",
-  ],
+  // Every public profile the site links, minus email and WhatsApp.
+  sameAs: getContent("en")
+    .contact.socials.map((s) => s.url)
+    .filter((url) => !url.startsWith("mailto:") && !url.includes("wa.me")),
   // description is filled in per language by RootShell.
 };
 
@@ -289,9 +268,15 @@ const profilePageSchema = {
 
 export function RootShell({
   locale,
+  fontClassName = "",
+  fontVars = {},
   children,
 }: Readonly<{
   locale: Locale;
+  /** Extra next/font variable classes from the layout (the Arabic heading face). */
+  fontClassName?: string;
+  /** Extra CSS custom properties from the layout (bare font family names). */
+  fontVars?: Record<string, string>;
   children: React.ReactNode;
 }>) {
   const c = getContent(locale);
@@ -302,17 +287,22 @@ export function RootShell({
     "@context": "https://schema.org",
     "@type": "ItemList",
     "@id": `${m.url}/#work`,
-    name: c.work.heading,
+    name: c.systems.heading,
     itemListElement: c.projects.map((p, i) => ({
       "@type": "ListItem",
       position: i + 1,
       item: {
         "@type": "CreativeWork",
         name: p.name,
-        description: p.description,
-        ...(p.link ? { url: p.link } : {}),
+        description: p.oneLine,
+        // The live site where there is one, else the case study's own page.
+        ...(p.link?.href.startsWith("http")
+          ? { url: p.link.href }
+          : p.caseStudy
+            ? { url: `${m.url}/work/${p.slug}` }
+            : {}),
         creator: { "@id": `${SITE_URL}/#person` },
-        ...(p.venture
+        ...(p.venture === "Giantrex"
           ? { producer: { "@id": "https://giantrex.net/#organization" } }
           : {}),
         keywords: p.stack.join(", "),
@@ -358,7 +348,14 @@ export function RootShell({
     <html
       lang={locale}
       dir={dir[locale]}
-      className={`${display.variable} ${sans.variable} ${mono.variable} ${displayAr.variable} ${sansAr.variable}`}
+      className={`${display.variable} ${mono.variable} ${sansAr.variable} ${fontClassName}`.trim()}
+      style={
+        {
+          "--font-latin": bareFamily(display),
+          "--font-plex": bareFamily(sansAr),
+          ...fontVars,
+        } as React.CSSProperties
+      }
     >
       <head>
         {/* Google shows the favicon beside results and wants a multiple of
