@@ -334,3 +334,9 @@ describe("Let’s talk", () => {
     expect(section.textContent).not.toMatch(/متاح|على مراحل/);
   });
 });
+
+it("lists AuraKore ERP under Also built, linked", () => {
+  render(<Home locale="en" />);
+  const row = screen.getByTestId("project-aurakore-erp");
+  expect(within(row).getByRole("link")).toHaveAttribute("href", "https://aurakore.ai/erp");
+});

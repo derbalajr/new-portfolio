@@ -18,7 +18,7 @@ export async function GET() {
     .map((p) => {
       const link = p.link?.href.startsWith("http") ? ` — ${p.link.href}` : "";
       const article = p.article ? `\n\nWrite-up: [${p.article.title}](${p.article.url})` : "";
-      return `### ${p.name}${link}\n${p.oneLine} ${p.role}, ${p.period}.\n\nStack: ${p.stack.join(", ")}.${article}`;
+      return `### ${p.name}${link}\n${p.oneLine} ${p.role}, ${p.period}.${p.stack.length ? `\n\nStack: ${p.stack.join(", ")}.` : ""}${article}`;
     })
     .join("\n\n");
 

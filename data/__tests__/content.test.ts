@@ -61,7 +61,7 @@ describe.each(mods)("%s projects", (_, mod) => {
 
   it("supporting and craft tiers hold the right projects", () => {
     const slugs = (t: string) => mod.projects.filter((p) => p.tier === t).map((p) => p.slug);
-    expect(slugs("supporting")).toEqual(["giantrex-erp", "akaza-education", "blue-banana"]);
+    expect(slugs("supporting")).toEqual(["giantrex-erp", "akaza-education", "aurakore-erp", "blue-banana"]);
     expect(slugs("craft")).toEqual(["tiba", "refaq", "klangwelt", "welhof", "egyptian-customs"]);
   });
 
@@ -180,5 +180,18 @@ describe("Delecato", () => {
     expect(enP.caseStudy!.howItHolds.body[0]).toMatch(/^I built the shop itself on Shopify/);
     expect(arP.caseStudy!.howItHolds.body[0]).toMatch(/^بنيتُ المتجر نفسه على Shopify/);
     expect(JSON.stringify(enP)).not.toMatch(/back office/i);
+  });
+});
+
+describe("AuraKore ERP", () => {
+  it("is listed in both languages, linked to the ERP page, as an Upwork contract", () => {
+    for (const data of [en, ar]) {
+      const p = data.projects.find((x) => x.slug === "aurakore-erp")!;
+      expect(p).toBeDefined();
+      expect(p.name).toBe("AuraKore ERP");
+      expect(p.link).toMatchObject({ href: "https://aurakore.ai/erp", label: "aurakore.ai" });
+      expect(p.venture).toBeUndefined();
+      expect(p.role).toMatch(/Upwork/);
+    }
   });
 });
