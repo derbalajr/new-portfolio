@@ -226,6 +226,19 @@ for (const path of ["/", "/ar"]) {
     expect(portrait!.y).toBeLessThanOrEqual(80);
     expect(cta!.y + cta!.height).toBeLessThanOrEqual(844);
   });
+
+  // iPhone Pro Max with Safari's bars: the shortest first screen we design for.
+  test(`${path}: the mobile portrait shows the whole face, never a wide strip @mobile`, async ({ page }) => {
+    await page.setViewportSize({ width: 430, height: 740 });
+    await page.goto(path);
+    const frame = await page.getByTestId("hero-portrait-frame").boundingBox();
+    // A portrait-shaped frame keeps the head-to-beard crop whatever height is left.
+    expect(frame!.width).toBeLessThanOrEqual(frame!.height);
+    expect(frame!.height).toBeGreaterThanOrEqual(220);
+    // The photo's dark backdrop blends into the page: no darker oval behind the head.
+    const img = page.locator("[data-testid='hero-portrait-frame'] img");
+    expect(await img.evaluate((el) => getComputedStyle(el).mixBlendMode)).toBe("lighten");
+  });
 }
 
 // The Writing section, from the committed snapshot (WRITING_SOURCE=snapshot

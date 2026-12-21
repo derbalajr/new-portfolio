@@ -93,6 +93,9 @@ html[lang="ar"] .poster-line {
 /* Portrait: grayscale, hard contrast, faded out at the edges. */
 .poster-portrait {
   filter: grayscale(1) contrast(1.35) brightness(0.8);
+  /* The studio backdrop goes darker than the page's #0A0A0A; lighten lets
+     the page show through it, so no darker oval sits behind the head. */
+  mix-blend-mode: lighten;
   -webkit-mask-image: radial-gradient(ellipse 70% 75% at 52% 40%, #000 52%, transparent 80%);
   mask-image: radial-gradient(ellipse 70% 75% at 52% 40%, #000 52%, transparent 80%);
 }
