@@ -124,7 +124,18 @@ describe("Home (en)", () => {
     const erp = screen.getByTestId("project-giantrex-erp");
     expect(within(erp).getByRole("link")).toHaveAttribute("href", "https://erp.giantrex.net/");
     expect(within(screen.getByTestId("project-blue-banana")).queryByRole("link")).toBeNull();
-    expect(within(screen.getByTestId("project-akaza-education")).queryByRole("link")).toBeNull();
+    expect(within(screen.getByTestId("project-akaza-education")).getByRole("link")).toHaveAttribute(
+      "href",
+      "https://www.akaza-education.de/en",
+    );
+  });
+
+  it("links AKAZA Education's Arabic site on /ar", () => {
+    render(<Home locale="ar" />);
+    expect(within(screen.getByTestId("project-akaza-education")).getByRole("link")).toHaveAttribute(
+      "href",
+      "https://www.akaza-education.de/ar",
+    );
   });
 
   it("links Tiba, and marks linked names as links: signal arrow and new-tab note", () => {

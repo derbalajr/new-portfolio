@@ -328,7 +328,7 @@ export const projects: Project[] = [
     role: "المدير التقني · Giantrex",
     period: "2026",
     stack: ["Laravel", "PostgreSQL", "Next.js", "Stripe"],
-    private: true,
+    link: { href: "https://www.akaza-education.de/ar", label: "akaza-education.de" },
     venture: "Giantrex",
   },
   {
