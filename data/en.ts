@@ -440,7 +440,7 @@ export const cv = {
 
 export const talk = {
   heading: "Let’s talk",
-  body: "Open to senior backend and full-stack roles, remote or relocating. Product builds run through Giantrex, and scoped work by milestone on Upwork.",
+  body: "I take on senior roles and builds where the money or the operations can’t break. Tell me what you’re working on.",
   email: { text: "derbalajr@gmail.com", link: "mailto:derbalajr@gmail.com" },
   cv: { text: "Download CV", link: "/Omar_Derbala_CV.pdf", hrefLang: "en" },
   linkedin: { text: "LinkedIn", link: "https://www.linkedin.com/in/derbalajr/" },

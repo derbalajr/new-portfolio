@@ -438,7 +438,7 @@ export const cv = {
 
 export const talk = {
   heading: "لنتحدث",
-  body: "متاح لأدوار هندسية عليا في الواجهة الخلفية وfull-stack، عن بُعد أو مع الانتقال. المنتجات تُبنى عبر Giantrex، والأعمال محددة النطاق على مراحل عبر Upwork.",
+  body: "أتولّى أدوارًا هندسية عليا ومشاريع لا يحتمل فيها المال أو التشغيل أي خطأ. أخبرني بما تعمل عليه.",
   email: { text: "derbalajr@gmail.com", link: "mailto:derbalajr@gmail.com" },
   cv: { text: "تنزيل السيرة الذاتية", link: "/Omar_Derbala_CV.pdf", hrefLang: "en" },
   linkedin: { text: "LinkedIn", link: "https://www.linkedin.com/in/derbalajr/" },

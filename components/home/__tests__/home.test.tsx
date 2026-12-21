@@ -314,3 +314,23 @@ describe("Home accessibility", () => {
     expect(h1.querySelector('[aria-hidden="true"]')).toHaveTextContent("Can’t");
   });
 });
+
+describe("Let’s talk", () => {
+  it("says what Omar takes on, not a list of channels", () => {
+    render(<Home locale="en" />);
+    const section = document.getElementById("contact")!;
+    expect(section).toHaveTextContent(
+      "I take on senior roles and builds where the money or the operations can’t break. Tell me what you’re working on.",
+    );
+    expect(section.textContent).not.toMatch(/Open to|milestone|Product builds/);
+  });
+
+  it("says it in Arabic on /ar", () => {
+    render(<Home locale="ar" />);
+    const section = document.getElementById("contact")!;
+    expect(section).toHaveTextContent(
+      "أتولّى أدوارًا هندسية عليا ومشاريع لا يحتمل فيها المال أو التشغيل أي خطأ. أخبرني بما تعمل عليه.",
+    );
+    expect(section.textContent).not.toMatch(/متاح|على مراحل/);
+  });
+});
