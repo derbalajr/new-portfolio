@@ -72,7 +72,7 @@ export function Cv() {
           <div key={`${r.company}-${r.title}`} className="cv-entry">
             <div className="cv-entry-head">
               <h3>
-                {r.title} <span className="cv-at">· {r.company}</span>
+                {r.title} <span className="cv-at">· {r.company}{r.company === "Upwork" ? ` — ${r.summary}` : ""}</span>
               </h3>
               <span className="cv-meta">{r.period}</span>
             </div>

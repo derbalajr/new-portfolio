@@ -22,6 +22,15 @@ describe("<Cv />", () => {
     expect(container.textContent).not.toMatch(/\+20|201111293179|wa\.me/);
   });
 
+  it("shows the Upwork standing on the freelance role line, once", () => {
+    const { container } = render(<Cv />);
+    const line = Array.from(container.querySelectorAll(".cv-at")).find((el) =>
+      el.textContent?.includes("Upwork"),
+    )!;
+    expect(line).toHaveTextContent("Upwork — Top Rated, 100% Job Success");
+    expect(line.textContent!.match(/Top Rated/g)).toHaveLength(1);
+  });
+
   it("lists every role title", () => {
     render(<Cv />);
     for (const r of en.roles) {

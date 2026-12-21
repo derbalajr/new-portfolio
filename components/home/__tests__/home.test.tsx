@@ -188,6 +188,18 @@ describe("Home (en)", () => {
 });
 
 describe("Home (ar)", () => {
+  it("isolates each name in the Also built runs, separators outside", () => {
+    render(<Home locale="ar" />);
+    const items = getContent("ar").projects.filter((p) => p.tier !== "lead");
+    for (const p of items) {
+      const li = screen.getByTestId(`project-${p.slug}`);
+      const bdi = li.querySelector("bdi")!;
+      expect(bdi, p.slug).not.toBeNull();
+      expect(bdi.textContent).toContain(p.name);
+      expect(bdi.textContent).not.toContain("/");
+    }
+  });
+
   it("has one h1 named by the Arabic headline", () => {
     render(<Home locale="ar" />);
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);

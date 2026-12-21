@@ -119,11 +119,13 @@ export function CaseStudyPage({ locale, slug }: { locale: Locale; slug: string }
             </dl>
           </div>
 
+          {/* No card: the header's hairline sits above it, its own below, like every
+              section here. The label is signal, as on the home project block. */}
           {cs.myPart ? (
             <section
               data-testid="my-part"
               aria-labelledby="my-part-heading"
-              className="my-12 border-s-4 border-signal bg-[#141414] p-6 md:p-8"
+              className="border-b border-line py-12"
             >
               <h2 id="my-part-heading" className="m-0 text-xl font-semibold text-signal">
                 {content.systems.myPartLabel}
