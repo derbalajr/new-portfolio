@@ -6,13 +6,16 @@ import { ProofStrip } from "./home/ProofStrip";
 import { Systems } from "./home/Systems";
 import { HowIWork } from "./home/HowIWork";
 import { Experience } from "./home/Experience";
+import { Writing } from "./home/Writing";
+import type { Article } from "@/lib/writing";
 import { References } from "./home/References";
 import { Talk } from "./home/Talk";
 import { Reveal } from "./home/Reveal";
 import { SkipLink } from "./site/SkipLink";
 import "./home/poster.css";
 
-export default function Home({ locale }: { locale: Locale }) {
+/** `articles`: Omar's Giantrex blog posts, fetched by the page (see lib/writing.ts). */
+export default function Home({ locale, articles = [] }: { locale: Locale; articles?: Article[] }) {
   const c = getContent(locale);
   const newTab = c.ui.newTab;
   return (
@@ -29,6 +32,7 @@ export default function Home({ locale }: { locale: Locale }) {
         <ProofStrip proof={c.proof} />
         <Systems locale={locale} systems={c.systems} ui={c.ui} giantrex={c.talk.giantrexLink} />
         <HowIWork howIWork={c.howIWork} newTab={newTab} />
+        <Writing locale={locale} writing={c.writing} articles={articles} newTab={newTab} />
         <Experience experience={c.experience} roles={c.roles} newTab={newTab} />
         <References
           locale={locale}

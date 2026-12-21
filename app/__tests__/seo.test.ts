@@ -31,7 +31,7 @@ describe("sitemap", () => {
 
 describe("llms.txt", () => {
   it("names every lead project, the employer, the CV and each case study page", async () => {
-    const text = await GET().text();
+    const text = await (await GET()).text();
     for (const p of projectsByTier("en", "lead")) {
       expect(text).toContain(p.name);
       expect(text).toContain(`${SITE_URL}/work/${p.slug}`);
@@ -41,7 +41,7 @@ describe("llms.txt", () => {
   });
 
   it("has no banned strings and no email or WhatsApp links", async () => {
-    const text = await GET().text();
+    const text = await (await GET()).text();
     for (const re of BANNED) expect(text).not.toMatch(re);
     expect(text).not.toMatch(/mailto:|wa\.me/);
   });

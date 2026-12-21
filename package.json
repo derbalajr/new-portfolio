@@ -14,7 +14,8 @@
     "test": "vitest run",
     "e2e": "playwright test",
     "brand:export": "tsx scripts/brand/export.mts",
-    "cv:render": "tsx scripts/cv/render.mts"
+    "cv:render": "tsx scripts/cv/render.mts",
+    "writing:snapshot": "tsx scripts/writing/snapshot.mts"
   },
   "dependencies": {
     "@sentry/nextjs": "^10.46.0",

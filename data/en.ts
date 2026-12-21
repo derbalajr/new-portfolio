@@ -462,6 +462,13 @@ export const howIWork = {
   },
 };
 
+export const writing = {
+  heading: "Writing",
+  sub: "Notes from building software, published on the Giantrex blog.",
+  /** First part of each article's meta line. */
+  source: "Giantrex blog",
+};
+
 export const experience = {
   heading: "Experience",
   sub: "The full detail is in the CV.",

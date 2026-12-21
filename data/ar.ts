@@ -460,6 +460,13 @@ export const howIWork = {
   },
 };
 
+export const writing = {
+  heading: "مقالات",
+  sub: "ملاحظات من بناء البرمجيات، منشورة على مدونة Giantrex.",
+  /** أول جزء من سطر بيانات كل مقال. */
+  source: "مدونة Giantrex",
+};
+
 export const experience = {
   heading: "الخبرة",
   sub: "التفاصيل الكاملة في السيرة الذاتية.",

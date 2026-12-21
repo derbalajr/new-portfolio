@@ -34,5 +34,7 @@ export default defineConfig({
     url: BASE_URL,
     timeout: 300_000,
     reuseExistingServer: false,
+    // The Writing section reads the committed snapshot, not the live API.
+    env: { WRITING_SOURCE: "snapshot" },
   },
 });

@@ -171,3 +171,38 @@ html.poster-js .poster-rv:not(.is-in) {
 .poster-arrow {
   font-family: system-ui, sans-serif;
 }
+
+/* Writing rows: the article image sits in grayscale like the portrait and
+   takes its colour on hover or keyboard focus; the title gets the signal
+   underline and the arrow nudges along its own diagonal. */
+.poster-post-img {
+  filter: grayscale(1) contrast(1.1);
+  transition: filter 0.5s;
+}
+.poster-post:hover .poster-post-img,
+.poster-post:focus-visible .poster-post-img {
+  filter: none;
+}
+.poster-post-title {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.12em;
+  transition: text-decoration-color 0.3s;
+}
+.poster-post:hover .poster-post-title,
+.poster-post:focus-visible .poster-post-title {
+  text-decoration-color: #ffc81e;
+}
+.poster-post-arrow {
+  display: inline-block;
+  transition: transform 0.3s;
+}
+.poster-post:hover .poster-post-arrow,
+.poster-post:focus-visible .poster-post-arrow {
+  transform: translate(3px, -3px);
+}
+[dir="rtl"] .poster-post:hover .poster-post-arrow,
+[dir="rtl"] .poster-post:focus-visible .poster-post-arrow {
+  transform: translate(-3px, -3px) scaleX(-1);
+}

@@ -227,3 +227,56 @@ for (const path of ["/", "/ar"]) {
     expect(cta!.y + cta!.height).toBeLessThanOrEqual(844);
   });
 }
+
+// The Writing section, from the committed snapshot (WRITING_SOURCE=snapshot
+// in playwright.config.ts).
+const WRITING = [
+  { path: "/", heading: "Writing", href: "https://giantrex.net/software/blog/chatbot-losing-customers" },
+  { path: "/ar", heading: "مقالات", href: "https://giantrex.net/ar/software/blog/chatbot-losing-customers" },
+];
+
+for (const { path, heading, href } of WRITING) {
+  test(`${path}: Writing lists the Giantrex articles, between How I work and Experience`, async ({ page }) => {
+    await page.goto(path);
+    const section = page.locator("#writing");
+    await section.scrollIntoViewIfNeeded();
+    await expect(section.getByRole("heading", { level: 2, name: heading })).toBeVisible();
+    const link = section.locator(`a[href="${href}"]`);
+    await expect(link).toHaveCount(1);
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute("target", "_blank");
+    const order = await page.evaluate(() =>
+      Array.from(document.querySelectorAll("main > section[id]")).map((s) => s.id),
+    );
+    expect(order.indexOf("writing")).toBe(order.indexOf("how-i-work") + 1);
+    expect(order.indexOf("experience")).toBe(order.indexOf("writing") + 1);
+  });
+
+  for (const width of [320, 390]) {
+    test(`${path}: Writing fits at ${width}px, image above text @mobile`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto(path);
+      const row = page.locator("#writing a.poster-post").first();
+      await row.scrollIntoViewIfNeeded();
+      const { scroll, offenders, imgBottom, titleTop } = await page.evaluate((w) => {
+        const out: string[] = [];
+        for (const el of Array.from(document.querySelectorAll("#writing *"))) {
+          const r = el.getBoundingClientRect();
+          if (r.width <= 1 && r.height <= 1) continue;
+          if (r.right > w + 1 || r.left < -1) out.push(el.tagName);
+        }
+        const img = document.querySelector("#writing img")!.getBoundingClientRect();
+        const title = document.querySelector("#writing h3")!.getBoundingClientRect();
+        return {
+          scroll: document.documentElement.scrollWidth,
+          offenders: out,
+          imgBottom: img.bottom,
+          titleTop: title.top,
+        };
+      }, width);
+      expect(scroll).toBeLessThanOrEqual(width);
+      expect(offenders).toEqual([]);
+      expect(imgBottom).toBeLessThanOrEqual(titleTop);
+    });
+  }
+}

@@ -1,12 +1,15 @@
 import { getContent, SITE_URL } from "@/data";
 import { projectsByTier } from "@/data/selectors";
+import { getArticles } from "@/lib/writing";
 
 // llms.txt (llmstxt.org): a plain-markdown summary for language models and
 // AI answer engines. Not a ranking signal any engine has confirmed, so it is
 // kept cheap: generated from the same data as the page, so it can't drift.
 export const dynamic = "force-static";
+// The Giantrex blog posts are re-read once a day, as on the home page.
+export const revalidate = 86400;
 
-export function GET() {
+export async function GET() {
   const c = getContent("en");
   const hero = c.hero;
   const giantrexHref = c.talk.giantrexLink;
@@ -29,10 +32,15 @@ export function GET() {
     .map((r) => `- **${r.title}**, ${r.company} (${r.period}). ${r.description}`)
     .join("\n");
 
-  const writing = c.projects
-    .filter((p) => p.article)
-    .map((p) => `- [${p.article!.title}](${p.article!.url}), about ${p.name}`)
-    .join("\n");
+  const posts = (await getArticles("en")).map(
+    (a) => `- [${a.title}](${a.url}), on the Giantrex blog: ${a.excerpt}`,
+  );
+  const writing = [
+    ...posts,
+    ...c.projects
+      .filter((p) => p.article)
+      .map((p) => `- [${p.article!.title}](${p.article!.url}), about ${p.name}`),
+  ].join("\n");
 
   const skills = c.skills
     .map((g) => `- ${g.title}: ${g.items.join(", ")}`)

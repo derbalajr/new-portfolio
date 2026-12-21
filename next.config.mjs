@@ -9,6 +9,8 @@ const nextConfig = {
     formats: ["image/webp", "image/avif"],
     dangerouslyAllowSVG: true,
     minimumCacheTTL: 60,
+    // Featured images of the Giantrex blog posts in the Writing section.
+    remotePatterns: [{ protocol: "https", hostname: "api.giantrex.net", pathname: "/storage/**" }],
   },
   compress: true,
   poweredByHeader: false,

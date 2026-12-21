@@ -1,0 +1,68 @@
+{
+  "en": [
+    {
+      "id": 6,
+      "title": "Your chatbot is quietly losing you customers. Here's how.",
+      "slug": "chatbot-losing-customers",
+      "excerpt": "One message, three bots, three ways to lose a customer. Why people give up on chatbots, what a connected AI assistant does differently, and five questions to test your own bot.",
+      "published_at": "2026-12-17T14:42:00.000000Z",
+      "reading_time": 6,
+      "featured_image": "https://api.giantrex.net/storage/146/e8c934aa-f65d-42af-9385-aca48f5a22ce.png",
+      "featured_image_alt": "A poll asks “Would you try a chatbot again after a bad experience?” and 27% say yes, above three happy faces and eight angry ones. Beside it, a support bot repeats the same menu to a customer who was charged twice.",
+      "author": {
+        "id": 3,
+        "name": "Omar Derbala"
+      },
+      "categories": [
+        {
+          "name": "Guides",
+          "slug": "guides"
+        },
+        {
+          "name": "AI and automation",
+          "slug": "ai-and-automation"
+        }
+      ],
+      "division": "software",
+      "translated_locales": [
+        "en",
+        "de",
+        "ar"
+      ],
+      "fallback": false
+    }
+  ],
+  "ar": [
+    {
+      "id": 6,
+      "title": "الشات بوت في شركتك يُفقدك عملاءك دون أن تشعر",
+      "slug": "chatbot-losing-customers",
+      "excerpt": "رسالة واحدة، وثلاثة بوتات، وثلاث طرق لخسارة عميل. لماذا ينسحب الناس من المحادثة مع الشات بوت، وما الذي يميّز المساعد الذكي المرتبط بأنظمتك، مع خمسة أسئلة تختبر بها البوت لديك.",
+      "published_at": "2026-12-17T14:42:00.000000Z",
+      "reading_time": 6,
+      "featured_image": "https://api.giantrex.net/storage/147/e14fac7d-167b-41f3-bbc6-a5dfe27a24d4.png",
+      "featured_image_alt": "استطلاع يسأل «هل تستخدم الشات بوت من جديد بعد تجربة سيئة؟» ويجيب 27% بنعم، وتحته ثلاثة وجوه راضية وثمانية غاضبة. وإلى جانبه بوت خدمة عملاء يكرر القائمة نفسها على عميل خُصم مبلغ طلبه مرتين.",
+      "author": {
+        "id": 3,
+        "name": "عمر دربالة"
+      },
+      "categories": [
+        {
+          "name": "دليلك التقني",
+          "slug": "guides"
+        },
+        {
+          "name": "الذكاء الاصطناعي والأتمتة",
+          "slug": "ai-and-automation"
+        }
+      ],
+      "division": "software",
+      "translated_locales": [
+        "en",
+        "de",
+        "ar"
+      ],
+      "fallback": false
+    }
+  ]
+}
