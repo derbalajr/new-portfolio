@@ -351,6 +351,7 @@ export const projects: Project[] = [
     role: "المهندس الوحيد",
     period: "أكتوبر 2026 — حتى الآن",
     stack: ["Next.js", "Cloudflare"],
+    link: { href: "https://www.tibagrosshandel.com/ar", label: "tibagrosshandel.com" },
   },
   {
     slug: "refaq",

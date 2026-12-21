@@ -206,3 +206,21 @@ html.poster-js .poster-rv:not(.is-in) {
 [dir="rtl"] .poster-post:focus-visible .poster-post-arrow {
   transform: translate(-3px, -3px) scaleX(-1);
 }
+
+/* Linked names in the Built with Giantrex / Also built runs: brighter than
+   the unlinked grey, a signal ↗ after the name, and a signal underline on
+   hover or keyboard focus, so they read as links at rest. */
+.poster-name-link {
+  text-decoration: underline;
+  text-decoration-color: #3a3a38;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.12em;
+  transition:
+    color 0.2s,
+    text-decoration-color 0.2s;
+}
+.poster-name-link:hover,
+.poster-name-link:focus-visible {
+  color: #f4f4f1;
+  text-decoration-color: #ffc81e;
+}

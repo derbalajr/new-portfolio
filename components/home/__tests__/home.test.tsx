@@ -127,6 +127,20 @@ describe("Home (en)", () => {
     expect(within(screen.getByTestId("project-akaza-education")).queryByRole("link")).toBeNull();
   });
 
+  it("links Tiba, and marks linked names as links: signal arrow and new-tab note", () => {
+    render(<Home locale="en" />);
+    const tiba = within(screen.getByTestId("project-tiba")).getByRole("link", {
+      name: /^Tiba International Trading\s*\(opens in new tab\)$/,
+    });
+    expect(tiba).toHaveAttribute("href", "https://www.tibagrosshandel.com/en");
+    expect(tiba).toHaveAttribute("target", "_blank");
+    for (const slug of ["tiba", "giantrex-erp"]) {
+      const a = within(screen.getByTestId(`project-${slug}`)).getByRole("link");
+      expect(a).toHaveClass("poster-name-link");
+      expect(a.querySelector('[aria-hidden="true"]')).toHaveTextContent("↗");
+    }
+  });
+
   it("shows the three featured quotes, verbatim", () => {
     render(<Home locale="en" />);
     const refs = document.getElementById("references")!;
@@ -219,6 +233,19 @@ describe("Home (ar)", () => {
       expect(sep.textContent).toBe("\u00a0/");
       expect(sep.parentElement?.dataset.testid).toBe("name-run-unit");
     }
+  });
+
+  it("links Tiba's Arabic page", () => {
+    render(<Home locale="ar" />);
+    expect(within(screen.getByTestId("project-tiba")).getByRole("link")).toHaveAttribute(
+      "href",
+      "https://www.tibagrosshandel.com/ar",
+    );
+    // Latin name: its arrow points along LTR, not mirrored.
+    const arrow = (slug: string) =>
+      screen.getByTestId(`project-${slug}`).querySelector('a [aria-hidden="true"]')!;
+    expect(arrow("tiba")).not.toHaveClass("dir-flip");
+    expect(arrow("egyptian-customs")).toHaveClass("dir-flip");
   });
 
   it("has one h1 named by the Arabic headline", () => {

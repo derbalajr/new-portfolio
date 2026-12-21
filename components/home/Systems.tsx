@@ -137,9 +137,20 @@ function NameRun({ projects, newTab }: { projects: Project[]; newTab: string }) 
                   href={p.link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`no-underline transition-colors hover:text-field ${FOCUS}`}
+                  className={`poster-name-link text-[#c9c9c3] ${FOCUS}`}
                 >
                   {p.name}
+                  <span
+                    aria-hidden="true"
+                    // inline-block keeps the underline off the arrow. A
+                    // Latin name reads LTR inside its bdi even on /ar, so
+                    // only an Arabic name gets the mirrored arrow.
+                    className={`${
+                      LATIN_ONLY.test(p.name) ? "" : "dir-flip"
+                    } poster-arrow ms-[0.12em] inline-block align-[0.35em] text-[0.5em] text-signal`}
+                  >
+                    ↗
+                  </span>
                   <span className="sr-only"> {newTab}</span>
                 </a>
               ) : (

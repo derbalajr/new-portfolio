@@ -353,6 +353,7 @@ export const projects: Project[] = [
     role: "Sole Engineer",
     period: "Oct 2026 — Present",
     stack: ["Next.js", "Cloudflare"],
+    link: { href: "https://www.tibagrosshandel.com/en", label: "tibagrosshandel.com" },
   },
   {
     slug: "refaq",
