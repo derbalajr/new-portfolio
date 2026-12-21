@@ -124,7 +124,7 @@ describe("Home (en)", () => {
     const erp = screen.getByTestId("project-giantrex-erp");
     expect(within(erp).getByRole("link")).toHaveAttribute("href", "https://erp.giantrex.net/");
     expect(within(screen.getByTestId("project-blue-banana")).queryByRole("link")).toBeNull();
-    expect(within(screen.getByTestId("project-hush")).queryByRole("link")).toBeNull();
+    expect(within(screen.getByTestId("project-akaza-education")).queryByRole("link")).toBeNull();
   });
 
   it("shows the three featured quotes, verbatim", () => {

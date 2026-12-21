@@ -40,15 +40,15 @@ describe.each(mods)("%s projects", (_, mod) => {
     for (const p of mod.projects) expect(p.link?.href).not.toBe("#");
   });
 
-  it("the three internal systems are private", () => {
+  it("the internal system is private", () => {
     const priv = mod.projects.filter((p) => p.private).map((p) => p.slug);
-    expect(priv).toEqual(["hush", "akaza-education", "be-queuing"]);
+    expect(priv).toEqual(["akaza-education"]);
   });
 
   it("Giantrex-built projects carry the venture explicitly", () => {
     const built = mod.projects.filter((p) => p.venture === "Giantrex").map((p) => p.slug);
     expect(built).toEqual([
-      "akaza-travel", "rahwan", "giantrex-erp", "akaza-education", "blue-banana", "giantrex-website", "klangwelt",
+      "akaza-travel", "rahwan", "giantrex-erp", "akaza-education", "blue-banana", "klangwelt",
     ]);
   });
 
@@ -62,8 +62,8 @@ describe.each(mods)("%s projects", (_, mod) => {
 
   it("supporting and craft tiers hold the right projects", () => {
     const slugs = (t: string) => mod.projects.filter((p) => p.tier === t).map((p) => p.slug);
-    expect(slugs("supporting")).toEqual(["hush", "giantrex-erp", "akaza-education", "blue-banana", "gas-station", "be-queuing"]);
-    expect(slugs("craft")).toEqual(["tiba", "giantrex-website", "refaq", "klangwelt", "welhof", "egyptian-customs"]);
+    expect(slugs("supporting")).toEqual(["giantrex-erp", "akaza-education", "blue-banana"]);
+    expect(slugs("craft")).toEqual(["tiba", "refaq", "klangwelt", "welhof", "egyptian-customs"]);
   });
 
   it("ui.status holds the four labels", () => {
@@ -77,19 +77,18 @@ describe.each(mods)("%s projects", (_, mod) => {
   });
 });
 
-it("anonymised clients stay anonymous (EN)", () => {
-  const hush = en.projects.find((p) => p.slug === "hush")!;
-  const gas = en.projects.find((p) => p.slug === "gas-station")!;
-  expect(hush.name).not.toMatch(/hush/i);
-  expect(hush.name).toMatch(/van-sales|field sales/i);
-  expect(gas.name).toMatch(/fuel station|gas station/i);
-});
+// Omar dropped these four from the portfolio (2026-12-21). The van-sales
+// client stays unnamed: its internal name never reaches public copy.
+const REMOVED = ["giantrex-website", "hush", "gas-station", "be-queuing"];
 
-it("anonymised clients stay anonymous (AR)", () => {
-  for (const slug of ["hush", "gas-station"]) {
-    expect(ar.projects.find((p) => p.slug === slug)!.name).not.toMatch(/hush/i);
-  }
-});
+for (const [name, mod] of [["EN", en], ["AR", ar]] as const) {
+  it(`removed projects are gone (${name})`, () => {
+    const slugs = mod.projects.map((p) => p.slug);
+    for (const s of REMOVED) expect(slugs, s).not.toContain(s);
+    const text = allStrings(mod).join("\n");
+    expect(text).not.toMatch(/hush|van-sales|fuel station|be-queuing|Giantrex website|موقع Giantrex|محطة وقود/i);
+  });
+}
 
 it("EN and AR list the same slugs in the same order", () => {
   expect(ar.projects.map((p) => p.slug)).toEqual(en.projects.map((p) => p.slug));
@@ -107,7 +106,7 @@ it("en.ui.status uses the exact labels", () => {
 describe("selectors", () => {
   it("projectsByTier filters by tier, keeping order", () => {
     expect(projectsByTier("en", "lead").map((p) => p.slug)).toEqual(["akaza-travel", "the-address-erp", "rahwan", "delecato"]);
-    expect(projectsByTier("ar", "craft")).toHaveLength(6);
+    expect(projectsByTier("ar", "craft")).toHaveLength(5);
   });
 
   it("caseStudySlugs lists EN lead projects with a case study", () => {
